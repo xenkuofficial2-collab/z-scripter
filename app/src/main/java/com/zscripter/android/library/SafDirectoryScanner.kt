@@ -65,10 +65,16 @@ class SafDirectoryScanner(
                     treeUri,
                     documentId
                 )
-                val size = sizeColumn.takeIf { index -> index >= 0 && !it.isNull(index) }
-                    ?.let(it::getLong)
-                val modified = modifiedColumn.takeIf { index -> index >= 0 && !it.isNull(index) }
-                    ?.let(it::getLong)
+                val size = if (sizeColumn >= 0 && !it.isNull(sizeColumn)) {
+                    it.getLong(sizeColumn)
+                } else {
+                    null
+                }
+                val modified = if (modifiedColumn >= 0 && !it.isNull(modifiedColumn)) {
+                    it.getLong(modifiedColumn)
+                } else {
+                    null
+                }
 
                 entries += GameLibraryEntry(
                     uri = childUri,
