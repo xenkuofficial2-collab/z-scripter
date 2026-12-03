@@ -4,7 +4,7 @@ This page records implementation evidence. An issue stays open until its accepta
 
 ## Product target
 
-Faithful Android port of ZScripter with the original app's workflows and 20+ game-engine support. The engine inventory and feature-parity audit are not complete. Archive/document registrations must not be mistaken for engine implementations.
+Faithful Android port of ZScripter with the original app's workflows and 45 documented engine families. The exact inventory is now extracted from the bundled Encyclopedia.json and cross-checked against the framework tree. Runtime parity and feature parity are still incomplete. Archive/document registrations must not be mistaken for engine implementations.
 
 ## Current branch
 
@@ -18,11 +18,15 @@ Faithful Android port of ZScripter with the original app's workflows and 20+ gam
 - Persistable URI permission request and saved tree URI preference.
 - Bounded, read-only SAF child-directory scanner with optional metadata handling, provider-tolerant column access, and deterministic folder-first sorting.
 - Library screen scans the selected folder off the UI thread and displays child files/folders, with refresh and expired-permission handling.
+- Bounded recursive SAF inspection collects relative paths without extracting or executing files.
+- Metadata-only engine detection uses documented root markers for the families currently covered by EngineDetector; detection does not imply launch support.
+- DocumentedEngineCatalog contains all 45 engine families listed in the bundled iOS Encyclopedia.json, with INVENTORIED status and evidence references.
+- The launcher reports the 45-family inventory while clearly stating that Android runtimes are not integrated.
 - Replacing or clearing the selected library folder now releases the old persisted SAF grant instead of leaving stale access behind.
 - Runtime-neutral `GameEngine` contract shared by independent engine backends.
 - Evidence-based multi-engine registry scaffold: descriptors, capabilities, per-engine probes, ambiguity handling, and backend factories.
-- The registry is deliberately empty until engine identities and Android implementation routes are verified from the original app files; it does not falsely advertise placeholder engines.
-- Initial source bundle audit and architecture plan, including the 20+ engine parity requirement.
+- The runtime registry remains deliberately empty until Android backend implementations exist; the separate documentation catalog does not falsely advertise playable engines.
+- Full extracted-bundle inventory in docs/IOS_BUNDLE_AUDIT.md: 44 framework bundles, 33 app-specific ZS* / ZRGSS framework components, web runtime content, Ren'Py payload catalog, and RGSS runtime manifests.
 - GitHub Actions workflow intended to build and upload a debug APK, with a manual workflow-dispatch trigger.
 
 ## Additional iOS behavior now confirmed from Info.plist
@@ -49,19 +53,21 @@ The latest recorded workflow run (`47190640113`) failed during Android SDK packa
 - No completed Android SDK build result yet.
 - No APK has been installed on a physical device or emulator.
 - Folder permission persistence, revoked grants, and provider edge cases need device testing.
-- SAF listing is capped at 500 entries per scan; nested game discovery and archive import are not implemented yet.
+- SAF listing is capped at 500 entries per directory; recursive signature inspection is bounded to 400 documents per candidate game and a limited depth. Archive import is not implemented yet.
 - The scanner has not yet been exercised against real game folders.
 - The library scanner is read-only; it does not unpack archives.
 - Android equivalents for URL routing, document import, cloud providers, local-network features, screenshots/share cards, and game-controller behavior are not implemented yet.
-- No game engine runtime is integrated.
-- The exact 20+ engine inventory, per-engine compatibility, and visual/behavioral app feature parity are not yet verified.
+- No game engine runtime is integrated; 45 families are catalogued, not launchable.
+- The current marker detector is incomplete and requires real-game validation; false positives/negatives remain possible.
+- Per-engine Android versions, native dependencies, import/launch/save/input/audio/lifecycle behavior, and device compatibility are not yet verified.
+- Visual parity with the iOS library, details, settings, storage, save, and in-game screens is not implemented.
 
 ## Next steps
 
 1. Run the updated workflow and fix any Gradle/Kotlin/Android compile failures.
-2. Obtain/reference the original app's actual screens and inspect bundled resources, launch routing, and settings to reproduce the UI accurately.
-3. Complete a forensic inventory of embedded runtimes, native libraries, resources, launch routing, and app features.
-4. Record the exact 20+ engine names and versions from evidence in an engine compatibility matrix.
+2. Use docs/IOS_BUNDLE_AUDIT.md as the source-of-truth inventory and finish mapping each of the 45 families to its exact iOS framework or shared runtime.
+3. Inspect bundled resources, app localization, launch routing, and settings to reproduce the iOS workflows and screen hierarchy.
+4. Build an engine compatibility matrix with Android ABI/runtime route, source provenance, licensing, and per-engine tests.
 5. Implement Android equivalents for URL routing, import/open-in-place, shortcuts, controller input, screenshots/share cards, local-network behavior, and cloud integrations.
 6. Test folder selection, process restart, and revoked permissions on a real Android device.
 7. Extend library discovery with bounded recursive project inspection and safe archive import, preserving original app behavior.
