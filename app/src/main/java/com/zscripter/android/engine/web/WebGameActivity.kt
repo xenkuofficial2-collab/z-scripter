@@ -1,0 +1,217 @@
+package com.zscripter.android.engine.web
+
+import android.app.Activity
+import android.os.Bundle
+import android.view.View
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
+import android.webkit.WebSettings
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.widget.TextView
+import android.net.Uri
+import java.io.ByteArrayInputStream
+import java.io.File
+import java.io.FileInputStream
+import java.net.URLConnection
+
+/**
+ * First Android WebView backend for local HTML game families.
+ *
+ * Game files are served from an app-private directory under one synthetic HTTPS
+ * origin. File/content URL access is disabled, path traversal is rejected, and
+ * external hosts are blocked by default. This is an initial web runtime route,
+ * not full compatibility with every HTML engine or its iOS bridge features.
+ */
+class WebGameActivity : Activity() {
+    private var webView: WebView? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        val rawRoot = intent.getStringExtra(EXTRA_GAME_ROOT)
+        val root = rawRoot?.let { runCatching { File(it).canonicalFile }.getOrNull() }
+        val allowedRoot = File(filesDir, "games").canonicalFile
+
+        if (root == null || !root.isDirectory ||
+            !root.path.startsWith(allowedRoot.path + File.separator)) {
+            showMessage("This game is not in the private imported-games library.")
+            return
+        }
+
+        val startPage = findStartPage(root)
+        if (startPage == null) {
+            showMessage("No supported HTML game entry page was found.")
+            return
+        }
+
+        window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        val view = WebView(this)
+        webView = view
+        view.settings.apply {
+            javaScriptEnabled = true
+            domStorageEnabled = true
+            databaseEnabled = true
+            allowFileAccess = false
+            allowContentAccess = false
+            allowFileAccessFromFileURLs = false
+            allowUniversalAccessFromFileURLs = false
+            mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
+            javaScriptCanOpenWindowsAutomatically = false
+            setSupportMultipleWindows(false)
+        }
+        view.webViewClient = LocalGameWebViewClient(root, startPage)
+        view.setBackgroundColor(android.graphics.Color.BLACK)
+        setContentView(view)
+        view.loadUrl(localUrl(startPage))
+    }
+
+    override fun onPause() {
+        webView?.onPause()
+        super.onPause()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        webView?.onResume()
+    }
+
+    @Deprecated("Uses the platform back callback for the initial WebView runtime.")
+    override fun onBackPressed() {
+        val view = webView
+        if (view != null && view.canGoBack()) {
+            view.goBack()
+        } else {
+            super.onBackPressed()
+        }
+    }
+
+    override fun onDestroy() {
+        webView?.apply {
+            stopLoading()
+            loadUrl("about:blank")
+            clearHistory()
+            removeAllViews()
+            destroy()
+        }
+        webView = null
+        super.onDestroy()
+    }
+
+    private fun showMessage(message: String) {
+        setContentView(TextView(this).apply {
+            text = message
+            textSize = 16f
+            setPadding(32, 48, 32, 32)
+        })
+    }
+
+    private fun findStartPage(root: File): String? {
+        val candidates = listOf(
+            "index.html",
+            "www/index.html",
+            "game.html",
+            "play.html",
+            "package.nw/index.html"
+        )
+        return candidates.firstOrNull { File(root, it).isFile }
+    }
+
+    private fun localUrl(relativePath: String): String {
+        val encoded = relativePath.split('/').joinToString("/") { Uri.encode(it) }
+        return "$LOCAL_ORIGIN/$encoded"
+    }
+
+    private inner class LocalGameWebViewClient(
+        private val gameRoot: File,
+        private val startPage: String
+    ) : WebViewClient() {
+        override fun shouldOverrideUrlLoading(
+            view: WebView?,
+            request: WebResourceRequest?
+        ): Boolean {
+            val uri = request?.url ?: return true
+            return uri.scheme != "https" || uri.host != LOCAL_HOST
+        }
+
+        override fun shouldInterceptRequest(
+            view: WebView?,
+            request: WebResourceRequest?
+        ): WebResourceResponse {
+            val uri = request?.url
+            if (uri == null || uri.scheme != "https" || uri.host != LOCAL_HOST) {
+                return blockedResponse(403, "External network requests are disabled.")
+            }
+
+            val decodedPath = Uri.decode(uri.encodedPath.orEmpty()).trimStart('/')
+            val segments = decodedPath.split('/').filter { it.isNotEmpty() }
+            if (segments.any { it == "." || it == ".." || it.contains('\\') || it.contains(':') }) {
+                return blockedResponse(403, "Unsafe local game path.")
+            }
+
+            val relativePath = if (segments.isEmpty()) startPage else segments.joinToString("/")
+            var file = File(gameRoot, relativePath)
+            val canonicalRoot = gameRoot.canonicalFile
+            file = runCatching { file.canonicalFile }.getOrElse {
+                return blockedResponse(404, "File not found.")
+            }
+            if (!file.path.startsWith(canonicalRoot.path + File.separator)) {
+                return blockedResponse(403, "Unsafe local game path.")
+            }
+            if (file.isDirectory) file = File(file, "index.html")
+            if (!file.isFile) return blockedResponse(404, "File not found.")
+
+            val mime = mimeType(file.name)
+            val encoding = if (mime.startsWith("text/") ||
+                mime == "application/javascript" || mime == "application/json") "UTF-8" else null
+            return runCatching {
+                WebResourceResponse(mime, encoding, FileInputStream(file))
+            }.getOrElse {
+                blockedResponse(404, "Could not read local game file.")
+            }
+        }
+    }
+
+    private fun mimeType(name: String): String {
+        val extension = name.substringAfterLast('.', "").lowercase()
+        return when (extension) {
+            "html", "htm" -> "text/html"
+            "js", "mjs" -> "application/javascript"
+            "css" -> "text/css"
+            "json", "webmanifest" -> "application/json"
+            "wasm" -> "application/wasm"
+            "svg" -> "image/svg+xml"
+            "woff" -> "font/woff"
+            "woff2" -> "font/woff2"
+            "ttf" -> "font/ttf"
+            "otf" -> "font/otf"
+            "mp4", "m4v" -> "video/mp4"
+            "webm" -> "video/webm"
+            "mp3" -> "audio/mpeg"
+            "ogg", "oga" -> "audio/ogg"
+            "wav" -> "audio/wav"
+            "png" -> "image/png"
+            "jpg", "jpeg" -> "image/jpeg"
+            "gif" -> "image/gif"
+            "webp" -> "image/webp"
+            "ico" -> "image/x-icon"
+            else -> URLConnection.guessContentTypeFromName(name) ?: "application/octet-stream"
+        }
+    }
+
+    private fun blockedResponse(status: Int, message: String): WebResourceResponse =
+        WebResourceResponse(
+            "text/plain",
+            "UTF-8",
+            status,
+            if (status == 403) "Forbidden" else "Not Found",
+            mapOf("Cache-Control" to "no-store"),
+            ByteArrayInputStream(message.toByteArray(Charsets.UTF_8))
+        )
+
+    companion object {
+        const val EXTRA_GAME_ROOT = "com.zscripter.android.extra.GAME_ROOT"
+        private const val LOCAL_HOST = "zscripter.local"
+        private const val LOCAL_ORIGIN = "https://$LOCAL_HOST"
+    }
+}
