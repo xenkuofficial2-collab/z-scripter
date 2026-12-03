@@ -98,7 +98,7 @@ class MainActivity : Activity() {
         }
 
         val runtimeStatus = TextView(this).apply {
-            text = "${DocumentedEngineCatalog.all.size} engine families inventoried · Android runtimes not integrated"
+            text = "${DocumentedEngineCatalog.all.size} families inventoried · WebView backend experimental · native runtimes pending"
             textSize = 14f
             gravity = Gravity.CENTER
             setPadding(0, 8, 0, 16)
@@ -210,11 +210,7 @@ class MainActivity : Activity() {
                         .filter { it.isNotBlank() }
                         .toList()
                     val matches = EngineDetector.detect(relativePaths)
-                    val hasWebEntry = listOf(
-                        "index.html", "www/index.html", "game.html", "play.html",
-                        "package.nw/index.html"
-                    ).any { File(imported.directory, it).isFile }
-                    val canLaunchWeb = hasWebEntry && matches.any { it.engineId in WEB_ENGINE_IDS }
+                    val canLaunchWeb = isLaunchableWebGame(imported.directory, matches)
                     importedGameToLaunch = if (canLaunchWeb) imported.directory else null
                     launchImportedButton.visibility = if (canLaunchWeb) View.VISIBLE else View.GONE
                     launchImportedButton.isEnabled = canLaunchWeb
@@ -315,19 +311,28 @@ class MainActivity : Activity() {
                             }
                             .filter { it.isNotBlank() }
                             .toList()
-                        "Imported: ${directory.name}" to EngineDetector.detect(paths)
+                        ImportedCandidate(directory, EngineDetector.detect(paths))
                     }
                     ?.toList()
                     ?: emptyList()
+                val launchableImported = importedCandidates.firstOrNull {
+                    isLaunchableWebGame(it.directory, it.matches)
+                }?.directory
 
-                Triple(rootEntries, resolvedExternal, importedCandidates)
+                Triple(rootEntries, resolvedExternal, importedCandidates, launchableImported)
             }
 
             mainHandler.post {
                 if (isFinishing || isDestroyed) return@post
                 refreshButton.isEnabled = true
-                result.onSuccess { (entries, externalCandidates, importedCandidates) ->
-                    val candidates = externalCandidates + importedCandidates
+                result.onSuccess { (entries, externalCandidates, importedCandidates, launchableImported) ->
+                    importedGameToLaunch = launchableImported
+                    val canLaunchWeb = launchableImported != null
+                    launchImportedButton.visibility = if (canLaunchWeb) View.VISIBLE else View.GONE
+                    launchImportedButton.isEnabled = canLaunchWeb
+                    val candidates = externalCandidates + importedCandidates.map {
+                        "Imported: ${it.directory.name}" to it.matches
+                    }
                     val gameSummary = if (candidates.isEmpty()) {
                         "No known engine signature found yet. This does not mean the game is unsupported."
                     } else {
@@ -375,6 +380,19 @@ class MainActivity : Activity() {
             }
         }
     }
+
+    private fun isLaunchableWebGame(directory: File, matches: List<com.zscripter.android.engine.EngineDetection>): Boolean {
+        val hasWebEntry = listOf(
+            "index.html", "www/index.html", "game.html", "play.html",
+            "package.nw/index.html"
+        ).any { File(directory, it).isFile }
+        return hasWebEntry && matches.any { it.engineId in WEB_ENGINE_IDS }
+    }
+
+    private data class ImportedCandidate(
+        val directory: File,
+        val matches: List<com.zscripter.android.engine.EngineDetection>
+    )
 
     private fun formatBytes(bytes: Long): String = when {
         bytes < 1_024 -> "$bytes B"
