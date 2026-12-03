@@ -11,6 +11,10 @@ import android.webkit.WebViewClient
 import android.webkit.WebChromeClient
 import android.webkit.JavascriptInterface
 import android.widget.TextView
+import android.widget.Button
+import android.widget.LinearLayout
+import android.widget.Toast
+import android.widget.FrameLayout
 import android.util.Log
 import android.net.Uri
 import java.io.ByteArrayInputStream
@@ -65,11 +69,46 @@ class WebGameActivity : Activity() {
             javaScriptCanOpenWindowsAutomatically = false
             setSupportMultipleWindows(false)
         }
-        view.webViewClient = LocalGameWebViewClient(root, startPage, gameHost)
         view.webChromeClient = WebChromeClient()
         view.addJavascriptInterface(AndroidWebBridge(), "zscripter")
         view.setBackgroundColor(android.graphics.Color.BLACK)
-        setContentView(view)
+        val container = FrameLayout(this)
+        container.addView(view, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT,
+            FrameLayout.LayoutParams.MATCH_PARENT
+        ))
+        val controls = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(8, 6, 8, 6)
+            setBackgroundColor(0xCC17131F.toInt())
+        }
+        val saveButton = Button(this).apply {
+            text = "Save"
+            isAllCaps = false
+            setOnClickListener { saveSnapshot() }
+        }
+        val restoreButton = Button(this).apply {
+            text = "Load"
+            isAllCaps = false
+            setOnClickListener { restoreSnapshot(showFeedback = true) }
+        }
+        val backButton = Button(this).apply {
+            text = "Library"
+            isAllCaps = false
+            setOnClickListener { finish() }
+        }
+        controls.addView(saveButton, LinearLayout.LayoutParams(0, 44, 1f))
+        controls.addView(restoreButton, LinearLayout.LayoutParams(0, 44, 1f))
+        controls.addView(backButton, LinearLayout.LayoutParams(0, 44, 1f))
+        container.addView(controls, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT,
+            FrameLayout.LayoutParams.WRAP_CONTENT,
+            android.view.Gravity.TOP
+        ))
+        setContentView(container)
+        view.webViewClient = LocalGameWebViewClient(root, startPage, gameHost) {
+            restoreSnapshot(showFeedback = false)
+        }
         view.loadUrl(localUrl(startPage, gameHost))
     }
 
@@ -106,6 +145,66 @@ class WebGameActivity : Activity() {
         }
         webView = null
         super.onDestroy()
+    }
+
+    private fun snapshotFile(): File {
+        val root = intent.getStringExtra(EXTRA_GAME_ROOT).orEmpty()
+        val key = java.security.MessageDigest.getInstance("SHA-256")
+            .digest(root.toByteArray(Charsets.UTF_8))
+            .joinToString("") { "%02x".format(it) }
+        return File(File(filesDir, "snapshots"), "$"+"{key}.json")
+    }
+
+    private fun saveSnapshot() {
+        val view = webView ?: return
+        view.evaluateJavascript(
+            "window.ZSWebRuntime && window.ZSWebRuntime.storage ? JSON.stringify(window.ZSWebRuntime.storage.capture()) : null"
+        ) { raw ->
+            try {
+                if (raw == null || raw == "null") {
+                    Toast.makeText(this, "This game has no available web save state.", Toast.LENGTH_SHORT).show()
+                    return@evaluateJavascript
+                }
+                val value = org.json.JSONTokener(raw).nextValue()
+                if (value !is JSONObject) throw IllegalStateException("Invalid snapshot")
+                val target = snapshotFile()
+                target.parentFile?.mkdirs()
+                val temporary = File(target.parentFile, target.name + ".tmp")
+                temporary.writeText(value.toString(), Charsets.UTF_8)
+                if (target.exists() && !target.delete()) throw IllegalStateException("Could not replace snapshot")
+                if (!temporary.renameTo(target)) throw IllegalStateException("Could not commit snapshot")
+                Toast.makeText(this, "Web save snapshot stored.", Toast.LENGTH_SHORT).show()
+            } catch (error: Exception) {
+                Toast.makeText(this, "Save failed: " + (error.localizedMessage ?: "snapshot error"), Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
+    private fun restoreSnapshot(showFeedback: Boolean) {
+        val view = webView ?: return
+        val file = snapshotFile()
+        if (!file.isFile) {
+            if (showFeedback) Toast.makeText(this, "No snapshot exists for this game yet.", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val snapshot = runCatching { JSONObject(file.readText(Charsets.UTF_8)) }.getOrNull()
+        if (snapshot == null) {
+            if (showFeedback) Toast.makeText(this, "The saved snapshot is invalid.", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val encoded = JSONObject.quote(snapshot.toString())
+        view.evaluateJavascript(
+            "window.ZSWebRuntime && window.ZSWebRuntime.storage ? window.ZSWebRuntime.storage.restore(JSON.parse($encoded)) : false"
+        ) { result ->
+            if (showFeedback) {
+                val restored = result == "true"
+                Toast.makeText(
+                    this,
+                    if (restored) "Snapshot loaded." else "This game does not support web snapshot restore.",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
     }
 
     private fun dispatchRuntimeCommand(command: String) {
@@ -171,8 +270,14 @@ class WebGameActivity : Activity() {
     private inner class LocalGameWebViewClient(
         private val gameRoot: File,
         private val startPage: String,
-        private val gameHost: String
+        private val gameHost: String,
+        private val onGameReady: () -> Unit
     ) : WebViewClient() {
+        override fun onPageFinished(view: WebView?, url: String?) {
+            super.onPageFinished(view, url)
+            onGameReady()
+        }
+
         override fun shouldOverrideUrlLoading(
             view: WebView?,
             request: WebResourceRequest?
