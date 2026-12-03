@@ -9,6 +9,7 @@ import android.os.Looper
 import android.provider.DocumentsContract
 import android.view.Gravity
 import android.view.ViewGroup
+import java.io.File
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -17,6 +18,7 @@ import com.zscripter.android.engine.DocumentedEngineCatalog
 import com.zscripter.android.engine.EngineDetector
 import com.zscripter.android.library.GameLibraryStore
 import com.zscripter.android.library.SafDirectoryScanner
+import com.zscripter.android.library.SafeZipImporter
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
@@ -62,6 +64,11 @@ class MainActivity : Activity() {
             setOnClickListener { chooseGamesFolder() }
         }
 
+        val importZipButton = Button(this).apply {
+            text = "Import ZIP game"
+            setOnClickListener { chooseZipArchive() }
+        }
+
         refreshButton = Button(this).apply {
             text = "Refresh library"
             setOnClickListener { refreshLibrary() }
@@ -97,6 +104,7 @@ class MainActivity : Activity() {
         root.addView(title)
         root.addView(subtitle)
         root.addView(chooseFolderButton)
+        root.addView(importZipButton)
         root.addView(refreshButton)
         root.addView(folderStatus)
         root.addView(runtimeStatus)
@@ -129,7 +137,14 @@ class MainActivity : Activity() {
     @Deprecated("Uses the platform activity result API for a dependency-free first milestone.")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode != REQUEST_GAMES_FOLDER || resultCode != RESULT_OK) return
+        if (resultCode != RESULT_OK) return
+
+        if (requestCode == REQUEST_ZIP_IMPORT) {
+            val archiveUri = data?.data ?: return
+            importZipArchive(archiveUri)
+            return
+        }
+        if (requestCode != REQUEST_GAMES_FOLDER) return
 
         val treeUri: Uri = data?.data ?: return
         val grantedFlags = data.flags and
@@ -147,6 +162,54 @@ class MainActivity : Activity() {
             refreshLibrary()
         } catch (error: SecurityException) {
             folderStatus.text = "Folder access could not be saved. Please choose it again."
+        }
+    }
+
+    private fun chooseZipArchive() {
+        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "application/zip"
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        startActivityForResult(intent, REQUEST_ZIP_IMPORT)
+    }
+
+    private fun importZipArchive(uri: Uri) {
+        entriesView.text = "Importing ZIP archive safely…"
+        refreshButton.isEnabled = false
+        ioExecutor.execute {
+            val result = runCatching {
+                SafeZipImporter(contentResolver, File(filesDir, "games")).import(uri)
+            }
+            mainHandler.post {
+                if (isFinishing || isDestroyed) return@post
+                refreshButton.isEnabled = true
+                result.onSuccess { imported ->
+                    val relativePaths = imported.directory.walkTopDown()
+                        .maxDepth(4)
+                        .take(1_500)
+                        .map { file -> file.relativeTo(imported.directory).invariantSeparatorsPath }
+                        .filter { it.isNotBlank() }
+                        .toList()
+                    val matches = EngineDetector.detect(relativePaths)
+                    val engineSummary = if (matches.isEmpty()) {
+                        "Engine not identified from the available file markers."
+                    } else {
+                        matches.joinToString("\n") { "• ${it.displayName}" }
+                    }
+                    entriesView.text = buildString {
+                        append("IMPORT COMPLETE\n")
+                        append(imported.displayName)
+                        append("\n")
+                        append("${imported.entryCount} archive entries · ${formatBytes(imported.expandedBytes)} extracted")
+                        append("\n\nENGINE DETECTION\n")
+                        append(engineSummary)
+                        append("\n\nRuntime status: Android game runtime not integrated yet.")
+                    }
+                }.onFailure { error ->
+                    entriesView.text = "ZIP import failed: ${error.localizedMessage ?: "invalid or unsupported archive"}"
+                }
+            }
         }
     }
 
@@ -256,6 +319,7 @@ class MainActivity : Activity() {
 
     companion object {
         private const val REQUEST_GAMES_FOLDER = 4102
+        private const val REQUEST_ZIP_IMPORT = 4103
         private const val MAX_GAME_CANDIDATES = 25
         private const val MAX_DOCUMENTS_PER_GAME = 400
     }
