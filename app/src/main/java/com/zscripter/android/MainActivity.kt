@@ -20,6 +20,7 @@ import com.zscripter.android.engine.EngineDetector
 import com.zscripter.android.engine.web.WebGameActivity
 import com.zscripter.android.library.GameLibraryStore
 import com.zscripter.android.library.SafDirectoryScanner
+import com.zscripter.android.library.SafeFolderImporter
 import com.zscripter.android.library.SafeZipImporter
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
@@ -73,6 +74,11 @@ class MainActivity : Activity() {
             setOnClickListener { chooseZipArchive() }
         }
 
+        val importFolderButton = Button(this).apply {
+            text = "Import game folder"
+            setOnClickListener { chooseGameFolderImport() }
+        }
+
         launchImportedButton = Button(this).apply {
             text = "Launch imported web game"
             visibility = View.GONE
@@ -122,6 +128,7 @@ class MainActivity : Activity() {
         root.addView(subtitle)
         root.addView(chooseFolderButton)
         root.addView(importZipButton)
+        root.addView(importFolderButton)
         root.addView(launchImportedButton)
         root.addView(refreshButton)
         root.addView(folderStatus)
@@ -162,6 +169,21 @@ class MainActivity : Activity() {
             importZipArchive(archiveUri)
             return
         }
+        if (requestCode == REQUEST_FOLDER_IMPORT) {
+            val folderUri = data?.data ?: return
+            val readFlag = data.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION
+            if (readFlag == 0) {
+                entriesView.text = "The selected folder did not grant read access."
+                return
+            }
+            try {
+                contentResolver.takePersistableUriPermission(folderUri, readFlag)
+                importGameFolder(folderUri)
+            } catch (error: SecurityException) {
+                entriesView.text = "Folder access could not be saved for import."
+            }
+            return
+        }
         if (requestCode != REQUEST_GAMES_FOLDER) return
 
         val treeUri: Uri = data?.data ?: return
@@ -180,6 +202,73 @@ class MainActivity : Activity() {
             refreshLibrary()
         } catch (error: SecurityException) {
             folderStatus.text = "Folder access could not be saved. Please choose it again."
+        }
+    }
+
+    private fun chooseGameFolderImport() {
+        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).apply {
+            addFlags(
+                Intent.FLAG_GRANT_READ_URI_PERMISSION or
+                    Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION
+            )
+        }
+        startActivityForResult(intent, REQUEST_FOLDER_IMPORT)
+    }
+
+    private fun importGameFolder(treeUri: Uri) {
+        entriesView.text = "Importing selected game folder safely…"
+        refreshButton.isEnabled = false
+        ioExecutor.execute {
+            val importer = SafeFolderImporter(
+                contentResolver,
+                SafDirectoryScanner(contentResolver, SafDirectoryScanner.HARD_MAX_ENTRIES),
+                File(filesDir, "games")
+            )
+            val sourceName = runCatching {
+                DocumentsContract.getTreeDocumentId(treeUri)
+                    .substringAfterLast('/')
+                    .substringAfterLast(':')
+                    .ifBlank { "Imported Game" }
+            }.getOrDefault("Imported Game")
+            val result = runCatching { importer.import(treeUri, sourceName) }
+            runCatching {
+                contentResolver.releasePersistableUriPermission(
+                    treeUri,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION
+                )
+            }
+            mainHandler.post {
+                if (isFinishing || isDestroyed) return@post
+                refreshButton.isEnabled = true
+                result.onSuccess { imported ->
+                    val paths = imported.directory.walkTopDown()
+                        .maxDepth(4)
+                        .take(MAX_DOCUMENTS_PER_GAME)
+                        .map { file -> file.relativeTo(imported.directory).invariantSeparatorsPath }
+                        .filter { it.isNotBlank() }
+                        .toList()
+                    val matches = EngineDetector.detect(paths)
+                    val canLaunchWeb = isLaunchableWebGame(imported.directory, matches)
+                    importedGameToLaunch = if (canLaunchWeb) imported.directory else null
+                    launchImportedButton.visibility = if (canLaunchWeb) View.VISIBLE else View.GONE
+                    launchImportedButton.isEnabled = canLaunchWeb
+                    entriesView.text = buildString {
+                        append("FOLDER IMPORT COMPLETE\n")
+                        append(imported.directory.name)
+                        append("\n")
+                        append("${imported.entryCount} files and folders · ${formatBytes(imported.expandedBytes)} copied")
+                        append("\n\nENGINE DETECTION\n")
+                        append(if (matches.isEmpty()) "Engine not identified from the available markers."
+                            else matches.joinToString("\n") { "• ${it.displayName}" })
+                        append("\n\nAndroid runtime status: web engines are experimental; native engines are pending.")
+                    }
+                    refreshFolderStatus()
+                    refreshLibrary()
+                }.onFailure { error ->
+                    entriesView.text = "Folder import failed: ${error.localizedMessage ?: "could not copy this folder"}"
+                    refreshFolderStatus()
+                }
+            }
         }
     }
 
@@ -239,9 +328,9 @@ class MainActivity : Activity() {
         val saved = libraryStore.getGamesTree()
         val importedCount = File(filesDir, "games").listFiles()?.count { it.isDirectory } ?: 0
         folderStatus.text = when {
-            saved != null && importedCount > 0 -> "Games folder connected · $importedCount ZIP imports stored"
+            saved != null && importedCount > 0 -> "Games folder connected · $importedCount imported games stored"
             saved != null -> "Games folder connected"
-            importedCount > 0 -> "$importedCount ZIP imports stored privately"
+            importedCount > 0 -> "$importedCount imported games stored privately"
             else -> "No games folder selected yet."
         }
     }
@@ -405,6 +494,7 @@ class MainActivity : Activity() {
     companion object {
         private const val REQUEST_GAMES_FOLDER = 4102
         private const val REQUEST_ZIP_IMPORT = 4103
+        private const val REQUEST_FOLDER_IMPORT = 4104
         private const val MAX_GAME_CANDIDATES = 25
         private const val MAX_DOCUMENTS_PER_GAME = 400
         private val WEB_ENGINE_IDS = setOf(
