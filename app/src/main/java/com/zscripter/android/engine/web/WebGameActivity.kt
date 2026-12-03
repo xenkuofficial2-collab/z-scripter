@@ -165,8 +165,12 @@ class WebGameActivity : Activity() {
                     Toast.makeText(this, "This game has no available web save state.", Toast.LENGTH_SHORT).show()
                     return@evaluateJavascript
                 }
-                val value = org.json.JSONTokener(raw).nextValue()
-                if (value !is JSONObject) throw IllegalStateException("Invalid snapshot")
+                val decoded = org.json.JSONTokener(raw).nextValue()
+                val value = when (decoded) {
+                    is String -> JSONObject(decoded)
+                    is JSONObject -> decoded
+                    else -> throw IllegalStateException("Invalid snapshot")
+                }
                 val target = snapshotFile()
                 target.parentFile?.mkdirs()
                 val temporary = File(target.parentFile, target.name + ".tmp")
