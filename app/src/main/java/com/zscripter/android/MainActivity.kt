@@ -277,7 +277,10 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
-        if (::libraryStore.isInitialized) refreshLibrary()
+        if (::libraryStore.isInitialized) {
+            updateResumeCard()
+            refreshLibrary()
+        }
     }
 
     override fun onDestroy() {
@@ -566,6 +569,7 @@ class MainActivity : Activity() {
                 refreshButton.isEnabled = true
                 result.onSuccess { (entries, externalCandidates, importedCandidates) ->
                     renderImportedGames(importedCandidates)
+                    updateResumeCard()
                     val candidates = externalCandidates + importedCandidates.map {
                         "Imported: ${it.directory.name}" to it.matches
                     }
@@ -618,70 +622,214 @@ class MainActivity : Activity() {
     }
 
     private fun renderImportedGames(candidates: List<ImportedCandidate>) {
-        importedGamesContainer.removeAllViews()
-        if (candidates.isEmpty()) return
+        allImportedCandidates = candidates
+        renderFilterBar()
+        renderFilteredImportedGames()
+    }
 
-        val heading = TextView(this).apply {
-            text = "IMPORTED GAMES"
-            textSize = 13f
-            setTypeface(typeface, Typeface.BOLD)
-            setPadding(4, 12, 4, 10)
-        }
-        importedGamesContainer.addView(heading)
-
-        candidates.forEach { candidate ->
-            val card = LinearLayout(this).apply {
-                orientation = LinearLayout.VERTICAL
-                setPadding(18, 16, 18, 14)
+    private fun renderFilterBar() {
+        filterBar.removeAllViews()
+        val webCount = allImportedCandidates.count { isLaunchableWebGame(it.directory, it.matches) }
+        val filters = listOf(
+            "All" to allImportedCandidates.size,
+            "Web" to webCount,
+            "Pending" to (allImportedCandidates.size - webCount)
+        )
+        filters.forEach { (filter, count) ->
+            val chip = Button(this).apply {
+                text = "$filter $count"
+                isAllCaps = false
+                textSize = 12f
+                setPadding(14, 0, 14, 0)
+                setTextColor(if (selectedFilter == filter) 0xFFFFFFFF.toInt() else 0xFF34313D.toInt())
                 background = GradientDrawable().apply {
-                    setColor(0xFFF0F1F4.toInt())
-                    cornerRadius = 22f
+                    setColor(if (selectedFilter == filter) 0xFF1685F8.toInt() else 0xDFFFFFFF.toInt())
+                    cornerRadius = 20f
                 }
+                setOnClickListener {
+                    selectedFilter = filter
+                    renderFilterBar()
+                    renderFilteredImportedGames()
+                }
+            }
+            filterBar.addView(
+                chip,
+                LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    38
+                ).apply {
+                    marginEnd = 8
+                }
+            )
+        }
+    }
+
+    private fun renderFilteredImportedGames() {
+        if (!::importedGamesContainer.isInitialized) return
+        importedGamesContainer.removeAllViews()
+
+        val filtered = allImportedCandidates.filter { candidate ->
+            val isWeb = isLaunchableWebGame(candidate.directory, candidate.matches)
+            val matchesFilter = when (selectedFilter) {
+                "Web" -> isWeb
+                "Pending" -> !isWeb
+                else -> true
+            }
+            val searchText = candidate.directory.name + " " +
+                candidate.matches.joinToString(" ") { it.displayName }
+            matchesFilter && searchText.contains(searchQuery, ignoreCase = true)
+        }
+
+        if (filtered.isEmpty()) {
+            val empty = TextView(this).apply {
+                text = if (allImportedCandidates.isEmpty()) {
+                    "Your games will appear here. Tap + to import a folder or ZIP."
+                } else {
+                    "No games match this filter."
+                }
+                textSize = 14f
+                setTextColor(0xFF777381.toInt())
+                setPadding(8, 18, 8, 22)
+            }
+            importedGamesContainer.addView(empty)
+            return
+        }
+
+        filtered.forEach { candidate ->
+            val canLaunch = isLaunchableWebGame(candidate.directory, candidate.matches)
+            val card = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(12, 12, 12, 12)
+                background = GradientDrawable().apply {
+                    setColor(0xF9FFFFFF.toInt())
+                    cornerRadius = 18f
+                    setStroke(1, 0x22FFFFFF)
+                }
+            }
+
+            val poster = TextView(this).apply {
+                text = "VN"
+                textSize = 18f
+                setTypeface(typeface, Typeface.BOLD)
+                gravity = Gravity.CENTER
+                setTextColor(0xFFFFFFFF.toInt())
+                background = GradientDrawable(
+                    GradientDrawable.Orientation.TL_BR,
+                    intArrayOf(0xFF6979C8.toInt(), 0xFFB58CC8.toInt())
+                ).apply {
+                    cornerRadius = 12f
+                }
+                layoutParams = LinearLayout.LayoutParams(58, 76).apply {
+                    marginEnd = 12
+                }
+            }
+
+            val details = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
             }
             val title = TextView(this).apply {
                 text = candidate.directory.name
-                textSize = 17f
+                textSize = 16f
+                setTextColor(0xFF252431.toInt())
                 setTypeface(typeface, Typeface.BOLD)
+                maxLines = 2
             }
-            val engineText = if (candidate.matches.isEmpty()) {
-                "Engine not identified"
-            } else {
-                candidate.matches.joinToString(" · ") { it.displayName }
+            val engine = TextView(this).apply {
+                text = if (candidate.matches.isEmpty()) {
+                    "Engine not identified"
+                } else {
+                    candidate.matches.joinToString(" · ") { it.displayName }
+                }
+                textSize = 12f
+                setTextColor(0xFF777381.toInt())
+                setPadding(0, 4, 0, 4)
+                maxLines = 2
             }
-            val details = TextView(this).apply {
-                text = engineText
-                textSize = 13f
-                setPadding(0, 6, 0, 10)
+            val status = TextView(this).apply {
+                text = if (canLaunch) "Web runtime · experimental" else "Imported · runtime pending"
+                textSize = 11f
+                setTextColor(if (canLaunch) 0xFF247A52.toInt() else 0xFF8A6B32.toInt())
             }
-            val canLaunch = isLaunchableWebGame(candidate.directory, candidate.matches)
-            val launch = Button(this).apply {
-                text = if (canLaunch) "Launch game" else "Runtime not available yet"
+            details.addView(title)
+            details.addView(engine)
+            details.addView(status)
+
+            val playButton = Button(this).apply {
+                text = if (canLaunch) "▶" else "…"
+                isAllCaps = false
                 isEnabled = canLaunch
-                if (canLaunch) {
-                    setOnClickListener {
-                        startActivity(
-                            Intent(this@MainActivity, WebGameActivity::class.java)
-                                .putExtra(
-                                    WebGameActivity.EXTRA_GAME_ROOT,
-                                    candidate.directory.absolutePath
-                                )
-                        )
-                    }
+                textSize = 18f
+                setTextColor(0xFFFFFFFF.toInt())
+                background = GradientDrawable().apply {
+                    setColor(if (canLaunch) 0xFF1685F8.toInt() else 0xFFB9BBC3.toInt())
+                    cornerRadius = 14f
+                }
+                setOnClickListener {
+                    if (canLaunch) launchWebGame(candidate.directory)
                 }
             }
-            card.addView(title)
+
+            card.addView(poster)
             card.addView(details)
-            card.addView(launch)
+            card.addView(
+                playButton,
+                LinearLayout.LayoutParams(48, 48).apply {
+                    marginStart = 8
+                }
+            )
             importedGamesContainer.addView(
                 card,
                 LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT
                 ).apply {
-                    bottomMargin = 12
+                    bottomMargin = 10
                 }
             )
         }
+    }
+
+    private fun launchWebGame(directory: File) {
+        getSharedPreferences(PLAY_STATE_PREFERENCES, MODE_PRIVATE)
+            .edit()
+            .putString(KEY_LAST_GAME_ROOT, directory.absolutePath)
+            .apply()
+        updateResumeCard()
+        startActivity(
+            Intent(this, WebGameActivity::class.java)
+                .putExtra(WebGameActivity.EXTRA_GAME_ROOT, directory.absolutePath)
+        )
+    }
+
+    private fun resumeLastGame() {
+        val path = getSharedPreferences(PLAY_STATE_PREFERENCES, MODE_PRIVATE)
+            .getString(KEY_LAST_GAME_ROOT, null) ?: return
+        val directory = runCatching { File(path).canonicalFile }.getOrNull() ?: return
+        val gamesRoot = File(filesDir, "games").canonicalFile
+        if (!directory.isDirectory || !directory.path.startsWith(gamesRoot.path + File.separator)) {
+            updateResumeCard()
+            return
+        }
+        launchWebGame(directory)
+    }
+
+    private fun updateResumeCard() {
+        if (!::resumeSubtitle.isInitialized || !::resumeButton.isInitialized) return
+        val path = getSharedPreferences(PLAY_STATE_PREFERENCES, MODE_PRIVATE)
+            .getString(KEY_LAST_GAME_ROOT, null)
+        val directory = path?.let { runCatching { File(it).canonicalFile }.getOrNull() }
+        val gamesRoot = File(filesDir, "games").canonicalFile
+        val valid = directory != null &&
+            directory.isDirectory &&
+            directory.path.startsWith(gamesRoot.path + File.separator) &&
+            listOf("index.html", "www/index.html", "game.html", "play.html", "package.nw/index.html")
+                .any { File(directory, it).isFile }
+
+        resumeSubtitle.text = if (valid) directory!!.name else "Your recent game will appear here"
+        resumeButton.isEnabled = valid
+        resumeButton.alpha = if (valid) 1f else 0.55f
     }
 
     private fun isLaunchableWebGame(directory: File, matches: List<com.zscripter.android.engine.EngineDetection>): Boolean {
@@ -708,6 +856,8 @@ class MainActivity : Activity() {
         private const val REQUEST_ZIP_IMPORT = 4103
         private const val REQUEST_FOLDER_IMPORT = 4104
         private const val MAX_GAME_CANDIDATES = 25
+        private const val PLAY_STATE_PREFERENCES = "zscripter_play_state"
+        private const val KEY_LAST_GAME_ROOT = "last_game_root"
         private const val MAX_DOCUMENTS_PER_GAME = 400
         private val WEB_ENGINE_IDS = setOf(
             "rpg-maker-mv-mz", "tyranoscript", "webgal", "monogatari", "html5"
