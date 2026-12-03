@@ -40,7 +40,8 @@ object EngineDetector {
         },
         Signature("hsp", "HSP3") { paths ->
             paths.contains("start.ax") || paths.any { it.endsWith(".ax") } ||
-                paths.contains("data.dpm") && (paths.contains("hsp3dish.ini") || paths.any { it.endsWith(".exe") })
+                (paths.contains("data.dpm") && (paths.contains("hsp3dish.ini") || paths.any { it.endsWith(".exe") })) ||
+                (paths.any { it.endsWith(".hsp") } && paths.contains("hsp3dish.ini"))
         },
         Signature("n2system", "N2System") { paths ->
             paths.any { it.substringAfterLast('/').matches(Regex("nss.*\\.npa")) } ||
@@ -66,9 +67,9 @@ object EngineDetector {
                 (paths.contains("system.ini") && paths.any { it.startsWith("boot") && it.endsWith(".iet") })
         },
         Signature("tyranoscript", "TyranoScript / TyranoBuilder") { paths ->
-            paths.contains("index.html") && paths.any {
-                it == "tyrano" || it.startsWith("tyrano/") || it == "data" || it.startsWith("data/")
-            }
+            paths.contains("index.html") &&
+                (paths.contains("tyrano/tyrano.js") || paths.contains("tyrano/libs.js")) &&
+                (paths.contains("data/scenario/first.ks") || paths.contains("data/system/config.tjs"))
         },
         Signature("kirikiri", "KiriKiri") { paths ->
             paths.contains("startup.tjs") || paths.contains("system/initialize.tjs")
@@ -144,8 +145,9 @@ object EngineDetector {
             ) }
         },
         Signature("reallive", "RealLive") { paths ->
-            paths.contains("gameexe.ini") &&
-                (paths.any { it == "seen.txt" || Regex("seen\\d+\\.txt").matches(it.substringAfterLast('/')) } ||
+            paths.any { it == "gameexe.ini" || it.endsWith("/gameexe.ini") } &&
+                (paths.any { it.substringAfterLast('/') == "seen.txt" ||
+                    Regex("seen\\d+\\.txt").matches(it.substringAfterLast('/')) } ||
                     paths.any { it == "kineticdata" || it.startsWith("kineticdata/") ||
                         it == "reallivedata" || it.startsWith("reallivedata/") })
         },
@@ -160,10 +162,11 @@ object EngineDetector {
         Signature("musica", "Musica") { paths ->
             (paths.contains("scr.mip") && paths.contains("res.mip")) ||
                 (paths.contains("scr.pak") && paths.contains("bg.pak")) ||
-                (paths.contains("scr.paz") && paths.any { it.endsWith(".paz") })
+                (paths.contains("scr.paz") && paths.any { it.endsWith(".paz") }) ||
+                (paths.contains("scr.dat") && paths.contains("riddlegarden.exe"))
         },
-        Signature("shiinario", "ShiinaRio") { paths ->
-            paths.any { it == "rio.ini" || it.endsWith(".ini") } &&
+        Signature("shiinario", "ShiinaRio", EngineDetection.Confidence.REVIEW) { paths ->
+            (paths.contains("rio.ini") || paths.any { it.endsWith(".ini") }) &&
                 paths.any { it.endsWith(".war") }
         },
         Signature("entisgls", "EntisGLS (Cotopha)") { paths ->
@@ -201,8 +204,10 @@ object EngineDetector {
                 paths.any { it.endsWith(".mjo") || it.endsWith(".arc") }
         },
         Signature("qlie", "QLIE") { paths ->
-            paths.any { it.startsWith("gamedata/") && it.endsWith(".pack") } ||
-                paths.contains("dll/key.fkey") || paths.contains("startup.s")
+            (paths.any { it.startsWith("gamedata/") && it.endsWith(".pack") } &&
+                (paths.contains("game.dat") || paths.contains("config.txt") || paths.contains("dll/key.fkey"))) ||
+                (paths.any { it.endsWith(".pac") } && paths.contains("dll/key.fkey")) ||
+                (paths.contains("dll/key.fkey") && paths.contains("startup.s"))
         },
         Signature("livemaker", "LiveMaker / LiveNovel") { paths ->
             paths.any { it.endsWith(".lpb") || it.endsWith(".lsb") } ||
