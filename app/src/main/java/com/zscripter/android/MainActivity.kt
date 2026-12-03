@@ -8,6 +8,7 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.DocumentsContract
 import android.view.Gravity
+import android.view.View
 import android.view.ViewGroup
 import java.io.File
 import android.widget.Button
@@ -16,6 +17,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 import com.zscripter.android.engine.DocumentedEngineCatalog
 import com.zscripter.android.engine.EngineDetector
+import com.zscripter.android.engine.web.WebGameActivity
 import com.zscripter.android.library.GameLibraryStore
 import com.zscripter.android.library.SafDirectoryScanner
 import com.zscripter.android.library.SafeZipImporter
@@ -27,6 +29,8 @@ class MainActivity : Activity() {
     private lateinit var folderStatus: TextView
     private lateinit var entriesView: TextView
     private lateinit var refreshButton: Button
+    private lateinit var launchImportedButton: Button
+    private var importedGameToLaunch: File? = null
     private val mainHandler = Handler(Looper.getMainLooper())
     private val ioExecutor: ExecutorService = Executors.newSingleThreadExecutor()
     private lateinit var scanner: SafDirectoryScanner
@@ -69,6 +73,19 @@ class MainActivity : Activity() {
             setOnClickListener { chooseZipArchive() }
         }
 
+        launchImportedButton = Button(this).apply {
+            text = "Launch imported web game"
+            visibility = View.GONE
+            isEnabled = false
+            setOnClickListener {
+                val game = importedGameToLaunch ?: return@setOnClickListener
+                startActivity(
+                    Intent(this@MainActivity, WebGameActivity::class.java)
+                        .putExtra(WebGameActivity.EXTRA_GAME_ROOT, game.absolutePath)
+                )
+            }
+        }
+
         refreshButton = Button(this).apply {
             text = "Refresh library"
             setOnClickListener { refreshLibrary() }
@@ -105,6 +122,7 @@ class MainActivity : Activity() {
         root.addView(subtitle)
         root.addView(chooseFolderButton)
         root.addView(importZipButton)
+        root.addView(launchImportedButton)
         root.addView(refreshButton)
         root.addView(folderStatus)
         root.addView(runtimeStatus)
@@ -192,6 +210,14 @@ class MainActivity : Activity() {
                         .filter { it.isNotBlank() }
                         .toList()
                     val matches = EngineDetector.detect(relativePaths)
+                    val hasWebEntry = listOf(
+                        "index.html", "www/index.html", "game.html", "play.html",
+                        "package.nw/index.html"
+                    ).any { File(imported.directory, it).isFile }
+                    val canLaunchWeb = hasWebEntry && matches.any { it.engineId in WEB_ENGINE_IDS }
+                    importedGameToLaunch = if (canLaunchWeb) imported.directory else null
+                    launchImportedButton.visibility = if (canLaunchWeb) View.VISIBLE else View.GONE
+                    launchImportedButton.isEnabled = canLaunchWeb
                     val engineSummary = if (matches.isEmpty()) {
                         "Engine not identified from the available file markers."
                     } else {
@@ -361,5 +387,8 @@ class MainActivity : Activity() {
         private const val REQUEST_ZIP_IMPORT = 4103
         private const val MAX_GAME_CANDIDATES = 25
         private const val MAX_DOCUMENTS_PER_GAME = 400
+        private val WEB_ENGINE_IDS = setOf(
+            "rpg-maker-mv-mz", "tyranoscript", "webgal", "monogatari", "html5"
+        )
     }
 }
