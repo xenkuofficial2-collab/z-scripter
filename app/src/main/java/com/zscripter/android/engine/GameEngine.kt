@@ -3,10 +3,10 @@ package com.zscripter.android.engine
 import android.net.Uri
 
 /**
- * Contract between the Android app and a concrete game engine.
+ * Runtime-neutral contract shared by ZScripter's independent engine backends.
  *
- * The first implementation will target a Ren'Py runtime built for Android.
- * No iOS framework types or paths should cross this boundary.
+ * Ren'Py is one backend, not the app's only supported engine. Platform-specific
+ * services and native runtime types must stay behind this boundary.
  */
 interface GameEngine {
     suspend fun prepare(gameLocation: Uri): EngineResult
