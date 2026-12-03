@@ -23,15 +23,21 @@ class SafDirectoryScanner(
         }
     }
 
-    fun listChildren(treeUri: Uri): List<GameLibraryEntry> {
+    fun listChildren(treeUri: Uri): List<GameLibraryEntry> =
+        listChildren(treeUri, DocumentsContract.getTreeDocumentId(treeUri))
+
+    /**
+     * Lists one directory inside a previously granted tree. The tree URI remains
+     * the authority boundary; document IDs are never converted to filesystem paths.
+     */
+    fun listChildren(treeUri: Uri, parentDocumentId: String): List<GameLibraryEntry> {
         require(DocumentsContract.isTreeUri(treeUri)) {
             "A persisted SAF tree URI is required."
         }
 
-        val rootDocumentId = DocumentsContract.getTreeDocumentId(treeUri)
         val childrenUri = DocumentsContract.buildChildDocumentsUriUsingTree(
             treeUri,
-            rootDocumentId
+            parentDocumentId
         )
         val projection = arrayOf(
             Document.COLUMN_DOCUMENT_ID,
