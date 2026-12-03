@@ -535,8 +535,7 @@ class MainActivity : Activity() {
 
                 // If the user selected a single game folder instead of a library
                 // parent, inspect that folder only when no child game was found.
-                val resolvedExternal = if (treeUri == null || externalCandidates.isNotEmpty() ||
-                    rootEntries.none { it.isDirectory }) {
+                val resolvedExternal = if (treeUri == null || externalCandidates.isNotEmpty()) {
                     externalCandidates
                 } else {
                     val rootPaths = scanner.scanRelativePaths(
@@ -813,7 +812,8 @@ class MainActivity : Activity() {
         BitmapFactory.decodeFile(file.absolutePath, bounds)
         if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
         var sampleSize = 1
-        while (bounds.outWidth / sampleSize > 512 || bounds.outHeight / sampleSize > 640) {
+        while ((bounds.outWidth / sampleSize > 512 || bounds.outHeight / sampleSize > 640) &&
+            sampleSize < 64) {
             sampleSize *= 2
         }
         return runCatching {
