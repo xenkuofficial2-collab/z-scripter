@@ -6,12 +6,14 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.provider.DocumentsContract
 import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import com.zscripter.android.engine.EngineDetector
 import com.zscripter.android.library.GameLibraryStore
 import com.zscripter.android.library.SafDirectoryScanner
 import java.util.concurrent.ExecutorService
@@ -167,21 +169,57 @@ class MainActivity : Activity() {
         refreshButton.isEnabled = false
         entriesView.text = "Scanning selected folder…"
         ioExecutor.execute {
-            val result = runCatching { scanner.listChildren(treeUri) }
+            val result = runCatching {
+                val rootPaths = scanner.scanRelativePaths(treeUri)
+                val rootMatches = EngineDetector.detect(rootPaths)
+                val rootEntries = scanner.listChildren(treeUri)
+
+                val candidates = if (rootMatches.isNotEmpty()) {
+                    listOf("Selected folder" to rootMatches)
+                } else {
+                    rootEntries.asSequence()
+                        .filter { it.isDirectory }
+                        .take(MAX_GAME_CANDIDATES)
+                        .mapNotNull { folder ->
+                            val documentId = DocumentsContract.getDocumentId(folder.uri)
+                            val paths = scanner.scanRelativePaths(treeUri, documentId)
+                            val matches = EngineDetector.detect(paths)
+                            if (matches.isEmpty()) null else folder.displayName to matches
+                        }
+                        .toList()
+                }
+                rootEntries to candidates
+            }
             mainHandler.post {
                 if (isFinishing || isDestroyed) return@post
                 refreshButton.isEnabled = true
-                result.onSuccess { entries ->
-                    entriesView.text = when {
-                        entries.isEmpty() -> "This folder is empty, or its provider returned no visible items."
-                        else -> entries.joinToString("\n\n") { entry ->
-                            val kind = if (entry.isDirectory) "Folder" else "File"
-                            val size = entry.sizeBytes?.let { " · ${formatBytes(it)}" }.orEmpty()
-                            "$kind · ${entry.displayName}$size"
-                        } + if (entries.size == SafDirectoryScanner.DEFAULT_MAX_ENTRIES) {
-                            "\n\nShowing the first ${entries.size} items. Open a smaller folder for a complete listing."
-                        } else {
-                            ""
+                result.onSuccess { (entries, candidates) ->
+                    val gameSummary = if (candidates.isEmpty()) {
+                        "No known engine signature found yet. This does not mean the game is unsupported."
+                    } else {
+                        candidates.joinToString("\n\n") { (gameName, matches) ->
+                            val engineLines = matches.joinToString("\n") { match ->
+                                val review = if (match.confidence == EngineDetection.Confidence.REVIEW) {
+                                    " · needs review"
+                                } else ""
+                                "  • ${match.displayName}$review"
+                            }
+                            "$gameName\n$engineLines\n  Runtime: not integrated yet"
+                        }
+                    }
+                    val fileSummary = entries.take(120).joinToString("\n") { entry ->
+                        val kind = if (entry.isDirectory) "Folder" else "File"
+                        val size = entry.sizeBytes?.let { " · ${formatBytes(it)}" }.orEmpty()
+                        "$kind · ${entry.displayName}$size"
+                    }
+                    entriesView.text = buildString {
+                        append("GAME DETECTION\n")
+                        append(gameSummary)
+                        append("\n\nFOLDER CONTENTS\n")
+                        append(if (fileSummary.isBlank()) "No visible items." else fileSummary)
+                        if (entries.size > 120) append("\n…and ${entries.size - 120} more items")
+                        if (entries.size == SafDirectoryScanner.DEFAULT_MAX_ENTRIES) {
+                            append("\n\nListing reached the ${entries.size}-item scan limit.")
                         }
                     }
                 }.onFailure { error ->
@@ -203,5 +241,6 @@ class MainActivity : Activity() {
 
     companion object {
         private const val REQUEST_GAMES_FOLDER = 4102
+        private const val MAX_GAME_CANDIDATES = 60
     }
 }
