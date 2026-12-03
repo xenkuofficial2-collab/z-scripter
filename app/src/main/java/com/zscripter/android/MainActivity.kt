@@ -9,11 +9,17 @@ import android.os.Looper
 import android.provider.DocumentsContract
 import android.provider.OpenableColumns
 import android.view.Gravity
+import android.view.View
+import android.text.Editable
+import android.text.TextWatcher
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.view.ViewGroup
 import java.io.File
 import android.widget.Button
+import android.widget.EditText
+import android.widget.HorizontalScrollView
+import android.widget.PopupMenu
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -33,6 +39,13 @@ class MainActivity : Activity() {
     private lateinit var entriesView: TextView
     private lateinit var refreshButton: Button
     private lateinit var importedGamesContainer: LinearLayout
+    private lateinit var filterBar: LinearLayout
+    private lateinit var searchInput: EditText
+    private lateinit var resumeSubtitle: TextView
+    private lateinit var resumeButton: Button
+    private var selectedFilter = "All"
+    private var searchQuery = ""
+    private var allImportedCandidates: List<ImportedCandidate> = emptyList()
     private val mainHandler = Handler(Looper.getMainLooper())
     private val ioExecutor: ExecutorService = Executors.newSingleThreadExecutor()
     private lateinit var scanner: SafDirectoryScanner
@@ -44,72 +57,192 @@ class MainActivity : Activity() {
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER_HORIZONTAL
-            setPadding(28, 48, 28, 28)
+            setPadding(16, 20, 16, 12)
+            background = GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                intArrayOf(0xFFFFEAF1.toInt(), 0xFFF5F1F8.toInt())
+            )
             layoutParams = ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT
             )
         }
 
+        val topBar = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+
+        fun topAction(label: String, onClick: (Button) -> Unit): Button =
+            Button(this).apply {
+                text = label
+                isAllCaps = false
+                textSize = 17f
+                setPadding(8, 0, 8, 0)
+                background = GradientDrawable().apply {
+                    setColor(0xDFFFFFFF.toInt())
+                    cornerRadius = 22f
+                }
+                layoutParams = LinearLayout.LayoutParams(42, 42).apply {
+                    marginEnd = 6
+                }
+                setOnClickListener { onClick(this) }
+            }
+
+        val helpButton = topAction("?") {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://zscripter.com/support/")))
+        }
+
         val title = TextView(this).apply {
-            text = "ZScripter"
-            textSize = 32f
-            gravity = Gravity.CENTER
+            text = "Library"
+            textSize = 28f
+            setTextColor(0xFF20202A.toInt())
+            setTypeface(typeface, Typeface.BOLD)
+            gravity = Gravity.CENTER_VERTICAL
+            layoutParams = LinearLayout.LayoutParams(0, 48, 1f)
         }
 
-        val subtitle = TextView(this).apply {
-            text = "Android port preview"
-            textSize = 16f
-            gravity = Gravity.CENTER
-            setPadding(0, 8, 0, 20)
+        val searchButton = topAction("⌕") {
+            searchInput.visibility = if (searchInput.visibility == View.VISIBLE) View.GONE else View.VISIBLE
+            if (searchInput.visibility == View.VISIBLE) searchInput.requestFocus()
         }
 
-        val chooseFolderButton = Button(this).apply {
-            text = "Choose games folder"
-            setOnClickListener { chooseGamesFolder() }
+        val importButton = topAction("+") { anchor ->
+            PopupMenu(this, anchor).apply {
+                menu.add("Import game folder").setOnMenuItemClickListener {
+                    chooseGameFolderImport()
+                    true
+                }
+                menu.add("Import ZIP").setOnMenuItemClickListener {
+                    chooseZipArchive()
+                    true
+                }
+                menu.add("Connect games folder").setOnMenuItemClickListener {
+                    chooseGamesFolder()
+                    true
+                }
+                show()
+            }
         }
 
-        val importZipButton = Button(this).apply {
-            text = "Import ZIP game"
-            setOnClickListener { chooseZipArchive() }
+        val moreButton = topAction("⋯") { anchor ->
+            PopupMenu(this, anchor).apply {
+                menu.add("Refresh library").setOnMenuItemClickListener {
+                    refreshLibrary()
+                    true
+                }
+                menu.add("Support and help").setOnMenuItemClickListener {
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://zscripter.com/support/")))
+                    true
+                }
+                menu.add("Engine inventory").setOnMenuItemClickListener {
+                    entriesView.text = "45 engine families are catalogued from the iOS bundle. Android runtimes are still being ported."
+                    true
+                }
+                show()
+            }
         }
 
-        val importFolderButton = Button(this).apply {
-            text = "Import game folder"
-            setOnClickListener { chooseGameFolderImport() }
-        }
+        topBar.addView(helpButton)
+        topBar.addView(title)
+        topBar.addView(searchButton)
+        topBar.addView(importButton)
+        topBar.addView(moreButton)
 
-        refreshButton = Button(this).apply {
-            text = "Refresh library"
-            setOnClickListener { refreshLibrary() }
+        searchInput = EditText(this).apply {
+            hint = "Search games"
+            textSize = 15f
+            singleLine = true
+            visibility = View.GONE
+            setPadding(14, 8, 14, 8)
+            background = GradientDrawable().apply {
+                setColor(0xF9FFFFFF.toInt())
+                cornerRadius = 18f
+            }
+            addTextChangedListener(object : TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                    searchQuery = s?.toString().orEmpty()
+                    renderFilteredImportedGames()
+                }
+                override fun afterTextChanged(s: Editable?) = Unit
+            })
         }
 
         folderStatus = TextView(this).apply {
-            textSize = 14f
-            gravity = Gravity.CENTER
-            setPadding(0, 12, 0, 12)
+            textSize = 12f
+            setTextColor(0xFF666270.toInt())
+            setPadding(4, 8, 4, 2)
         }
 
         val runtimeStatus = TextView(this).apply {
-            text = "${DocumentedEngineCatalog.all.size} families inventoried · WebView backend experimental · native runtimes pending"
+            text = "${DocumentedEngineCatalog.all.size} engine families catalogued · WebView experimental"
+            textSize = 11f
+            setTextColor(0xFF777381.toInt())
+            setPadding(4, 0, 4, 10)
+        }
+
+        val resumeCard = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(16, 12, 14, 12)
+            background = GradientDrawable().apply {
+                setColor(0xF9FFFFFF.toInt())
+                cornerRadius = 20f
+            }
+        }
+        val resumeText = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+        }
+        val resumeTitle = TextView(this).apply {
+            text = "Resume Last Game"
             textSize = 14f
-            gravity = Gravity.CENTER
-            setPadding(0, 8, 0, 16)
+            setTextColor(0xFF252431.toInt())
+            setTypeface(typeface, Typeface.BOLD)
+        }
+        resumeSubtitle = TextView(this).apply {
+            text = "Your recent game will appear here"
+            textSize = 12f
+            setTextColor(0xFF777381.toInt())
+            setPadding(0, 4, 0, 0)
+        }
+        resumeText.addView(resumeTitle)
+        resumeText.addView(resumeSubtitle)
+        resumeButton = Button(this).apply {
+            text = "Resume"
+            isAllCaps = false
+            isEnabled = false
+            setTextColor(0xFFFFFFFF.toInt())
+            background = GradientDrawable().apply {
+                setColor(0xFF1685F8.toInt())
+                cornerRadius = 14f
+            }
+            setOnClickListener { resumeLastGame() }
+        }
+        resumeCard.addView(resumeText)
+        resumeCard.addView(resumeButton)
+
+        filterBar = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(0, 14, 0, 8)
         }
 
         entriesView = TextView(this).apply {
-            textSize = 15f
+            textSize = 12f
+            setTextColor(0xFF6B6875.toInt())
             setPadding(4, 8, 4, 8)
         }
 
         importedGamesContainer = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(0, 8, 0, 8)
+            setPadding(0, 4, 0, 8)
         }
 
         val libraryContent = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
+            addView(resumeCard)
+            addView(filterBar)
             addView(entriesView)
             addView(importedGamesContainer)
         }
@@ -123,17 +256,22 @@ class MainActivity : Activity() {
             )
         }
 
-        root.addView(title)
-        root.addView(subtitle)
-        root.addView(chooseFolderButton)
-        root.addView(importZipButton)
-        root.addView(importFolderButton)
-        root.addView(refreshButton)
+        refreshButton = Button(this).apply {
+            text = "Refresh library"
+            visibility = View.GONE
+            setOnClickListener { refreshLibrary() }
+        }
+
+        root.addView(topBar)
+        root.addView(searchInput)
         root.addView(folderStatus)
         root.addView(runtimeStatus)
         root.addView(entriesScroll)
+        root.addView(refreshButton)
         setContentView(root)
         refreshFolderStatus()
+        updateResumeCard()
+        renderFilterBar()
         incomingZipUri(intent)?.let(::importZipArchive)
     }
 
