@@ -10,7 +10,7 @@ The Android foundation is in progress. The current preview includes:
 - Persisted folder permission.
 - Background folder scan and a basic file/folder listing.
 - Bounded recursive metadata inspection of selected game folders.
-- Safe ZIP import into private storage with extraction limits and path traversal protection.
+- Safe ZIP and selected-folder import into private storage with extraction/copy limits and path traversal protection.
 - Experimental local WebView launch path for HTML5, TyranoScript, WebGAL, Monogatari and RPG Maker MV/MZ projects.
 - Early signature-based detection for documented engine families.
 - A 45-family engine inventory extracted from the original iOS bundle.
