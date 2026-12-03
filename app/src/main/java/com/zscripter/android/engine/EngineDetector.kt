@@ -91,8 +91,77 @@ object EngineDetector {
         Signature("onscripter-family", "NScripter / ONScripter / PONScripter", EngineDetection.Confidence.REVIEW) { paths ->
             paths.any { it == "nscript.dat" || it == "0.txt" || it == "nscr.exe" }
         },
-        Signature("reallive", "RealLive", EngineDetection.Confidence.REVIEW) { paths ->
-            paths.any { it == "startup.tjs" } // Ambiguous without the engine's archive/script probe.
+        Signature("reallive", "RealLive") { paths ->
+            paths.contains("gameexe.ini") &&
+                (paths.any { it == "seen.txt" || Regex("seen\\d+\\.txt").matches(it.substringAfterLast('/')) } ||
+                    paths.any { it == "kineticdata" || it.startsWith("kineticdata/") ||
+                        it == "reallivedata" || it.startsWith("reallivedata/") })
+        },
+        Signature("catsystem2", "CatSystem2") { paths ->
+            (paths.contains("scene.int") || paths.any { it.startsWith("scene/") && it.endsWith(".cst") }) &&
+                (paths.contains("config.int") || paths.contains("startup.xml") || paths.contains("config/startup.xml"))
+        },
+        Signature("cmvs", "CMVS") { paths ->
+            (paths.contains("data/pack/start.ps3") || paths.contains("data/pack/start.ps2")) &&
+                paths.contains("data/pack/script.cpz")
+        },
+        Signature("musica", "Musica") { paths ->
+            (paths.contains("scr.mip") && paths.contains("res.mip")) ||
+                (paths.contains("scr.pak") && paths.contains("bg.pak")) ||
+                (paths.contains("scr.paz") && paths.any { it.endsWith(".paz") })
+        },
+        Signature("shiinario", "ShiinaRio") { paths ->
+            paths.any { it == "rio.ini" || it.endsWith(".ini") } &&
+                paths.any { it.endsWith(".war") }
+        },
+        Signature("entisgls", "EntisGLS (Cotopha)") { paths ->
+            paths.any { it.endsWith(".noa") } ||
+                paths.contains("cotopha.xml") || paths.contains("entis-launcher.xml")
+        },
+        Signature("mages", "MAGES.") { paths ->
+            paths.any { it.startsWith("usrdir/") && it.endsWith(".mpk") } ||
+                paths.any { it.contains("/usrdir/") && it.endsWith(".mpk") }
+        },
+        Signature("nitroplus-diesel", "Nitroplus Diesel") { paths ->
+            paths.contains("script.npk") && paths.contains("system.npk") &&
+                (paths.contains("mware.dll") || paths.any { it.endsWith(".exe") })
+        },
+        Signature("vnds", "VNDS") { paths ->
+            paths.contains("info.txt") &&
+                (paths.contains("script/main.scr") || paths.contains("script.zip"))
+        },
+        Signature("leaf", "Leaf") { paths ->
+            paths.contains("max_data.pak") || paths.contains("max2data.pak") ||
+                (paths.contains("lvns3dat.pak") && paths.contains("lvns3scn.pak"))
+        },
+        Signature("alicesoft-system1-3", "AliceSoft System 1–3") { paths ->
+            paths.any { it in setOf("adisk.dat", "gdisk.dat", "agame.dat", "adisk.pat", "system3.ini") }
+        },
+        Signature("alicesoft-system3x", "AliceSoft System 3.5–3.9") { paths ->
+            paths.contains("adisk.ald") || paths.any { it.endsWith("sa.ald") } ||
+                paths.any { it.endsWith(".gr") }
+        },
+        Signature("willplus-advhd", "WillPlus AdvHD") { paths ->
+            paths.contains("rio.arc") && paths.any { it.endsWith(".ws2") }
+        },
+        Signature("majiro", "Majiro") { paths ->
+            paths.contains("majiro.env") &&
+                paths.any { it.endsWith(".mjo") || it.endsWith(".arc") }
+        },
+        Signature("qlie", "QLIE") { paths ->
+            paths.any { it.startsWith("gamedata/") && it.endsWith(".pack") } ||
+                paths.contains("dll/key.fkey") || paths.contains("startup.s")
+        },
+        Signature("livemaker", "LiveMaker / LiveNovel") { paths ->
+            paths.any { it.endsWith(".lpb") || it.endsWith(".lsb") } ||
+                (paths.any { it.endsWith(".dat") } && paths.any { it.endsWith(".ext") })
+        },
+        Signature("ai6win", "AI6WIN / Silky Engine") { paths ->
+            paths.contains("ai6win.ini") || paths.contains("silkys.ini") ||
+                paths.contains("mes.arc") || paths.contains("liblary.lib")
+        },
+        Signature("uk2", "UK2") { paths ->
+            paths.contains("uk2.cfg") && paths.any { it.endsWith(".mes") }
         }
     )
 
@@ -119,6 +188,8 @@ object EngineDetector {
                     "renpy" -> path.endsWith(".rpy") || path.endsWith(".rpyc") || path.startsWith("renpy/")
                     "flash" -> path.endsWith(".swf")
                     "onscripter-family" -> path in setOf("nscript.dat", "0.txt", "nscr.exe")
+                    "reallive" -> path == "gameexe.ini" || path == "seen.txt" || path.startsWith("seen") ||
+                        path.startsWith("kineticdata") || path.startsWith("reallivedata")
                     else -> false
                 }
             }.take(8)
