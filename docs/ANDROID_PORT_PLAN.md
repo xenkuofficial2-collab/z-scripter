@@ -2,13 +2,13 @@
 
 **Source inspected:** `ios-source/Payload/ZScripter.app`  
 **App identity:** ZScripter · bundle ID `com.zky.zscripter` · version `2026.1.1` · iOS minimum 15.0  
-**Audit status:** Initial static inventory. This is not yet a complete runtime, engine, feature, or dependency audit.
+**Audit status:** Extracted bundle tree and bundled encyclopedia inventoried. See [IOS_BUNDLE_AUDIT.md](IOS_BUNDLE_AUDIT.md) for the 45-family engine inventory and 44-framework list. Runtime behavior, dependency provenance, and visual parity still require deeper work.
 
 ## Product requirement: faithful 20+ engine port
 
 The required outcome is a faithful Android port of the supplied ZScripter app, preserving its existing user-facing workflows and support for 20+ game engines. The Android project must not be reduced to a Ren'Py-only launcher.
 
-The engine count is a product requirement supplied by the app owner. The exact engine names, versions, and implementation routes must be extracted from the original app bundle and its runtime behavior before claiming compatibility. Document-type registrations and archive extensions are import capabilities, not proof that a corresponding game engine is implemented.
+The bundled Encyclopedia.json documents 45 engine families/import profiles, and the app bundle contains 44 framework bundles including 33 app-specific ZS* / ZRGSS components. These establish the scope, not Android compatibility. Exact per-engine version ranges and Android implementation routes still need to be mapped. Document-type registrations and archive extensions are import capabilities, not proof that a corresponding game engine is implemented.
 
 Each engine must receive an evidence-backed compatibility record with:
 - Original engine name and supported version range.
@@ -23,7 +23,7 @@ A generic engine registry and adapter boundary should support multiple independe
 
 ## Executive decision
 
-Build a native Android host and integrate Android-compatible runtime backends for every engine supported by the original app. Do not attempt to load the iOS executable, Mach-O frameworks, or iOS native extensions on Android. The uploaded app bundle is the behavioral and resource reference; it is not automatically a complete Android-ready source tree.
+Build a native Android host and integrate Android-compatible runtime backends for every engine supported by the original app. Do not attempt to load the iOS executable, Mach-O frameworks, or iOS native extensions on Android. The uploaded app bundle is the behavioral and resource reference; it is not automatically a complete Android-ready source tree. The main app executable and some engine framework payloads are represented by Git LFS pointers in the repository, and the available binaries are iOS/Mach-O artifacts.
 
 ## Evidence from the uploaded bundle
 
@@ -38,7 +38,10 @@ Build a native Android host and integrate Android-compatible runtime backends fo
 | Game controllers | Game controller profiles include extended, micro, and directional gamepads | Add Android gamepad input mapping and test real controllers. |
 | Cloud | Info.plist contains Dropbox, Google Drive, OneDrive and Box configuration keys | Rebuild OAuth/provider flows; treat client IDs as public-client configuration, never embed client secrets. |
 | Ren'Py adapters | Six Python adapter files plus a JSON SHA-256 manifest | Useful behavioral reference; validate Python and Ren'Py API compatibility before reuse. |
-| Ren'Py engine | `RenPyEngineModulesCP27.framework` is an iOS framework stored via Git LFS | Must obtain/build Android runtime and native extensions; framework cannot be reused as-is. |
+| Ren'Py engine | CP27/CP39/CP312 engine modules and substrates, plus a shared payload catalog covering Ren'Py 6.15–8.6, are present | Build Android-targeted Python ABI runtimes and matching native extensions; iOS frameworks cannot be reused as-is. |
+| Engine inventory | `Encyclopedia.json` documents 45 families; 33 app-specific ZS* / ZRGSS frameworks appear in the app bundle | Use `docs/IOS_BUNDLE_AUDIT.md` as the inventory baseline; implement and verify each backend separately. |
+| RGSS runtime | `ZRGSSRuntime/manifest.json` records Ruby 1.8.7, 1.9.2 and 3.1.3 plus a pinned mkxp-z revision | Build an Android graphics/input/audio backend and compatible Ruby/native extensions. |
+| Web runtimes | EngineContent and EngineOverlays contain Flash, HTML5, Monogatari, RPG Maker, Tyrano and WebGAL content | Port the WebView/runtime bootstrap, local filesystem bridge, save storage, input and patch layers. |
 
 ## Adapter inventory
 
@@ -76,8 +79,8 @@ These files are not a substitute for the native engine. They must be audited for
 
 ## Critical unknowns / blockers
 
-- Complete list of 20+ supported engines and exact version ranges.
-- Exact Ren'Py engine version and complete source/build recipe.
+- Exact version ranges and Android implementation routes for each of the 45 documented engine families.
+- Exact Ren'Py engine module versions and complete Android source/build recipe.
 - Exact CPython 2.7 build configuration and native module ABI requirements.
 - Android-compatible SDL/pygame_sdl2 and other native extension sources.
 - Android runtime/source/build route for every non-Ren'Py engine.
@@ -97,8 +100,8 @@ These files are not a substitute for the native engine. They must be audited for
 
 ## Next audit tasks
 
-- Enumerate all frameworks, dynamic libraries, plug-ins, resource bundles, embedded engines, and LFS objects.
+- Map all 44 framework bundles, dynamic libraries, plug-ins, resource bundles, embedded engines, and LFS objects to the 45-family engine catalog.
 - Inspect app binary metadata and adapter imports/native bridge symbols to map required runtime and platform interfaces.
-- Identify each engine by evidence from launch routing, bundled runtime files, metadata, and test fixtures.
+- Map each engine by evidence from its framework, launch routing, bundled runtime files, encyclopedia metadata, and test fixtures.
 - Add an evidence-backed feature matrix for the main app screens and workflows.
 - Build an engine-by-engine Android compatibility matrix and keep unsupported or blocked engines visible.
