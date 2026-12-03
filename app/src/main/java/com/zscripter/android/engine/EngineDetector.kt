@@ -57,11 +57,13 @@ object EngineDetector {
             paths.any { it in setOf("ai5win.ini", "ai5eng.ini", "ai5win_chs.ini", "syuusaku.ini", "aiwin.ini") }
         },
         Signature("yu-ris", "YU-RIS") { paths ->
-            paths.contains("ysc.ybn") || paths.any { it.endsWith(".ysbin") }
+            paths.contains("ysbin/ysc.ybn") || paths.contains("ysc.ybn") ||
+                paths.any { it.endsWith(".ysbin") || it.endsWith(".ypf") }
         },
         Signature("artemis", "Artemis") { paths ->
-            (paths.contains("root.pfs") || paths.contains("base.pfs")) &&
-                paths.any { it.endsWith(".pfs") || Regex(".*\\.pfs\\.\\d+").matches(it) }
+            ((paths.contains("root.pfs") || paths.contains("base.pfs")) &&
+                paths.any { it.endsWith(".pfs") || Regex(".*\\.pfs\\.\\d+").matches(it) }) ||
+                (paths.contains("system.ini") && paths.any { it.startsWith("boot") && it.endsWith(".iet") })
         },
         Signature("tyranoscript", "TyranoScript / TyranoBuilder") { paths ->
             paths.contains("index.html") && paths.any {
@@ -85,11 +87,58 @@ object EngineDetector {
             paths.any { it == "game" || it.startsWith("game/") } &&
                 paths.any { it.endsWith(".rpy") || it.endsWith(".rpyc") || it.startsWith("renpy/") }
         },
+        Signature("systemnnn", "SystemNNN") { paths ->
+            paths.contains("spt/sys.spt") || paths.any { it.startsWith("spt/") && it.endsWith(".spt") } ||
+                paths.contains("iospack.nya") ||
+                (paths.any { it.startsWith("dwq/") } && paths.any { it.startsWith("init/") })
+        },
+        Signature("pgmmv", "Pixel Game Maker MV") { paths ->
+            paths.contains("resources/data/project.json") || paths.contains("data/project.json")
+        },
+        Signature("knife", "Knife (TYPE-MOON Switch)") { paths ->
+            paths.contains("allscr.mrg") && paths.contains("script_text.mrg") &&
+                paths.any { it.endsWith(".bfsar") || it.endsWith(".nam") }
+        },
+        Signature("zpymo", "PyMO") { paths ->
+            paths.contains("gameconfig.txt") && paths.any { it.startsWith("script/") && it.endsWith(".txt") }
+        },
+        Signature("webgal", "WebGAL") { paths ->
+            paths.contains("index.html") && paths.contains("game/config.txt") &&
+                paths.contains("game/scene/start.txt")
+        },
+        Signature("monogatari", "Monogatari") { paths ->
+            paths.contains("index.html") &&
+                (paths.contains("engine/core/monogatari.js") || paths.contains("js/monogatari.js")) &&
+                paths.contains("js/script.js")
+        },
+        Signature("html5", "HTML5 Game") { paths ->
+            (paths.contains("index.html") || paths.contains("game.html") || paths.contains("play.html")) &&
+                (paths.contains("package.json") || paths.contains("package.nw") ||
+                    paths.contains("resources/app.asar"))
+        },
+        Signature("rpg-maker-2000", "RPG Maker 2000 / 2003") { paths ->
+            (paths.contains("rpg_rt.ldb") && paths.contains("rpg_rt.lmt")) ||
+                (paths.contains("easy_rt.edb") && paths.contains("easy_rt.emt"))
+        },
+        Signature("ikura-vile", "Ikura / ViLE") { paths ->
+            paths.any { it.endsWith(".suf") } &&
+                (paths.contains("isf") || paths.contains("drssnr") ||
+                    (paths.contains("rio.arc") && paths.contains("chip.arc")) ||
+                    (paths.contains("sg.dl1") && paths.contains("wv.dl1")))
+        },
+        Signature("alicesoft-system4", "AliceSoft System 4") { paths ->
+            (paths.contains("system40.ini") || paths.contains("alicestart.ini")) &&
+                paths.any { it.endsWith(".ain") }
+        },
         Signature("flash", "Adobe Flash") { paths ->
             paths.any { it.endsWith(".swf") }
         },
         Signature("onscripter-family", "NScripter / ONScripter / PONScripter", EngineDetection.Confidence.REVIEW) { paths ->
-            paths.any { it == "nscript.dat" || it == "0.txt" || it == "nscr.exe" }
+            paths.any { it in setOf(
+                "0.txt", "00.txt", "0.u", "00.u", "0.utf", "0.utf.txt",
+                "00.utf", "00.utf.txt", "nscr_sec.dat", "nscript.___", "nscript.dat",
+                "pscript.dat", "script.file", "onscript.nt2", "onscript.nt3"
+            ) }
         },
         Signature("reallive", "RealLive") { paths ->
             paths.contains("gameexe.ini") &&
@@ -187,7 +236,11 @@ object EngineDetector {
                     "rpg-maker-xp-vx" -> path == "game.ini" || path.startsWith("data/")
                     "renpy" -> path.endsWith(".rpy") || path.endsWith(".rpyc") || path.startsWith("renpy/")
                     "flash" -> path.endsWith(".swf")
-                    "onscripter-family" -> path in setOf("nscript.dat", "0.txt", "nscr.exe")
+                    "onscripter-family" -> path in setOf(
+                        "0.txt", "00.txt", "0.u", "00.u", "0.utf", "0.utf.txt",
+                        "00.utf", "00.utf.txt", "nscr_sec.dat", "nscript.___", "nscript.dat",
+                        "pscript.dat", "script.file", "onscript.nt2", "onscript.nt3"
+                    )
                     "reallive" -> path == "gameexe.ini" || path == "seen.txt" || path.startsWith("seen") ||
                         path.startsWith("kineticdata") || path.startsWith("reallivedata")
                     else -> false
