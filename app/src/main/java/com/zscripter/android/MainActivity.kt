@@ -13,12 +13,13 @@ import android.view.View
 import android.text.Editable
 import android.text.TextWatcher
 import android.graphics.Typeface
+import android.graphics.BitmapFactory
 import android.graphics.drawable.GradientDrawable
 import android.view.ViewGroup
 import java.io.File
 import android.widget.Button
 import android.widget.EditText
-import android.widget.HorizontalScrollView
+import android.widget.ImageView
 import android.widget.PopupMenu
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -472,8 +473,10 @@ class MainActivity : Activity() {
                         append("${imported.entryCount} archive entries · ${formatBytes(imported.expandedBytes)} extracted")
                         append("\n\nENGINE DETECTION\n")
                         append(engineSummary)
-                        append("\n\nRuntime status: Android game runtime not integrated yet.")
+                        append("\n\nRuntime status: WebView experimental; native engines pending.")
                     }
+                    refreshFolderStatus()
+                    refreshLibrary()
                 }.onFailure { error ->
                     entriesView.text = "ZIP import failed: ${error.localizedMessage ?: "invalid or unsupported archive"}"
                 }
@@ -590,24 +593,19 @@ class MainActivity : Activity() {
                             "$gameName\n$engineLines\n  Runtime: not integrated yet"
                         }
                     }
-                    val fileSummary = if (treeUri == null) {
-                        "No external games folder selected."
+                    entriesView.text = if (treeUri == null) {
+                        if (importedCandidates.isEmpty()) "No games imported yet."
+                        else "${importedCandidates.size} imported games · private library"
                     } else {
-                        entries.take(120).joinToString("\n") { entry ->
-                            val kind = if (entry.isDirectory) "Folder" else "File"
-                            val size = entry.sizeBytes?.let { " · ${formatBytes(it)}" }.orEmpty()
-                            "$kind · ${entry.displayName}$size"
+                        val detectedText = if (externalCandidates.isEmpty()) {
+                            "No known engine markers found in the connected folder."
+                        } else {
+                            externalCandidates.joinToString("\n") { (name, matches) ->
+                                val engineNames = matches.joinToString(" · ") { it.displayName }
+                                "• $name — $engineNames"
+                            }
                         }
-                    }
-                    entriesView.text = buildString {
-                        append("GAME LIBRARY · ${candidates.size} detected/imported folders\n")
-                        append(gameSummary)
-                        append("\n\nFOLDER CONTENTS\n")
-                        append(if (fileSummary.isBlank()) "No visible items." else fileSummary)
-                        if (entries.size > 120) append("\n…and ${entries.size - 120} more items")
-                        if (entries.size == SafDirectoryScanner.DEFAULT_MAX_ENTRIES) {
-                            append("\n\nListing reached the ${entries.size}-item scan limit.")
-                        }
+                        "Connected folder · ${entries.size} visible items\n$detectedText"
                     }
                     refreshFolderStatus()
                 }.onFailure { error ->
@@ -708,20 +706,45 @@ class MainActivity : Activity() {
                 }
             }
 
-            val poster = TextView(this).apply {
-                text = "VN"
-                textSize = 18f
-                setTypeface(typeface, Typeface.BOLD)
-                gravity = Gravity.CENTER
-                setTextColor(0xFFFFFFFF.toInt())
-                background = GradientDrawable(
-                    GradientDrawable.Orientation.TL_BR,
-                    intArrayOf(0xFF6979C8.toInt(), 0xFFB58CC8.toInt())
-                ).apply {
-                    cornerRadius = 12f
+            val coverFile = findCoverImage(candidate.directory)
+            val poster: View = if (coverFile != null) {
+                val bitmap = decodeCover(coverFile)
+                if (bitmap != null) {
+                    ImageView(this).apply {
+                        setImageBitmap(bitmap)
+                        scaleType = ImageView.ScaleType.CENTER_CROP
+                        background = GradientDrawable().apply { cornerRadius = 12f }
+                        clipToOutline = true
+                        layoutParams = LinearLayout.LayoutParams(58, 76).apply {
+                            marginEnd = 12
+                        }
+                    }
+                } else {
+                    TextView(this).apply {
+                        text = "VN"
+                        textSize = 18f
+                        setTypeface(typeface, Typeface.BOLD)
+                        gravity = Gravity.CENTER
+                        setTextColor(0xFFFFFFFF.toInt())
+                        background = GradientDrawable(
+                            GradientDrawable.Orientation.TL_BR,
+                            intArrayOf(0xFF6979C8.toInt(), 0xFFB58CC8.toInt())
+                        ).apply { cornerRadius = 12f }
+                        layoutParams = LinearLayout.LayoutParams(58, 76).apply { marginEnd = 12 }
+                    }
                 }
-                layoutParams = LinearLayout.LayoutParams(58, 76).apply {
-                    marginEnd = 12
+            } else {
+                TextView(this).apply {
+                    text = "VN"
+                    textSize = 18f
+                    setTypeface(typeface, Typeface.BOLD)
+                    gravity = Gravity.CENTER
+                    setTextColor(0xFFFFFFFF.toInt())
+                    background = GradientDrawable(
+                        GradientDrawable.Orientation.TL_BR,
+                        intArrayOf(0xFF6979C8.toInt(), 0xFFB58CC8.toInt())
+                    ).apply { cornerRadius = 12f }
+                    layoutParams = LinearLayout.LayoutParams(58, 76).apply { marginEnd = 12 }
                 }
             }
 
@@ -789,6 +812,34 @@ class MainActivity : Activity() {
                 }
             )
         }
+    }
+
+    private fun findCoverImage(directory: File): File? {
+        val candidates = listOf(
+            "cover.webp", "cover.png", "cover.jpg", "cover.jpeg",
+            "thumbnail.png", "thumbnail.jpg", "thumb.png",
+            "icon.png", "icon.jpg", "gameicon.png",
+            "www/icon/icon.png", "www/icon.png", "game/icon.png"
+        )
+        return candidates.asSequence()
+            .map { File(directory, it) }
+            .firstOrNull { it.isFile && it.length() in 1..(24L * 1024L * 1024L) }
+    }
+
+    private fun decodeCover(file: File): android.graphics.Bitmap? {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeFile(file.absolutePath, bounds)
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
+        var sampleSize = 1
+        while (bounds.outWidth / sampleSize > 512 || bounds.outHeight / sampleSize > 640) {
+            sampleSize *= 2
+        }
+        return runCatching {
+            BitmapFactory.decodeFile(
+                file.absolutePath,
+                BitmapFactory.Options().apply { inSampleSize = sampleSize }
+            )
+        }.getOrNull()
     }
 
     private fun launchWebGame(directory: File) {
