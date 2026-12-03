@@ -273,7 +273,19 @@ class MainActivity : Activity() {
         refreshFolderStatus()
         updateResumeCard()
         renderFilterBar()
-        incomingZipUri(intent)?.let(::importZipArchive)
+        incomingZipUri(intent)?.let(::importZipArchive) ?: handleDeepLink(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleDeepLink(intent)
+    }
+
+    private fun handleDeepLink(incoming: Intent) {
+        val uri = incoming.data?.takeIf { it.scheme == "zscripter" } ?: return
+        val route = uri.host ?: uri.pathSegments.firstOrNull() ?: "unknown"
+        entriesView.text = "ZScripter link received: $route\nThis Android link route is not mapped yet."
     }
 
     override fun onResume() {
