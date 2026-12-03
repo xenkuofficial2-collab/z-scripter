@@ -170,25 +170,39 @@ class MainActivity : Activity() {
         entriesView.text = "Scanning selected folder…"
         ioExecutor.execute {
             val result = runCatching {
-                val rootPaths = scanner.scanRelativePaths(treeUri)
-                val rootMatches = EngineDetector.detect(rootPaths)
                 val rootEntries = scanner.listChildren(treeUri)
+                val candidates = rootEntries.asSequence()
+                    .filter { it.isDirectory }
+                    .take(MAX_GAME_CANDIDATES)
+                    .mapNotNull { folder ->
+                        val documentId = DocumentsContract.getDocumentId(folder.uri)
+                        val paths = scanner.scanRelativePaths(
+                            treeUri,
+                            documentId,
+                            maxDepth = 3,
+                            maxDocuments = MAX_DOCUMENTS_PER_GAME
+                        )
+                        val matches = EngineDetector.detect(paths)
+                        if (matches.isEmpty()) null else folder.displayName to matches
+                    }
+                    .toList()
 
-                val candidates = if (rootMatches.isNotEmpty()) {
-                    listOf("Selected folder" to rootMatches)
+                // If the user selected a single game folder instead of a library
+                // parent, inspect that folder only when no child game was found.
+                val resolvedCandidates = if (candidates.isNotEmpty() ||
+                    rootEntries.none { it.isDirectory }) {
+                    candidates
                 } else {
-                    rootEntries.asSequence()
-                        .filter { it.isDirectory }
-                        .take(MAX_GAME_CANDIDATES)
-                        .mapNotNull { folder ->
-                            val documentId = DocumentsContract.getDocumentId(folder.uri)
-                            val paths = scanner.scanRelativePaths(treeUri, documentId)
-                            val matches = EngineDetector.detect(paths)
-                            if (matches.isEmpty()) null else folder.displayName to matches
-                        }
-                        .toList()
+                    val rootPaths = scanner.scanRelativePaths(
+                        treeUri,
+                        maxDepth = 3,
+                        maxDocuments = MAX_DOCUMENTS_PER_GAME
+                    )
+                    val rootMatches = EngineDetector.detect(rootPaths)
+                    if (rootMatches.isEmpty()) emptyList()
+                    else listOf("Selected folder" to rootMatches)
                 }
-                rootEntries to candidates
+                rootEntries to resolvedCandidates
             }
             mainHandler.post {
                 if (isFinishing || isDestroyed) return@post
@@ -241,6 +255,7 @@ class MainActivity : Activity() {
 
     companion object {
         private const val REQUEST_GAMES_FOLDER = 4102
-        private const val MAX_GAME_CANDIDATES = 60
+        private const val MAX_GAME_CANDIDATES = 25
+        private const val MAX_DOCUMENTS_PER_GAME = 400
     }
 }
