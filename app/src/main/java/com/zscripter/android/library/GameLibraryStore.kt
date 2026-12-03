@@ -19,12 +19,11 @@ class GameLibraryStore(context: Context) {
         Context.MODE_PRIVATE
     )
 
-    fun saveGamesTree(uri: Uri, grantedFlags: Int = Intent.FLAG_GRANT_READ_URI_PERMISSION) {
+    fun saveGamesTree(uri: Uri) {
         val previous = getGamesTree()
         if (previous != null && previous != uri) {
-            releaseReadGrant(previous)
+            releasePersistedGrant(previous)
         }
-
         preferences.edit().putString(KEY_GAMES_TREE_URI, uri.toString()).apply()
     }
 
@@ -36,15 +35,21 @@ class GameLibraryStore(context: Context) {
     fun clearGamesTree() {
         val previous = getGamesTree()
         preferences.edit().remove(KEY_GAMES_TREE_URI).apply()
-        if (previous != null) releaseReadGrant(previous)
+        if (previous != null) releasePersistedGrant(previous)
     }
 
-    private fun releaseReadGrant(uri: Uri) {
-        runCatching {
-            resolver.releasePersistableUriPermission(
-                uri,
-                Intent.FLAG_GRANT_READ_URI_PERMISSION
-            )
+    private fun releasePersistedGrant(uri: Uri) {
+        val permission = resolver.persistedUriPermissions.firstOrNull { it.uri == uri }
+            ?: return
+        var flags = 0
+        if (permission.isReadPermission) {
+            flags = flags or Intent.FLAG_GRANT_READ_URI_PERMISSION
+        }
+        if (permission.isWritePermission) {
+            flags = flags or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+        }
+        if (flags != 0) {
+            runCatching { resolver.releasePersistableUriPermission(uri, flags) }
         }
     }
 
