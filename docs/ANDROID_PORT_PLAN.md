@@ -60,7 +60,7 @@ These files are not a substitute for the native engine. They must be audited for
 ## Proposed Android architecture
 
 1. **Android app shell (Kotlin):** activity/navigation, app lifecycle, theme, settings, and user-facing error handling.
-2. **Library and storage layer:** SAF-based import, app-private game directories, persisted URI permissions, metadata database, and safe archive inspection.
+2. **Library and storage layer:** SAF-based folder import, bounded ZIP/archive import, app-private game directories, persisted URI permissions, metadata database, and safe archive inspection.
 3. **Engine registry:** evidence-backed engine descriptors, detection rules, version constraints, capability declarations, and backend selection.
 4. **Runtime backend boundary:** install/start/pause/resume/save/stop, input/audio/display hooks, logs, and structured failure reporting. Each engine backend owns its own runtime-specific behavior.
 5. **Runtime modules:** Android-compatible Ren'Py/CPython and other required runtimes, with ABI-specific native artifacts isolated and version-pinned.
