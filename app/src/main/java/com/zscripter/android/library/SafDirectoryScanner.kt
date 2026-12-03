@@ -1,27 +1,38 @@
 package com.zscripter.android.library
 
 import android.content.ContentResolver
+import android.database.Cursor
 import android.net.Uri
 import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
-import android.database.Cursor
 
 /**
- * Read-only scanner for a user-granted SAF tree.
+ * Bounded, read-only scanner for a user-granted SAF tree.
  *
- * It deliberately lists one directory at a time. Recursive discovery and
- * archive inspection will be layered on top with explicit depth and size caps.
+ * Providers are not perfectly consistent: some omit optional metadata columns
+ * or reject sort orders. The scanner therefore requests the minimum identity
+ * columns, reads optional metadata only when available, and sorts locally.
  */
 class SafDirectoryScanner(
-    private val contentResolver: ContentResolver
+    private val contentResolver: ContentResolver,
+    private val maxEntries: Int = DEFAULT_MAX_ENTRIES
 ) {
+    init {
+        require(maxEntries in 1..HARD_MAX_ENTRIES) {
+            "maxEntries must be between 1 and $HARD_MAX_ENTRIES."
+        }
+    }
+
     fun listChildren(treeUri: Uri): List<GameLibraryEntry> {
-        val rootDocumentId = DocumentsContract.getDocumentId(treeUri)
+        require(DocumentsContract.isTreeUri(treeUri)) {
+            "A persisted SAF tree URI is required."
+        }
+
+        val rootDocumentId = DocumentsContract.getTreeDocumentId(treeUri)
         val childrenUri = DocumentsContract.buildChildDocumentsUriUsingTree(
             treeUri,
             rootDocumentId
         )
-
         val projection = arrayOf(
             Document.COLUMN_DOCUMENT_ID,
             Document.COLUMN_DISPLAY_NAME,
@@ -30,32 +41,34 @@ class SafDirectoryScanner(
             Document.COLUMN_LAST_MODIFIED
         )
 
-        val entries = mutableListOf<GameLibraryEntry>()
-        val cursor: Cursor = contentResolver.query(
-            childrenUri,
-            projection,
-            null,
-            null,
-            "${Document.COLUMN_DISPLAY_NAME} COLLATE NOCASE ASC"
-        ) ?: return emptyList()
+        val cursor = queryChildren(childrenUri, projection) ?: return emptyList()
+        val entries = ArrayList<GameLibraryEntry>()
 
         cursor.use {
-            val idColumn = it.getColumnIndexOrThrow(Document.COLUMN_DOCUMENT_ID)
-            val nameColumn = it.getColumnIndexOrThrow(Document.COLUMN_DISPLAY_NAME)
-            val mimeColumn = it.getColumnIndexOrThrow(Document.COLUMN_MIME_TYPE)
-            val sizeColumn = it.getColumnIndexOrThrow(Document.COLUMN_SIZE)
-            val modifiedColumn = it.getColumnIndexOrThrow(Document.COLUMN_LAST_MODIFIED)
+            val idColumn = it.getColumnIndex(Document.COLUMN_DOCUMENT_ID)
+            val nameColumn = it.getColumnIndex(Document.COLUMN_DISPLAY_NAME)
+            val mimeColumn = it.getColumnIndex(Document.COLUMN_MIME_TYPE)
+            val sizeColumn = it.getColumnIndex(Document.COLUMN_SIZE)
+            val modifiedColumn = it.getColumnIndex(Document.COLUMN_LAST_MODIFIED)
 
-            while (it.moveToNext()) {
-                val documentId = it.getString(idColumn) ?: continue
-                val name = it.getString(nameColumn) ?: continue
-                val mimeType = it.getString(mimeColumn)
+            require(idColumn >= 0 && nameColumn >= 0) {
+                "The selected storage provider did not return document identity fields."
+            }
+
+            while (it.moveToNext() && entries.size < maxEntries) {
+                val documentId = it.getString(idColumn)?.takeIf(String::isNotBlank) ?: continue
+                val name = it.getString(nameColumn)?.takeIf(String::isNotBlank) ?: continue
+                val mimeType = mimeColumn.takeIf { index -> index >= 0 }
+                    ?.let { index -> it.getString(index) }
+
                 val childUri = DocumentsContract.buildDocumentUriUsingTree(
                     treeUri,
                     documentId
                 )
-                val size = if (it.isNull(sizeColumn)) null else it.getLong(sizeColumn)
-                val modified = if (it.isNull(modifiedColumn)) null else it.getLong(modifiedColumn)
+                val size = sizeColumn.takeIf { index -> index >= 0 && !it.isNull(index) }
+                    ?.let(it::getLong)
+                val modified = modifiedColumn.takeIf { index -> index >= 0 && !it.isNull(index) }
+                    ?.let(it::getLong)
 
                 entries += GameLibraryEntry(
                     uri = childUri,
@@ -68,6 +81,23 @@ class SafDirectoryScanner(
             }
         }
 
-        return entries
+        return entries.sortedWith(
+            compareBy<GameLibraryEntry> { !it.isDirectory }
+                .thenBy(String.CASE_INSENSITIVE_ORDER) { it.displayName }
+        )
+    }
+
+    private fun queryChildren(uri: Uri, projection: Array<String>): Cursor? {
+        return try {
+            contentResolver.query(uri, projection, null, null, null)
+        } catch (unsupportedSortOrQuery: IllegalArgumentException) {
+            // Some document providers reject otherwise valid query arguments.
+            contentResolver.query(uri, projection, null, null, null)
+        }
+    }
+
+    companion object {
+        const val DEFAULT_MAX_ENTRIES = 500
+        const val HARD_MAX_ENTRIES = 2_000
     }
 }
