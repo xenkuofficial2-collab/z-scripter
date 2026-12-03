@@ -246,7 +246,7 @@ class MainActivity : Activity() {
 
         entriesView = TextView(this).apply {
             textSize = 12f
-            setTextColor(0xFF6B6875.toInt())
+            setTextColor(palette.secondaryText)
             setPadding(4, 8, 4, 8)
         }
 
