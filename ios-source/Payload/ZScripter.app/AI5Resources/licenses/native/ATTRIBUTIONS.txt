@@ -1,0 +1,13 @@
+Native library attribution for the observed development dependency graph
+
+This software uses FreeType 2.14.3 and is based in part on the work of the FreeType Team (https://freetype.org).
+The complete FreeType Project License, copyright notices and warranty disclaimer are retained in freetype-2.14.3/docs/FTL.TXT and its accompanying source notices.
+
+This software is based in part on the work of the Independent JPEG Group.
+The applicable FFmpeg 8.1.1 source notices are retained in ffmpeg-8.1.1/LICENSE.md and in the complete source archive.
+
+This software uses LAME 4.0 (https://lame.sourceforge.io/). Its exact GNU Library General Public License and accompanying notices are retained in lame-4.0/COPYING and lame-4.0/LICENSE.
+
+mpg123: Copyright (c) 1995-2020 by Michael Hipp and others; free software under the terms of the LGPL v2.1. The complete supplied terms and author records are retained in mpg123-1.33.7/COPYING and mpg123-1.33.7/AUTHORS.
+
+These acknowledgements supplement the exact upstream notices in this directory; they do not replace any license, select a combined release license or claim completion of a recipient-facing source distribution.

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>SinfPaths</key>
+	<array>
+		<string>SC_Info/ZScripter.sinf</string>
+	</array>
+	<key>SinfReplicationPaths</key>
+	<array>
+		<string>Frameworks/MetalANGLE.framework/SC_Info/MetalANGLE.sinf</string>
+		<string>Frameworks/RenPyEngineModulesCP27.framework/SC_Info/RenPyEngineModulesCP27.sinf</string>
+		<string>Frameworks/RenPyEngineModulesCP312.framework/SC_Info/RenPyEngineModulesCP312.sinf</string>
+		<string>Frameworks/RenPyEngineModulesCP39.framework/SC_Info/RenPyEngineModulesCP39.sinf</string>
+		<string>Frameworks/RenPySubstrateCP27.framework/SC_Info/RenPySubstrateCP27.sinf</string>
+		<string>Frameworks/RenPySubstrateCP312.framework/SC_Info/RenPySubstrateCP312.sinf</string>
+		<string>Frameworks/RenPySubstrateCP39.framework/SC_Info/RenPySubstrateCP39.sinf</string>
+		<string>Frameworks/SDL3.framework/SC_Info/SDL3.sinf</string>
+		<string>Frameworks/ZRGSS.framework/SC_Info/ZRGSS.sinf</string>
+		<string>Frameworks/ZSAdvHD.framework/SC_Info/ZSAdvHD.sinf</string>
+		<string>Frameworks/ZSAi6Win.framework/SC_Info/ZSAi6Win.sinf</string>
+		<string>Frameworks/ZSCMVS.framework/SC_Info/ZSCMVS.sinf</string>
+		<string>Frameworks/ZSCatSystem2Emote.framework/SC_Info/ZSCatSystem2Emote.sinf</string>
+		<string>Frameworks/ZSDiesel.framework/SC_Info/ZSDiesel.sinf</string>
+		<string>Frameworks/ZSEntisGLS.framework/SC_Info/ZSEntisGLS.sinf</string>
+		<string>Frameworks/ZSEthornell.framework/SC_Info/ZSEthornell.sinf</string>
+		<string>Frameworks/ZSIkura.framework/SC_Info/ZSIkura.sinf</string>
+		<string>Frameworks/ZSImpacto.framework/SC_Info/ZSImpacto.sinf</string>
+		<string>Frameworks/ZSKiriSDL2.framework/SC_Info/ZSKiriSDL2.sinf</string>
+		<string>Frameworks/ZSKnife.framework/SC_Info/ZSKnife.sinf</string>
+		<string>Frameworks/ZSLiveMaker.framework/SC_Info/ZSLiveMaker.sinf</string>
+		<string>Frameworks/ZSMajiro.framework/SC_Info/ZSMajiro.sinf</string>
+		<string>Frameworks/ZSMusica.framework/SC_Info/ZSMusica.sinf</string>
+		<string>Frameworks/ZSN2System.framework/SC_Info/ZSN2System.sinf</string>
+		<string>Frameworks/ZSOpenHSP.framework/SC_Info/ZSOpenHSP.sinf</string>
+		<string>Frameworks/ZSPGMMV.framework/SC_Info/ZSPGMMV.sinf</string>
+		<string>Frameworks/ZSQlie.framework/SC_Info/ZSQlie.sinf</string>
+		<string>Frameworks/ZSRFVP.framework/SC_Info/ZSRFVP.sinf</string>
+		<string>Frameworks/ZSRenPySDL3.framework/SC_Info/ZSRenPySDL3.sinf</string>
+		<string>Frameworks/ZSShiinaRio.framework/SC_Info/ZSShiinaRio.sinf</string>
+		<string>Frameworks/ZSSoftPAL.framework/SC_Info/ZSSoftPAL.sinf</string>
+		<string>Frameworks/ZSSystem3.framework/SC_Info/ZSSystem3.sinf</string>
+		<string>Frameworks/ZSSystem4.framework/SC_Info/ZSSystem4.sinf</string>
+		<string>Frameworks/ZSSystemNNN.framework/SC_Info/ZSSystemNNN.sinf</string>
+		<string>Frameworks/ZSVNDS.framework/SC_Info/ZSVNDS.sinf</string>
+		<string>Frameworks/ZSXSystem35.framework/SC_Info/ZSXSystem35.sinf</string>
+		<string>Frameworks/ZSYURIS.framework/SC_Info/ZSYURIS.sinf</string>
+		<string>Frameworks/ZSZLeaf.framework/SC_Info/ZSZLeaf.sinf</string>
+		<string>Frameworks/ZSZPyMO.framework/SC_Info/ZSZPyMO.sinf</string>
+		<string>Frameworks/ZSZRPG2000.framework/SC_Info/ZSZRPG2000.sinf</string>
+		<string>Frameworks/ZSiglusRS.framework/SC_Info/ZSiglusRS.sinf</string>
+		<string>Frameworks/ass.framework/SC_Info/ass.sinf</string>
+		<string>Frameworks/mpg123.framework/SC_Info/mpg123.sinf</string>
+		<string>Frameworks/sndfile.framework/SC_Info/sndfile.sinf</string>
+		<string>PlugIns/ZScripterWidgets.appex/SC_Info/ZScripterWidgets.sinf</string>
+		<string>SC_Info/ZScripter.sinf</string>
+	</array>
+</dict>
+</plist>

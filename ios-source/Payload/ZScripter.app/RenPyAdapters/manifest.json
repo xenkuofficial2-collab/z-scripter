@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "sha256": {
+    "ZSRenPyGamePatches.py": "a9805ffca6a7db3d9cf0a43847ef1060dccdf5b5fe082a958e2d871451e497fb",
+    "ZSRenPyProgress.py": "1347df70350499b1069e273fd152d15fdb02a609bab1c8b2e70f19bf5337f47a",
+    "ZSRenPyPythonLifecycle.py": "faafc84a273cc2292edab3d6ac3322653c9d7fd8a8a894732715bc9a473b0180",
+    "ZSRenPyPythonLifecyclePy27.py": "9f447296e65b9752cdafbb904a47ce9b31944c0c54ce7089207d3ae238fe2b5e",
+    "ZSRenPyTranslation.py": "2e1b2d6231158b984c1664582ff1703b42d36c92beef9d0ecaeca137ac0fb622",
+    "ZSRenPyTranslationRendering.py": "3912dc24f0123ae66e77932cbf6dd537a61eff2fc9a31209bd87919d2e27cc39"
+  },
+  "source_sha256": {
+    "ZSRenPyGamePatches.py": "75ac3301840564b40ce642b102f73b383dcd085180cbfaa502237fc262a8a5b4",
+    "ZSRenPyProgress.py": "6e27a4297a8fc5f1b4d13e61d032f2a7229686b4bbc1c3de5cf6cdfab5703e2f",
+    "ZSRenPyPythonLifecycle.py": "5928e92ba2ac5c0db3bfc7fd2f57adddeb9c67312c253fd6a8cf672362d94b2f",
+    "ZSRenPyPythonLifecyclePy27.py": "89784ceb38b147059d676d1a03d682461250224c0fb4ae57629e3f32e422bf54",
+    "ZSRenPyTranslation.py": "2c7c9183d924abb74ab4548f81a1c9e3429d491e0bc52240515ad614c383ac2a",
+    "ZSRenPyTranslationRendering.py": "ef3a1bb92f3368a37b75389b42223b849fba99da556653d082c95a94bb42d0ca"
+  }
+}

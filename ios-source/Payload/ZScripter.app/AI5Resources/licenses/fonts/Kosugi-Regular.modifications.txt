@@ -1,0 +1,10 @@
+PROMINENT NOTICE: PRIOR KOSUGI BINARY SERIALIZATION DIFFERENCE
+
+The bundled Kosugi-Regular.ttf is the unchanged font resource from AI5 commit 641645f5a27428448bd4ee17edb7facac71cafc0, retained in the pinned AI5 tree ad7a703f1c9f56e127d23c10d54fec0dcd4eaef3.
+Its SHA-256 is 9abd4ad034979479a791fac5da170f68b4712dc2509de1c7be8a74313e0a5037.
+
+This binary differs from the identified official Kosugi 4.002 font at Google Fonts Kosugi commit 75171a2738135ab888549e76a9037e826094f0ce (SHA-256 f5e81d6a6b865d9b88c54d2d3c16bcaa3b239dfcefaf2a62976ac9dc7574bab7). The glyf, hmtx and loca table bytes are identical; other serialization/table bytes differ and the AI5 copy lacks the reference DSIG table.
+
+The earlier transformation command, author and date are unknown. This notice reports the recorded difference and does not invent that history or claim a whole-file primary match. AI5 Zig packaging copies the existing font unchanged and does not modify its bytes or metadata.
+
+Kosugi remains under the Apache License, Version 2.0. Retain this notice prominently with the font, Kosugi-Regular.license, Kosugi-AUTHORS.txt and Kosugi-Regular-embedded-notice.txt. The engine or combined binary GPL terms do not replace the font license.

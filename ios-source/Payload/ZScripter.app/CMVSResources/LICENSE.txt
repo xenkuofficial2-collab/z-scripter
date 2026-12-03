@@ -1,0 +1,7 @@
+The ZScripter CMVS adapter (crates/cmvs-ios, crates/cmvs-zhost, include) and the
+pinned cmvs-rs sources under upstream/ are licensed under either of
+
+- Apache License, Version 2.0 (licenses/cmvs-rs-LICENSE-APACHE.txt), or
+- MIT License (licenses/cmvs-rs-LICENSE-MIT.txt)
+
+at your option, matching cmvs-rs.

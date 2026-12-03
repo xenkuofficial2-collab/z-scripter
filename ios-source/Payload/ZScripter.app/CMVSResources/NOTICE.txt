@@ -1,0 +1,7 @@
+cmvs-rs
+Copyright gkouen and contributors
+https://github.com/Shizuku-in/cmvs-rs (revision 4edaab5bf992e8f4b13ec433821a1f50ccfdcb3a)
+
+Licensed under the MIT License or the Apache License 2.0, at your option.
+This copy is modified. Its PS2A, LZSS, CPZ6 and PB3B readers draw on
+CMVS-Engine, Copyright (c) 2017 X'moe, under the MIT License.

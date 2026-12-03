@@ -1,0 +1,566 @@
+[
+  {
+    "name": "ab_glyph",
+    "version": "0.2.32",
+    "license": "Apache-2.0",
+    "authors": [
+      "Alex Butler <alexheretic@gmail.com>"
+    ],
+    "repository": "https://github.com/alexheretic/ab-glyph",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "ab_glyph_rasterizer",
+    "version": "0.1.10",
+    "license": "Apache-2.0",
+    "authors": [
+      "Alex Butler <alexheretic@gmail.com>"
+    ],
+    "repository": "https://github.com/alexheretic/ab-glyph",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "bytemuck",
+    "version": "1.25.2",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "authors": [
+      "Lokathor <zefria@gmail.com>"
+    ],
+    "repository": "https://github.com/Lokathor/bytemuck",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt",
+      "NOTICE-2-LICENSE-ZLIB.txt"
+    ]
+  },
+  {
+    "name": "bytemuck_derive",
+    "version": "1.12.1",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "authors": [
+      "Lokathor <zefria@gmail.com>"
+    ],
+    "repository": "https://github.com/Lokathor/bytemuck",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt",
+      "NOTICE-2-LICENSE-ZLIB.txt"
+    ]
+  },
+  {
+    "name": "byteorder",
+    "version": "1.5.0",
+    "license": "Unlicense OR MIT",
+    "authors": [
+      "Andrew Gallant <jamslam@gmail.com>"
+    ],
+    "repository": "https://github.com/BurntSushi/byteorder",
+    "notices": [
+      "NOTICE-0-COPYING.txt",
+      "NOTICE-1-LICENSE-MIT.txt",
+      "NOTICE-2-UNLICENSE.txt"
+    ]
+  },
+  {
+    "name": "cfg-if",
+    "version": "1.0.5",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Alex Crichton <alex@alexcrichton.com>"
+    ],
+    "repository": "https://github.com/rust-lang/cfg-if",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "cmvs-audio",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "repository": null,
+    "notices": [
+      "NOTICE-0-LICENSE.txt",
+      "NOTICE-1-NOTICE.txt.txt",
+      "NOTICE-2-cmvs-rs-LICENSE-APACHE.txt.txt",
+      "NOTICE-3-cmvs-rs-LICENSE-MIT.txt.txt",
+      "NOTICE-4-cmvs-rs-THIRD_PARTY_NOTICES.txt.txt"
+    ]
+  },
+  {
+    "name": "cmvs-core",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "repository": null,
+    "notices": [
+      "NOTICE-0-LICENSE.txt",
+      "NOTICE-1-NOTICE.txt.txt",
+      "NOTICE-2-cmvs-rs-LICENSE-APACHE.txt.txt",
+      "NOTICE-3-cmvs-rs-LICENSE-MIT.txt.txt",
+      "NOTICE-4-cmvs-rs-THIRD_PARTY_NOTICES.txt.txt"
+    ]
+  },
+  {
+    "name": "cmvs-font",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "repository": null,
+    "notices": [
+      "NOTICE-0-LICENSE.txt",
+      "NOTICE-1-NOTICE.txt.txt",
+      "NOTICE-2-cmvs-rs-LICENSE-APACHE.txt.txt",
+      "NOTICE-3-cmvs-rs-LICENSE-MIT.txt.txt",
+      "NOTICE-4-cmvs-rs-THIRD_PARTY_NOTICES.txt.txt"
+    ]
+  },
+  {
+    "name": "cmvs-ios",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "repository": null,
+    "notices": [
+      "NOTICE-0-LICENSE.txt",
+      "NOTICE-1-NOTICE.txt.txt",
+      "NOTICE-2-cmvs-rs-LICENSE-APACHE.txt.txt",
+      "NOTICE-3-cmvs-rs-LICENSE-MIT.txt.txt",
+      "NOTICE-4-cmvs-rs-THIRD_PARTY_NOTICES.txt.txt"
+    ]
+  },
+  {
+    "name": "cmvs-native",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "repository": null,
+    "notices": [
+      "NOTICE-0-LICENSE.txt",
+      "NOTICE-1-NOTICE.txt.txt",
+      "NOTICE-2-cmvs-rs-LICENSE-APACHE.txt.txt",
+      "NOTICE-3-cmvs-rs-LICENSE-MIT.txt.txt",
+      "NOTICE-4-cmvs-rs-THIRD_PARTY_NOTICES.txt.txt"
+    ]
+  },
+  {
+    "name": "dasp_sample",
+    "version": "0.11.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "mitchmindtree <mitchell.nordine@gmail.com>"
+    ],
+    "repository": "https://github.com/rustaudio/sample.git",
+    "notices": [
+      "NOTICE-0-cmvs-rs-LICENSE-APACHE.txt.txt"
+    ]
+  },
+  {
+    "name": "encoding_rs",
+    "version": "0.8.44",
+    "license": "(Apache-2.0 OR MIT) AND BSD-3-Clause",
+    "authors": [
+      "Henri Sivonen <hsivonen@hsivonen.fi>"
+    ],
+    "repository": "https://github.com/hsivonen/encoding_rs",
+    "notices": [
+      "NOTICE-0-COPYRIGHT.txt",
+      "NOTICE-1-LICENSE-APACHE.txt",
+      "NOTICE-2-LICENSE-MIT.txt",
+      "NOTICE-3-LICENSE-WHATWG.txt"
+    ]
+  },
+  {
+    "name": "itoa",
+    "version": "1.0.18",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "repository": "https://github.com/dtolnay/itoa",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "lewton",
+    "version": "0.10.2",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "est31 <MTest31@outlook.com>"
+    ],
+    "repository": "https://github.com/RustAudio/lewton",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "libc",
+    "version": "0.2.191",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "repository": "https://github.com/rust-lang/libc",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "memchr",
+    "version": "2.8.3",
+    "license": "Unlicense OR MIT",
+    "authors": [
+      "Andrew Gallant <jamslam@gmail.com>",
+      "bluss"
+    ],
+    "repository": "https://github.com/BurntSushi/memchr",
+    "notices": [
+      "NOTICE-0-COPYING.txt",
+      "NOTICE-1-LICENSE-MIT.txt",
+      "NOTICE-2-UNLICENSE.txt"
+    ]
+  },
+  {
+    "name": "multiversion_no_op",
+    "version": "1.0.0",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Henri Sivonen <hsivonen@hsivonen.fi>"
+    ],
+    "repository": "https://github.com/hsivonen/multiversion_no_op",
+    "notices": [
+      "NOTICE-0-COPYRIGHT.txt",
+      "NOTICE-1-LICENSE-APACHE.txt",
+      "NOTICE-2-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "num-bigint",
+    "version": "0.4.8",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rust Project Developers"
+    ],
+    "repository": "https://github.com/rust-num/num-bigint",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "num-integer",
+    "version": "0.1.47",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rust Project Developers"
+    ],
+    "repository": "https://github.com/rust-num/num-integer",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "num-rational",
+    "version": "0.4.2",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rust Project Developers"
+    ],
+    "repository": "https://github.com/rust-num/num-rational",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "num-traits",
+    "version": "0.2.19",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rust Project Developers"
+    ],
+    "repository": "https://github.com/rust-num/num-traits",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "ogg",
+    "version": "0.8.0",
+    "license": "BSD-3-Clause",
+    "authors": [
+      "est31 <MTest31@outlook.com>"
+    ],
+    "repository": "https://github.com/RustAudio/ogg",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "ogg",
+    "version": "0.9.2",
+    "license": "BSD-3-Clause",
+    "authors": [
+      "est31 <MTest31@outlook.com>"
+    ],
+    "repository": "https://github.com/RustAudio/ogg",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "owned_ttf_parser",
+    "version": "0.25.1",
+    "license": "Apache-2.0",
+    "authors": [
+      "Alex Butler <alexheretic@gmail.com>"
+    ],
+    "repository": "https://github.com/alexheretic/owned-ttf-parser",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "oxideav-core",
+    "version": "0.1.41",
+    "license": "MIT",
+    "authors": [
+      "Mark Karpeles"
+    ],
+    "repository": "https://github.com/OxideAV/oxideav-core",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "oxideav-theora",
+    "version": "0.0.12",
+    "license": "MIT",
+    "authors": [
+      "Mark Karpeles"
+    ],
+    "repository": "https://github.com/OxideAV/oxideav-theora",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "proc-macro2",
+    "version": "1.0.107",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>",
+      "Alex Crichton <alex@alexcrichton.com>"
+    ],
+    "repository": "https://github.com/dtolnay/proc-macro2",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "quote",
+    "version": "1.0.47",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "repository": "https://github.com/dtolnay/quote",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "raw-window-handle",
+    "version": "0.6.2",
+    "license": "MIT OR Apache-2.0 OR Zlib",
+    "authors": [
+      "Osspial <osspial@gmail.com>"
+    ],
+    "repository": "https://github.com/rust-windowing/raw-window-handle",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.md.txt",
+      "NOTICE-1-LICENSE-MIT.md.txt",
+      "NOTICE-2-LICENSE-ZLIB.md.txt"
+    ]
+  },
+  {
+    "name": "rodio",
+    "version": "0.23.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "repository": "https://github.com/RustAudio/rodio",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "scopeguard",
+    "version": "1.2.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "bluss"
+    ],
+    "repository": "https://github.com/bluss/scopeguard",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "self_cell",
+    "version": "1.2.2",
+    "license": "Apache-2.0 OR GPL-2.0-only",
+    "authors": [
+      "Lukas Bergdoll <lukas.bergdoll@gmail.com>"
+    ],
+    "repository": "https://github.com/Voultapher/self_cell",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-GPLv2.txt"
+    ]
+  },
+  {
+    "name": "serde_core",
+    "version": "1.0.229",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Erick Tryzelaar <erick.tryzelaar@gmail.com>",
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "repository": "https://github.com/serde-rs/serde",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "serde_json",
+    "version": "1.0.154",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "repository": "https://github.com/serde-rs/json",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "simdutf8",
+    "version": "0.1.5",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Hans Kratz <hans@appfour.com>"
+    ],
+    "repository": "https://github.com/rusticstuff/simdutf8",
+    "notices": [
+      "NOTICE-0-LICENSE-Apache.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "syn",
+    "version": "3.0.9",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "repository": "https://github.com/dtolnay/syn",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "thiserror",
+    "version": "2.0.21",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "repository": "https://github.com/dtolnay/thiserror",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "thiserror-impl",
+    "version": "2.0.21",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "repository": "https://github.com/dtolnay/thiserror",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "tinyvec",
+    "version": "1.13.3",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "authors": [
+      "Lokathor <zefria@gmail.com>"
+    ],
+    "repository": "https://github.com/Lokathor/tinyvec",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.md.txt",
+      "NOTICE-1-LICENSE-MIT.md.txt",
+      "NOTICE-2-LICENSE-ZLIB.md.txt"
+    ]
+  },
+  {
+    "name": "ttf-parser",
+    "version": "0.25.1",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Caleb Maclennan <caleb@alerque.com>",
+      "Laurenz Stampfl <laurenz.stampfl@gmail.com>",
+      "Yevhenii Reizner <razrfalcon@gmail.com>",
+      "\u062e\u0627\u0644\u062f \u062d\u0633\u0646\u064a (Khaled Hosny) <khaled@aliftype.com>"
+    ],
+    "repository": "https://github.com/harfbuzz/ttf-parser",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "unicode-ident",
+    "version": "1.0.27",
+    "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "repository": "https://github.com/dtolnay/unicode-ident",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt",
+      "NOTICE-2-LICENSE-UNICODE.txt"
+    ]
+  },
+  {
+    "name": "zmij",
+    "version": "1.0.23",
+    "license": "MIT",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "repository": "https://github.com/dtolnay/zmij",
+    "notices": [
+      "NOTICE-0-LICENSE-MIT.txt"
+    ]
+  }
+]

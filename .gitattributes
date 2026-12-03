@@ -1,0 +1,2 @@
+ios-source/Payload/ZScripter.app/ZScripter filter=lfs diff=lfs merge=lfs -text
+ios-source/Payload/ZScripter.app/Frameworks/RenPyEngineModulesCP27.framework/RenPyEngineModulesCP27 filter=lfs diff=lfs merge=lfs -text

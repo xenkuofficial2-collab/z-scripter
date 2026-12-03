@@ -1,0 +1,1 @@
+../../sha256-c5d66859ab2e9c363fb98e8a6a74c11cd1ae2c7d30c1f10bc3641f806d45a3b5/pygame_sdl2/version.py

@@ -1,0 +1,44 @@
+{
+  "aspectBits": 1077703111,
+  "entries": {
+    "104": {
+      "byteCounts": {
+        "field": 393216,
+        "motion": 32768
+      },
+      "diagnostics": {
+        "scratchBrushSamples": 2048,
+        "scratchUnvisitedFoilPixels": 0
+      },
+      "files": {
+        "field": "playful-104-field.lzfse",
+        "motion": "playful-104-motion.lzfse"
+      },
+      "hashes": {
+        "field": "feaf08f855b9f187a700946006d87414aeb83c1fe65323a77cc191d6019191da",
+        "motion": "32dda7902fd3e59dfb26e32103b4bc40b6029416f1fd4426cfc204d07d74f8b1"
+      }
+    },
+    "105": {
+      "byteCounts": {
+        "field": 393216,
+        "motion": 32768
+      },
+      "diagnostics": {
+        "breakoutBricks": 24,
+        "breakoutCollisionRemovals": 24,
+        "breakoutSimulationSeconds": 14.521312713623047,
+        "breakoutUnhitBricks": 0
+      },
+      "files": {
+        "field": "playful-105-field.lzfse",
+        "motion": "playful-105-motion.lzfse"
+      },
+      "hashes": {
+        "field": "2a687c6642fab22037ce48fbd41fa59e8a8fc5e9019923b1037b719212686e6b",
+        "motion": "a1d755da10362556b650caddf41776d5b17f64f9bdcdafec5187b4af01f5589d"
+      }
+    }
+  },
+  "schemaVersion": 1
+}

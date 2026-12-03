@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- ZRGSS.framework privacy manifest (DESIGN §15.3 step 5, IOS_PLAN.md WP-2.3).
+     FileTimestamp C617.1: MRI (File.stat/mtime, Dir), PhysicsFS, FreeType, SDL_image and
+     OpenSSL stat/fstat/lstat/fstatat calls on files inside the app container (the game,
+     its saves and ZRGSS's runtime resources); timestamps are not shown to other apps and
+     never leave the device. SystemBootTime 35F9.1: mach_absolute_time for elapsed-time
+     measurement (SDL timers, MRI Process.clock_gettime, frame pacing). No tracking, no
+     collected data. verify_zrgss_framework.py checks that every imported required-reason
+     API symbol is covered by a category declared here. -->
+<plist version="1.0">
+<dict>
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryFileTimestamp</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>C617.1</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategorySystemBootTime</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>35F9.1</string>
+			</array>
+		</dict>
+	</array>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array/>
+	<key>NSPrivacyTracking</key>
+	<false/>
+</dict>
+</plist>

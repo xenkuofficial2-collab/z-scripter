@@ -1,0 +1,50 @@
+ZScripter Artemis runtime
+
+Repository-owned Artemis-only snapshot:
+  https://github.com/Alphaly2K/art3m1s-core
+  ad90a62cb192b119b7cf8589aa7f87a94bd747c8 (MPL-2.0)
+
+The host ABI and Swift Metal/media integration were informed by:
+  https://github.com/Alphaly2K/art3m1s
+  2234686b9ccde9a4d6721ff0bfe8cf5364472bf7
+
+Portable compatibility changes adapted from DeQxJ00's Art3m1sPSV core:
+  https://github.com/DeQxJ00/Art3m1sPSV
+  https://github.com/DeQxJ00/art3m1s-core-psv
+  d84d102e2b17a75063e4552840d378eba01e2538 (whitespace advance)
+  3591d48c933465624dc83da48715b91507cda814 (optional false masks)
+  b7750c839397b90c29f408f682432ba7fe7a757d (save callbacks/restored waits/thumbnails)
+  ca079db6fd05a08b4c8b48811ca86ef99e140025 (remapped wait confirmation)
+  d81fa9f3cc0c98e10157d2d3c29b5e8d88d76ae9 (E-mote timelines/atlases/live queries)
+  a1af7becf051abd0ae7636816740749e0e7e85eb (script block comments)
+  896441fd72880c5956ef5422a73e2a619fda499f (nested stencil group ordering)
+  Covered adapted files retain MPL-2.0 terms. Vita GXM, launcher,
+  platform process APIs and game-specific conversion profiles are excluded.
+
+PFS archive reader:
+  https://github.com/sakarie9/pfs-rs (MIT)
+  Copyright (c) 2025 Sakari
+  The wrapper and format adaptations come from the pinned core.
+
+ASB decrypt:
+  https://github.com/Alphaly2K/asb-decrypt
+  824663bd41388ee701ee10348a069005f4b72a1d (BSD-3-Clause)
+  Copyright 2026 Alphaly
+
+E-mote implementation is independent Rust code. Transform helpers were
+adapted from Eluna (https://github.com/xmoezzz/eluna, MPL-2.0). The upstream
+snapshot no longer vendors that crate; its original license is retained.
+Public krkrsdl3 emoteplayer fields and renderer structure were consulted as
+behavioral documentation. No krkrsdl3 source code is included in this runtime.
+
+Locked Cargo dependency licenses and notices are bundled under
+ArtemisResources/CargoLicenses with package identities. Exact Cargo.lock and
+source-lock.json accompany the runtime. FFmpeg comes from ZScripter's existing
+audited FFmpeg-lite native closure and retains its adjacent source receipts
+and LGPL notices; no second codec closure is downloaded by this engine build.
+
+ZScripter modifications are recorded by provenance/upstream-files.json and
+provenance/local-changes.json. They include platform embedding, resource and
+archive validation, scoped durable saves, independent graph persistence,
+owned media-cache paths, and diagnostic handling. The independent JSON save
+format is not original Artemis BOWS/BOWG or Pluto binary export compatibility.

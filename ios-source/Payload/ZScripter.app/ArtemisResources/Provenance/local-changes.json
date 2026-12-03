@@ -1,0 +1,1341 @@
+{
+  "schema": 1,
+  "core": {
+    "url": "https://github.com/Alphaly2K/art3m1s-core",
+    "commit": "ad90a62cb192b119b7cf8589aa7f87a94bd747c8"
+  },
+  "upstream_file_count": 199,
+  "maintained_file_count": 225,
+  "psv_reference": {
+    "host_url": "https://github.com/DeQxJ00/Art3m1sPSV",
+    "host_commit": "5906ea6eaf5cda56a5e154aaf4a13de32a422da4",
+    "core_url": "https://github.com/DeQxJ00/art3m1s-core-psv",
+    "core_commit": "f1e18fe122d1a3191e7efc4c78c28f0c2dc229db",
+    "review": "compatibility/psv-review.txt",
+    "integrated_portable_commits": [
+      "d84d102e2b17a75063e4552840d378eba01e2538",
+      "3591d48c933465624dc83da48715b91507cda814",
+      "b7750c839397b90c29f408f682432ba7fe7a757d",
+      "ca079db6fd05a08b4c8b48811ca86ef99e140025",
+      "d81fa9f3cc0c98e10157d2d3c29b5e8d88d76ae9",
+      "a1af7becf051abd0ae7636816740749e0e7e85eb",
+      "896441fd72880c5956ef5422a73e2a619fda499f"
+    ]
+  },
+  "changes": [
+    {
+      "path": ".idea/.gitignore",
+      "operation": "removed",
+      "upstream_sha256": "7ade64d47c121e7a8250564beeb6f0f521f2c27dc8e0ef4f3e11637453bec907",
+      "maintained_sha256": null,
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": ".idea/encodings.xml",
+      "operation": "removed",
+      "upstream_sha256": "c592a2d2f91c9bdcca692a185ed4097bf7effb05339fcd3142d5b34cb6bc4c14",
+      "maintained_sha256": null,
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "Cargo.lock",
+      "operation": "removed",
+      "upstream_sha256": "2f309409358c1e9749e93fb063e8364872356e4ed264a0008fbce9110e768784",
+      "maintained_sha256": null,
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "Cargo.toml",
+      "operation": "modified",
+      "upstream_sha256": "8019885d11846afb4f8d8acdea79400321dd2c12770fd7a05b97da0d7bbb21cc",
+      "maintained_sha256": "1f495a550f00cb6577dc305edc9b9eacf04e080ddb89a78bebe6334769a54fff",
+      "reason": "Artemis-only rlib closure; foreign adapters/tools excluded; owned workspace, Metal/Luau/FFmpeg configuration and portable PNG/JPEG/WebP/BMP decoding."
+    },
+    {
+      "path": "README.md",
+      "operation": "modified",
+      "upstream_sha256": "192f5a4b7243447b1838e169eb99343bd05308814d3e6698b2f75a4381fbd21d",
+      "maintained_sha256": "c7a3ec5b72a380786ff9be76e42d212d82b2bc073dada6798c890105401ea9a8",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/art3m1s-emote/Cargo.lock",
+      "operation": "removed",
+      "upstream_sha256": "ec5288087f3b371084e8ec28b519ddaf93042380d4535d3dce1b903babddb365",
+      "maintained_sha256": null,
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/art3m1s-emote/THIRD_PARTY_NOTICES.md",
+      "operation": "modified",
+      "upstream_sha256": "d46ede36ef587d95531a92f83426dfbcc31c77e829112a817624a02ed24d191e",
+      "maintained_sha256": "fa485ee0759b2b61863a643e97e04f55d9b2d31efc0a206e3bf08a2d5a3129f5",
+      "reason": "Retained and corrected third-party license references."
+    },
+    {
+      "path": "crates/art3m1s-emote/examples/blink_probe.rs",
+      "operation": "removed",
+      "upstream_sha256": "115977ac5a1c46458fb3c67a8204b8c01f514cab67d3f325f05c999663b32496",
+      "maintained_sha256": null,
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/art3m1s-emote/examples/eye_debug.rs",
+      "operation": "removed",
+      "upstream_sha256": "20e6bc6407c24a5c8e27c02073612bc51b48843c7cd5b7b8d1e88a36b6428ca1",
+      "maintained_sha256": null,
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/art3m1s-emote/examples/head_dump.rs",
+      "operation": "removed",
+      "upstream_sha256": "a05854679d3925b1d50a8774a1c2376dd65ce7a40efa41cf3ac4405d501e2562",
+      "maintained_sha256": null,
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/art3m1s-emote/examples/icon_dump.rs",
+      "operation": "removed",
+      "upstream_sha256": "1b8f3c2834067dde11129752be2f83ebde52c24abf2ad169f597a8875eb20558",
+      "maintained_sha256": null,
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/art3m1s-emote/examples/inspect.rs",
+      "operation": "removed",
+      "upstream_sha256": "d9d1c0613da462117145f91826e763f571444b00c9dabe5f9ac00715aff3a289",
+      "maintained_sha256": null,
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/art3m1s-emote/examples/raw_mesh.rs",
+      "operation": "removed",
+      "upstream_sha256": "74756bb24542cf798da3624cba2568cb01fcb0e65d41e3ab2463f8b66ccb919e",
+      "maintained_sha256": null,
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/art3m1s-emote/examples/scan_content.rs",
+      "operation": "removed",
+      "upstream_sha256": "8af7ab0db304d5a2261b9abf566b49a7af7e6fc7988ebd331ff409adf23c26fa",
+      "maintained_sha256": null,
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/art3m1s-emote/src/atlas.rs",
+      "operation": "modified",
+      "upstream_sha256": "d8786de4c1fd63bdca2271b16aa96997888fafcb6d217013a2a9388ddc9f8b38",
+      "maintained_sha256": "b34a470a4997bcc279492ef5efc0d1d3ea8c1cef1fb4afe2faeb443cf5ce2a98",
+      "reason": "Reviewed portable E-mote atlas channel layout, pure-Rust BC7 (BPTC UNORM) atlas decompression, ordinary/difference timeline behavior and synthetic regressions."
+    },
+    {
+      "path": "crates/art3m1s-emote/src/bc7.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "7c527b86d1add414dc51454c49aa15d25ead7396298986cf19e391fb174f32a6",
+      "reason": "Reviewed portable E-mote atlas channel layout, pure-Rust BC7 (BPTC UNORM) atlas decompression, ordinary/difference timeline behavior and synthetic regressions."
+    },
+    {
+      "path": "crates/art3m1s-emote/src/lib.rs",
+      "operation": "modified",
+      "upstream_sha256": "e9f21ccaba15a27cbf6baa2cbf9b091be440d99d92606a48446e7f2c3060bf3c",
+      "maintained_sha256": "68df77fb0b957310fff5350b53552464b156d06090b418eafb8ee80c0e4c5ec2",
+      "reason": "Reviewed portable E-mote atlas channel layout, pure-Rust BC7 (BPTC UNORM) atlas decompression, ordinary/difference timeline behavior and synthetic regressions."
+    },
+    {
+      "path": "crates/art3m1s-emote/src/model.rs",
+      "operation": "modified",
+      "upstream_sha256": "a7d2dd5d67817424fda3b34e31494a487534977894959538a5d66ab6cd65c2f9",
+      "maintained_sha256": "ccb943866d31b700ebec6203bbb9921b796d36a88af44991c670d3184d134386",
+      "reason": "Reviewed portable E-mote atlas channel layout, pure-Rust BC7 (BPTC UNORM) atlas decompression, ordinary/difference timeline behavior and synthetic regressions."
+    },
+    {
+      "path": "crates/art3m1s-emote/src/player.rs",
+      "operation": "modified",
+      "upstream_sha256": "7ce5dec46b23b0537927d014bae7e12c6774fdd743fc7877bd323369dba40f7c",
+      "maintained_sha256": "fb7246be4120cb0a82b01116dfeac68ad6f3d8dd157dba86420e669148d045bf",
+      "reason": "Reviewed portable E-mote atlas channel layout, pure-Rust BC7 (BPTC UNORM) atlas decompression, ordinary/difference timeline behavior and synthetic regressions."
+    },
+    {
+      "path": "crates/art3m1s-media/src/ffmpeg.rs",
+      "operation": "modified",
+      "upstream_sha256": "d695453955293054d9164c1b5fd7d5f9189d66b8c5a56ecf93524e17624c26ae",
+      "maintained_sha256": "dc16003afaeec9d055132d7d68a5d930f2b884c36edec2942826b63f301beb57",
+      "reason": "Bounded WAV decoding into host-owned media cache (128 MiB output limit), and legal Theora duplicate-frame packet handling preserving timestamps and rewind/EOF semantics."
+    },
+    {
+      "path": "crates/art3m1s-media/src/ffmpeg_mja.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "31cfa622444fbdb2364215458da4e7b97719ad5eaabfef0d0da59509574963f7",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/art3m1s-media/src/lib.rs",
+      "operation": "modified",
+      "upstream_sha256": "f491d0fe56a7b79c91d5f24d2f8764fef30002b62968d5b2424abf9b6aa951d5",
+      "maintained_sha256": "5ae99e337c75d1f27a6bd43bf70c74c98097935e37fd3a7bd61f0451290b3ee2",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/art3m1s-media/src/paired_video.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "a3d9c0cfc9b3526e8a155f310429bc7b40b8627ca874d9801d928f89c0cacc3c",
+      "reason": "Color-clock Theora alpha companions with bounded timestamp sampling, final-mask hold, luma alpha tolerant of lossy chroma, explicit decode errors and owned duration/rewind regressions."
+    },
+    {
+      "path": "crates/art3m1s-media/tests/fixtures/THEORA-FIXTURES.md",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "becf7922082fdd34f4db11491a75f2f80b15f1657ce6cbdfd93eb6d085c20350",
+      "reason": "Owned synthetic Theora duplicate-frame regressions and reproducible fixtures; timestamp/EOF/rewind and RGBA/YUV contracts."
+    },
+    {
+      "path": "crates/art3m1s-media/tests/fixtures/one-frame-mpeg.mpg",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "27b75026fc25c814131951fb0f5e98efbef667c7d3eb4720bc38ce1b9ac06a64",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/art3m1s-media/tests/fixtures/theora-alpha-bars.ogv",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "eeb2bd0c580a00625d882529b1fabf784573e9580cb15bfd1763bf81e193a339",
+      "reason": "Owned synthetic Theora duplicate-frame regressions and reproducible fixtures; timestamp/EOF/rewind and RGBA/YUV contracts."
+    },
+    {
+      "path": "crates/art3m1s-media/tests/fixtures/theora-alpha-moving.ogv",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "aeef0247319cfb4720207d4df0a9f935a23ed5a27e780e45c24d02219f4297d0",
+      "reason": "Owned synthetic Theora duplicate-frame regressions and reproducible fixtures; timestamp/EOF/rewind and RGBA/YUV contracts."
+    },
+    {
+      "path": "crates/art3m1s-media/tests/fixtures/theora-moving.ogv",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "61813d408c753f5ab791a13db18a019c6f9cf3a8aa1104b648563ba02ab4befa",
+      "reason": "Owned synthetic Theora duplicate-frame regressions and reproducible fixtures; timestamp/EOF/rewind and RGBA/YUV contracts."
+    },
+    {
+      "path": "crates/art3m1s-media/tests/fixtures/theora-static-duplicates.ogv",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "e19359cf066ce71f3d7104ad086fe02d17f3b3c59587ba21e8fc279533f4c320",
+      "reason": "Owned synthetic Theora duplicate-frame regressions and reproducible fixtures; timestamp/EOF/rewind and RGBA/YUV contracts."
+    },
+    {
+      "path": "crates/art3m1s-media/tests/paired_video.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "a6d0a76b5a5b259079b1cce9bab434ea3a4d504474761170825176f444773b9a",
+      "reason": "Color-clock Theora alpha companions with bounded timestamp sampling, final-mask hold, luma alpha tolerant of lossy chroma, explicit decode errors and owned duration/rewind regressions."
+    },
+    {
+      "path": "crates/art3m1s-media/tests/theora_duplicate_frames.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "329617525f6f60fb23cd43c34d94e9d1fb1d0b6ffd992004992cefddec2637b4",
+      "reason": "Owned synthetic Theora duplicate-frame regressions and reproducible fixtures; timestamp/EOF/rewind and RGBA/YUV contracts."
+    },
+    {
+      "path": "crates/art3m1s-render/Cargo.lock",
+      "operation": "removed",
+      "upstream_sha256": "cf7aaa579d34d4f3697d4f83e15a0588731967af071e017cc09bbeda1cfbed1d",
+      "maintained_sha256": null,
+      "reason": "MetalFX device/mac weak linking and simulator capability fallback without unavailable class references."
+    },
+    {
+      "path": "crates/art3m1s-render/Cargo.toml",
+      "operation": "modified",
+      "upstream_sha256": "965bbca7e150a016c54563fd1ae11f34d0c035fef3a0caeaf099d573a8b9f7a4",
+      "maintained_sha256": "b4045189b27f0c73ec935319aecf8ede655692fede8237706ff16075e1e396b1",
+      "reason": "Local pinned dependency closure, portable image codecs and embedding build configuration."
+    },
+    {
+      "path": "crates/art3m1s-render/build.rs",
+      "operation": "modified",
+      "upstream_sha256": "940491c06d93af3d3e0d249ec01fad8bcb558ad461130d9fcd14bc52571fc2b3",
+      "maintained_sha256": "53c831610c223b61b15d134573eea26c73ca75748a7f240fd0ee2fcd1a9295a1",
+      "reason": "MetalFX device/mac weak linking and simulator capability fallback without unavailable class references."
+    },
+    {
+      "path": "crates/art3m1s-render/src/backend.rs",
+      "operation": "modified",
+      "upstream_sha256": "6e4aab27003324bf00d4499bd3149234d31a8ba9a6563a1860a41699bc116447",
+      "maintained_sha256": "421f62059270fc8ec45585c99131fdfe1624729dc63492f8dd3b29c1024420e8",
+      "reason": "Metal host sampler override and readback; Automatic preserves authored sampling, with native pixel regression coverage and existing platform/image adaptations."
+    },
+    {
+      "path": "crates/art3m1s-render/src/backend/gl/backend.rs",
+      "operation": "modified",
+      "upstream_sha256": "b28ea948b1545d3dcc8fc4a5a6780b76f9f5dc6412d5fb5f7f25e7ddbcad8441",
+      "maintained_sha256": "25869b3c64c4db2da63d69180d052f5f49eccdbcc8d6abff777a736b85afa653",
+      "reason": "Shared portable PNG/JPEG/WebP/BMP texture decoding, filename-aware Metal failures and platform backend adaptations with generated-image regressions."
+    },
+    {
+      "path": "crates/art3m1s-render/src/backend/gl/fsr1.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "e34041392215d5c364d6d5305c1139162b0f40ffcdd7c2f8f54132d16e7f4364",
+      "reason": "Shared portable PNG/JPEG/WebP/BMP texture decoding, filename-aware Metal failures and platform backend adaptations with generated-image regressions."
+    },
+    {
+      "path": "crates/art3m1s-render/src/backend/gl/hlsl.rs",
+      "operation": "modified",
+      "upstream_sha256": "ea1db51886db2383e2b5a1477c0d6e8e0643898dd2ac1a6eb99ef7d322aadec6",
+      "maintained_sha256": "65660bc1330b7cfa1025775cb556818b0a74f8e5087092a933877ca6b86acc3c",
+      "reason": "Shared portable PNG/JPEG/WebP/BMP texture decoding, filename-aware Metal failures and platform backend adaptations with generated-image regressions."
+    },
+    {
+      "path": "crates/art3m1s-render/src/backend/gl/mod.rs",
+      "operation": "modified",
+      "upstream_sha256": "5831c95115f69604e121a77c86aef6bf4e645b3462c67f7341460e989680aa68",
+      "maintained_sha256": "438575347773e0d8d445f770bfef4fecda16e33d980e8a7a5a9dc74c57c59709",
+      "reason": "Shared portable PNG/JPEG/WebP/BMP texture decoding, filename-aware Metal failures and platform backend adaptations with generated-image regressions."
+    },
+    {
+      "path": "crates/art3m1s-render/src/backend/gl/platform.rs",
+      "operation": "modified",
+      "upstream_sha256": "75bca6e919dd2ca7df539a451da8b134b400c5a29926b95872725ab8a27dcb96",
+      "maintained_sha256": "8fd12d2098f3c7f1eb089bbccaae7457d46b41efe187c1dfc566c2c39e22f114",
+      "reason": "Shared portable PNG/JPEG/WebP/BMP texture decoding, filename-aware Metal failures and platform backend adaptations with generated-image regressions."
+    },
+    {
+      "path": "crates/art3m1s-render/src/backend/gl/provider.rs",
+      "operation": "modified",
+      "upstream_sha256": "5598a70bdf7d0749d6e7cbafc72e866e7124d94e77a4e92312396d0740136c70",
+      "maintained_sha256": "fd3b31e00e3bb08e65121dbd5ed337f581747811a784b2be43295123eae124ba",
+      "reason": "Shared portable PNG/JPEG/WebP/BMP texture decoding, filename-aware Metal failures and platform backend adaptations with generated-image regressions."
+    },
+    {
+      "path": "crates/art3m1s-render/src/backend/gl/shader_source.rs",
+      "operation": "modified",
+      "upstream_sha256": "4c757271b4ec5fd58f9c701d3220cd77e38c61bfd0f3bb37e5cefdeac56293e4",
+      "maintained_sha256": "f8a24a3ce3b57855949b36acf5c852c8ed4b69ffe8e6672bb3cbf31a4505c45e",
+      "reason": "Shared portable PNG/JPEG/WebP/BMP texture decoding, filename-aware Metal failures, platform backend adaptations, and luminance-based intermediate_render_mask compositing in group_composite_fragment."
+    },
+    {
+      "path": "crates/art3m1s-render/src/backend/metal/mod.rs",
+      "operation": "modified",
+      "upstream_sha256": "956bd883b5c9c852d768fdb6ac1e69d3ab56f251b19e8c29cca45110afb2c272",
+      "maintained_sha256": "da7649d9675c4fff4174d44013662c02a4f83d9ae60cfdd7986019aab1ed0f67",
+      "reason": "Metal host sampler override and readback, single-scan opaque RGBA classification and guarded subregion text-atlas updates preserving in-flight frames, hit-test alpha and texture revisions. Disjoint damage and layer clips skip a draw or ShaderGroup before it can overwrite unchanged pixels, with local grayscale group-mask regression coverage."
+    },
+    {
+      "path": "crates/art3m1s-render/src/backend/metal/shaders.metal",
+      "operation": "modified",
+      "upstream_sha256": "4525a4e2e94059cf52dd8ac31f78a34a91b6ced9aaba765890f20f42c53c2c16",
+      "maintained_sha256": "bdbe28a2f92f713af38b11f6486d66ffb518ba3e705be4772c0a277afbc206ce",
+      "reason": "Shared portable PNG/JPEG/WebP/BMP texture decoding, filename-aware Metal failures, platform backend adaptations, and luminance-based intermediate_render_mask compositing in group_composite_fragment."
+    },
+    {
+      "path": "crates/art3m1s-render/src/backend/vulkan/fsr1.wgsl",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "c9ae4bd7d9d7e836321e6fa21ca43cac0f41408c09aaa897a15a46e05baf637f",
+      "reason": "Shared portable PNG/JPEG/WebP/BMP texture decoding, filename-aware Metal failures and platform backend adaptations with generated-image regressions."
+    },
+    {
+      "path": "crates/art3m1s-render/src/backend/vulkan/mod.rs",
+      "operation": "modified",
+      "upstream_sha256": "d58bb732b88166614572d681f619d176de33c086776deecae6fe0c1e2e71ef61",
+      "maintained_sha256": "ef9c72ae57268884f307cc987fa58873cfe53196fa50ee149e8bc4a80085ce89",
+      "reason": "Shared portable PNG/JPEG/WebP/BMP texture decoding, platform backend adaptations, and disjoint partial-damage scissor clipping that skips draws and ShaderGroups outside the damaged clip."
+    },
+    {
+      "path": "crates/art3m1s-render/src/backend/vulkan/shaders.wgsl",
+      "operation": "modified",
+      "upstream_sha256": "fdb0b64c41702d1e7b76602e6e9b2a9423af6ebf0372484e482cf886778544f4",
+      "maintained_sha256": "989f77d0bec41ec88d163e023e55956d09aa95b44e6891387af38e6ed74fa417",
+      "reason": "Shared portable PNG/JPEG/WebP/BMP texture decoding, filename-aware Metal failures, platform backend adaptations, and luminance-based intermediate_render_mask compositing in group_composite_fragment."
+    },
+    {
+      "path": "crates/art3m1s-render/src/draw.rs",
+      "operation": "modified",
+      "upstream_sha256": "16f7b663370ce83838f9789919478e47d9bf0aa0c8f01bca205bad18d5b9bc43",
+      "maintained_sha256": "568d70936bd9d380312e8660c3af97cec7d8aeee3e44a5987bbfab5f1b79545e",
+      "reason": "Reviewed portable generated stencil ordering, optional bounded texture-provider atlas update and synthetic nested draw-list regression."
+    },
+    {
+      "path": "crates/art3m1s-render/src/hlsl.rs",
+      "operation": "modified",
+      "upstream_sha256": "fddda24f2540171f87d4db32ceca9a1c0796da31acb34be1648edf0a68a1393e",
+      "maintained_sha256": "d73039597acb1f03b49d828509b593a25ed54f616609b5a5178285181caa0c1e",
+      "reason": "Shared legacy GLSL compilation through SPIR-V/MSL with desktop-driver scalar-from-vector initializers, complete HLSL sampler-state parsing and reflected fixed-array uniform stride with owned regressions."
+    },
+    {
+      "path": "crates/art3m1s-render/src/image_asset.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "11819e519c9228faec9efefc5706a5fd51b3787283a5bcf5ff8d85a28d5716e5",
+      "reason": "Shared portable PNG/JPEG/WebP/BMP texture decoding, filename-aware Metal failures and platform backend adaptations with generated-image regressions."
+    },
+    {
+      "path": "crates/art3m1s-render/src/lib.rs",
+      "operation": "modified",
+      "upstream_sha256": "4253860685bb33c465e74821dc0d19e2fceb4a03dc6f6a7c3c261c996324e61b",
+      "maintained_sha256": "17edc36b7360a7119d8d63b7ac654b79ea4535c95364e0ae6e46d228bbfd9322",
+      "reason": "MetalFX device/mac weak linking and simulator capability fallback without unavailable class references."
+    },
+    {
+      "path": "crates/art3m1s-render/src/shader.rs",
+      "operation": "modified",
+      "upstream_sha256": "fde700a7b70f1e2b7e350cc08a081447cf708762b33c1b263888fdfb19c7a43f",
+      "maintained_sha256": "1f1d625ccbe3ae5959c2b8fd0b86a53b9344eb170413d4110e8ceaf8f1501cbf",
+      "reason": "Metal host sampler override and readback; Automatic preserves authored sampling, with native pixel regression coverage and existing platform/image adaptations."
+    },
+    {
+      "path": "crates/asb-interpreter/Cargo.lock",
+      "operation": "removed",
+      "upstream_sha256": "83a1fa412fa80a9bc647997f96b938067502a008f5b20fc425f0052757cce283",
+      "maintained_sha256": null,
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/asb-interpreter/Cargo.toml",
+      "operation": "modified",
+      "upstream_sha256": "43d23e3053acaa42a3f40d5cc025874d5988b37f537f3c9fac6f9e4f34946d11",
+      "maintained_sha256": "1333a902779b8b3b2cb74154a9af03cb43d901fb887e6760a773f7df47f490d4",
+      "reason": "Local pinned dependency closure, portable image codecs and embedding build configuration."
+    },
+    {
+      "path": "crates/asb-interpreter/examples/dump_asb.rs",
+      "operation": "removed",
+      "upstream_sha256": "47c589bde4c2dff4f590e1dbcd3ee90ffa6e67c8631f6ad51141317776c6f185",
+      "maintained_sha256": null,
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/asb-interpreter/src/event.rs",
+      "operation": "modified",
+      "upstream_sha256": "afeafdf55b222e95cbb0b13e26ba454a62fa1261a1ab9b8797b59af79ff73c9f",
+      "maintained_sha256": "2465fd8cdac7641fc2a4f689cac007a254db38197481fa1e9a10df41f25cf8f2",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/asb-interpreter/src/expression.rs",
+      "operation": "modified",
+      "upstream_sha256": "814659d8083645d4914416383ec10c02897a52bcc9855746e508d3c995c13654",
+      "maintained_sha256": "0186956642f9f48609d881a7a3ca9ab7caa7b2baf1c9edc3c1b94fd665ddf550",
+      "reason": "Compound macro arguments retain evaluable expressions, frozen values and exact string IDs using the existing lexer/precedence; computed variable-name lookup returns stored values once, safe quoted literals, arithmetic/concatenation regressions and real layer-event/hit registration fixture."
+    },
+    {
+      "path": "crates/asb-interpreter/src/expression/macro_arguments.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "3e05c8975c4272801d766feaa8d5cb7fb374378fe2649214515fac208e8e5b9d",
+      "reason": "Compound macro arguments retain evaluable expressions, frozen values and exact string IDs using the existing lexer/precedence; computed variable-name lookup returns stored values once, safe quoted literals, arithmetic/concatenation regressions and real layer-event/hit registration fixture."
+    },
+    {
+      "path": "crates/asb-interpreter/src/host_io.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "81f7243ac894275c0acf4440df2bc125b3eb59bc53b2dc1d0b548d623819f90b",
+      "reason": "Shared Lua 5.1/Luau scoped physical file reads distinct from archive resources, line iteration, bounded byte/numeric reads, seek and host-routed durable writes."
+    },
+    {
+      "path": "crates/asb-interpreter/src/interpreter.rs",
+      "operation": "modified",
+      "upstream_sha256": "41e179b0856b541f3e4774cd880c947a3a7cdb777b45e718caedf3322889ed95",
+      "maintained_sha256": "4a7d6f2d90cc45900a95dc76ef02513c5eaa383f11590ad31390aad3e70605b8",
+      "reason": "Cooperative cancellation, save callback write journal, shared scoped Lua I/O and restored wait semantics including continuation checkpoints for queued transitions/fullscreen video, cleanup of waits owned by returned frames, extensionless IET script loading, source-scoped text macros with frozen value arguments and explicit invocation-local values, implicit called-script EOF returns, and data-only legacy Pluto reads. Read-only Lua playback-status queries support synchronized Skip controls. Bare scenario text uses authored print filters with literal data and queued dialogue-source preservation. Authored macros take precedence over native tags after filtering, with direct Lua native escape preserved."
+    },
+    {
+      "path": "crates/asb-interpreter/src/legacy_pluto.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "2f4daff323bb51e7cf2720bd877faa16cd4e7f281160c0cd6d223cc955f4126d",
+      "reason": "Independent bounded data-only legacy Pluto reader with cycles, references and permanent values; JSON graph writes remain unchanged, unsupported VM objects fail explicitly."
+    },
+    {
+      "path": "crates/asb-interpreter/src/lib.rs",
+      "operation": "modified",
+      "upstream_sha256": "b6c941c63394dae1d5addcdb5095dd9c20b47a87dd891196bf4e3d5239c8fc3a",
+      "maintained_sha256": "9f262ec8c07563cb644fa3b7cb0410101ea0d940f6bda9814a9ed1a17f39c3d4",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/asb-interpreter/src/lua_engine.rs",
+      "operation": "modified",
+      "upstream_sha256": "51ed9e21dcc267af94f68e90cfe77cb5d3dc79b47183df25480b85a7d8577fc9",
+      "maintained_sha256": "03053262e6f2294ccd9c929169436c500a0d33259af56e0ece9319f74accdd70",
+      "reason": "Independent graph persistence, typed unsupported data errors, interrupt hooks, optional mask semantics, live E-mote queries and reentrant immediate calllua timing and project-encoded Lua includes with compiled-chunk preservation and the legacy 16-bit integer random API domain."
+    },
+    {
+      "path": "crates/asb-interpreter/src/luau_polyfill.rs",
+      "operation": "modified",
+      "upstream_sha256": "907b673fbaf2b08489e0deaa260625dd73fd786227be85dc55298774be5c4653",
+      "maintained_sha256": "2c2f8b76a01bd0c87df7668698acbda711274affd6915ff121db88ad2fd4a79c",
+      "reason": "Shared Lua 5.1/Luau scoped physical file reads distinct from archive resources, line iteration, bounded byte/numeric reads, seek and host-routed durable writes."
+    },
+    {
+      "path": "crates/asb-interpreter/src/macro.rs",
+      "operation": "modified",
+      "upstream_sha256": "51090d263e5c39b97f2cbf9a60da4812ccf75ab83df951a5d5ea0f937b0be3b2",
+      "maintained_sha256": "d939ee20b6f9c7e5e839fb7004520860d4de272dfe85a162a5401b1b10f6d997",
+      "reason": "Text macros retain source labels and exact prior frozen value substitution, with bounded private saveable bindings, live expression/queued-tag behavior and both-VM regressions."
+    },
+    {
+      "path": "crates/asb-interpreter/src/memory_save.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "6842ad6117e458464b4de17278ea924d4b42a923356c23e69a67ea81241e6284",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/asb-interpreter/src/script.rs",
+      "operation": "modified",
+      "upstream_sha256": "d3bd12bf271c1a6fd95a13b5ff0522ca49616f59390b9791fb32d41506fb6ad6",
+      "maintained_sha256": "f190e149c68a5530128fa2fdfecda39153d97551b0db62bc04ac88b4c984fc2f",
+      "reason": "Reviewed portable block comment preprocessing, multiline IET parameter parsing with source-line preservation, Shift-JIS Lua escape conversion for text/compiled records and owned parser regressions."
+    },
+    {
+      "path": "crates/asb-interpreter/src/script/binary.rs",
+      "operation": "modified",
+      "upstream_sha256": "f11d1d12d6f228e2205935b4ed3c76f000263ac4a57073b99141b108a35f21ea",
+      "maintained_sha256": "ad81aadb8d25ffd5833f76c7fd34e67b7c265ac750df46f55ff519a2b8f4ad99",
+      "reason": "Reviewed portable block comment preprocessing, multiline IET parameter parsing with source-line preservation, Shift-JIS Lua escape conversion for text/compiled records and owned parser regressions."
+    },
+    {
+      "path": "crates/asb-interpreter/src/script/comments.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "ba121aeac6bf5aa9e5e4ec5f6312a89ff372543ec7bbea58f223985136d836a0",
+      "reason": "Reviewed portable block comment preprocessing, multiline IET parameter parsing with source-line preservation, Shift-JIS Lua escape conversion for text/compiled records and owned parser regressions."
+    },
+    {
+      "path": "crates/asb-interpreter/src/script/crown_works.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "900979627a47324f41448d6eb2c4aa229948b0e2365b6aceb538b1ed69275ff8",
+      "reason": "Reviewed portable block comment preprocessing, multiline IET parameter parsing with source-line preservation, Shift-JIS Lua escape conversion for text/compiled records and owned parser regressions."
+    },
+    {
+      "path": "crates/asb-interpreter/src/script/legacy_lua.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "28c90f6c050f45b2b94bd84fc5c50da511f30e5fc4a59ec9aec4ea20d532f2a3",
+      "reason": "Reviewed portable block comment preprocessing, multiline IET parameter parsing with source-line preservation, Shift-JIS Lua escape conversion for text/compiled records and owned parser regressions."
+    },
+    {
+      "path": "crates/asb-interpreter/src/script/lua51_tables.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "29e03edd0a4a5bfa40f7e2c2163f4ba231d8a43ae95744360bf712cd41aeb725",
+      "reason": "Reviewed portable block comment preprocessing, multiline IET parameter parsing with source-line preservation, Shift-JIS Lua escape conversion for text/compiled records and owned parser regressions."
+    },
+    {
+      "path": "crates/asb-interpreter/src/script/lua_comment_bytes.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "18eb3d6dfbf36925df4283dcf37d971a76d71275045ef3d04d33c5e9da875a69",
+      "reason": "Preserve legacy Lua bytes only when all executable bytes are ASCII and undecodable bytes occur solely inside valid comments, with both-VM rejection regressions."
+    },
+    {
+      "path": "crates/asb-interpreter/src/script/preprocess.rs",
+      "operation": "modified",
+      "upstream_sha256": "ab0460fd3678f7feecbdfa1eb6e29ec9107c4fe5b93bf87674c8aea4c0153979",
+      "maintained_sha256": "885c45cc07826a9fcf5632e9d6b4cae631887ca9711406bfdebea1873bba1381",
+      "reason": "Reviewed portable block comment preprocessing, multiline IET parameter parsing with source-line preservation, Shift-JIS Lua escape conversion for text/compiled records and owned parser regressions."
+    },
+    {
+      "path": "crates/asb-interpreter/src/script/release_scripts.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "28ff0ccf70363282daed7032ffecbffae17b5aa78684ff55548208ea019cb808",
+      "reason": "Reviewed portable block comment preprocessing, multiline IET parameter parsing with source-line preservation, Shift-JIS Lua escape conversion for text/compiled records and owned parser regressions."
+    },
+    {
+      "path": "crates/asb-interpreter/src/script_loader.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "d12a3a7c913ae2341e07744b18fca87f2d0a8954347b8ede76af53c57a9b2266",
+      "reason": "Exact-first extensionless IET call/jump loading through the existing scoped reader, with explicit suffix and permission error preservation and owned both-VM regressions."
+    },
+    {
+      "path": "crates/asb-interpreter/src/tags/condition.rs",
+      "operation": "modified",
+      "upstream_sha256": "32aa77e8adfc09b4602cdd5a3f4d88bd52b6491b4c66e60912e07af4a94f61fc",
+      "maintained_sha256": "102562630d94fe6b869d362b66ff8149301a00a752c4993b275f74666a381885",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/asb-interpreter/src/tags/event_handler.rs",
+      "operation": "modified",
+      "upstream_sha256": "4dab875135b9c33ff293818f89c0352fe0824e66cfeece31ccf5966e57740036",
+      "maintained_sha256": "0965e6ddeed11afeac588ad665230d58d6e4bbd953d7f5497619650efc952408",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/asb-interpreter/src/tags/layer.rs",
+      "operation": "modified",
+      "upstream_sha256": "bf1174f1553e38b154380f4636395f56f22821fddf9c274f254a86d17192bcee",
+      "maintained_sha256": "33bf5f93562da0cb50b5a30fa010c2bc3095272086061853ec5c99c75cabe111",
+      "reason": "Transition rule and numeric parameters resolve through the existing expression contract; fractional anime milliseconds round to exact runtime ticks while preserving 16-frame schedules and rejecting invalid or overflowing values."
+    },
+    {
+      "path": "crates/asb-interpreter/src/tags/legacy_slider.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "7cd99671e2ad72bcf44e57aa7cb44b3bac0f78a031669aed2280a2fea5fe879f",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/asb-interpreter/src/tags/mod.rs",
+      "operation": "modified",
+      "upstream_sha256": "3f2475201c8c82c19744a61242d33a342700563f40e4bc7df0d8df8c1396a276",
+      "maintained_sha256": "1a6157f659a5337daac8f01326a2bf2096c89016e21a8332510be6e5f5d892e8",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/asb-interpreter/src/tags/scenario.rs",
+      "operation": "modified",
+      "upstream_sha256": "21259da0356701db0bd91188069d5ab8f71e9eacbbdb148d2230b9a17039056c",
+      "maintained_sha256": "eb6417dce1a8588e96a3325fd3ecb092fa4e66677f70655dc5e01e5bf540208a",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/asb-interpreter/src/tags/sound.rs",
+      "operation": "modified",
+      "upstream_sha256": "612d883277acfed1a59b43544dd7f596d0d53734c2b5050343b09dcc66a5f7ee",
+      "maintained_sha256": "7b0f5038b0d7c022b67218c64cfba4b672055275ba921b813ae28c940a4e1860",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/asb-interpreter/src/tags/system.rs",
+      "operation": "modified",
+      "upstream_sha256": "4b5bd954141a27f3604397c24af737888af1666037f8d074f68b550a8fa6a9c3",
+      "maintained_sha256": "ebef20c50c2b3b97c6a68577a401a1203054bf54601c72d369fa8deff733d826",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/asb-interpreter/src/tags/var_handler.rs",
+      "operation": "modified",
+      "upstream_sha256": "09632f265bb6269186a9a15a34fafeafcd99a06e2de4f10f9acf981412101434",
+      "maintained_sha256": "823d5c1c90e3b65e4ed112159759f4580496b62490c2f629e11dc654d82b1bbd",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/asb-interpreter/src/variable.rs",
+      "operation": "modified",
+      "upstream_sha256": "80957a2fdbdf41fffc1895f125c8efead44af857db263d62415d003e560e3b3d",
+      "maintained_sha256": "c8bff5d9e693020f1462250fda78661c7f367ba5a669b76625ea5107bb660ea3",
+      "reason": "Cooperative cancellation, save callback write journal, shared scoped Lua I/O and restored wait semantics including continuation checkpoints for queued transitions/fullscreen video, cleanup of waits owned by returned frames, extensionless IET script loading, source-scoped text macros with frozen value arguments and explicit invocation-local values, implicit called-script EOF returns, and data-only legacy Pluto reads."
+    },
+    {
+      "path": "crates/asb-interpreter/src/variable/text_macro_bindings.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "8f40670ff3495e64a82cbee4ea5070eb2ae707937f9ec9c03f49ebc0f994487d",
+      "reason": "Text macro invocation-local optional argument existence and explicit local values, depth-based mixed macro nesting, backwards-compatible save defaults, deletion tombstones and snapshot/journal cleanup."
+    },
+    {
+      "path": "crates/asb-interpreter/src/variable/text_macro_local_tests.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "447daf4814992b8d9e31a97ba1fc97fe5a3aac3486d37a03a782f363501dea7f",
+      "reason": "Text macro invocation-local optional argument existence and explicit local values, depth-based mixed macro nesting, backwards-compatible save defaults, deletion tombstones and snapshot/journal cleanup."
+    },
+    {
+      "path": "crates/asb-interpreter/tests/bare_click_wait.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "752655c88bbbd30e37032b75c3c12138438d46e902c002b07ae344e02b9f9748",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/asb-interpreter/tests/calllua_lexical_parameters.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "755c8f2300858eed36f909f18a6a37cfe68a6b0141a69a376e82e18cd038d86a",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/asb-interpreter/tests/computed_variable_lookup.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "5d37b436bea25ae2f7a8f8ae4eb8c960e97707f1cfb2f16ac2e2c55de93e1a01",
+      "reason": "Owned both-VM computed variable-name lookup regressions for frozen macro arguments, live conditions and queued Lua tags, literal dollar data and malformed expressions."
+    },
+    {
+      "path": "crates/asb-interpreter/tests/environment_patch.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "cb4d7700e1be10fcf784c1217fb8ae849cf49161f89043c58e353b54af0dfc46",
+      "reason": "Complete pinned Art3m1s environment profile: five virtual Lua files, byte-preserving startup comment transform, explicit override activation and owned both-VM regressions; source/MPL-2.0 receipt included."
+    },
+    {
+      "path": "crates/asb-interpreter/tests/extensionless_script.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "61ce1aca6a0a469c189e7ffda22ec8b229e5030b115fd5e7dc062213d87f38a4",
+      "reason": "Exact-first extensionless IET call/jump loading through the existing scoped reader, with explicit suffix and permission error preservation and owned both-VM regressions."
+    },
+    {
+      "path": "crates/asb-interpreter/tests/helper_eof.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "0107a79689652603a64b166adc38b5529a9adce137b8d8bfba801b25ff4bed0d",
+      "reason": "Owned implicit called-script EOF-return regressions, preserving top-level completion, frame/queue cleanup and restored macro state."
+    },
+    {
+      "path": "crates/asb-interpreter/tests/integration_test.rs",
+      "operation": "modified",
+      "upstream_sha256": "e01bf500ae40d4cbbc7dfbb322af6c1bfe900618496267373bf350f1faf21b22",
+      "maintained_sha256": "fc09f826b4d2c414b9ed7a87a3bf07a99b8dea8265ad44d73ff3320eafdd8b80",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/asb-interpreter/tests/legacy_persistence.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "12b90ac1b1adb1b4d927dfab6c67f3c7170dfbce74920de0a3dfcb9e9549b082",
+      "reason": "Independent bounded data-only legacy Pluto reader with cycles, references and permanent values; JSON graph writes remain unchanged, unsupported VM objects fail explicitly."
+    },
+    {
+      "path": "crates/asb-interpreter/tests/lua_comment_encoding.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "22407e9f794138e428ec34d9d04ee5854a0d1cc5e13e7d267cef3a52aeee333e",
+      "reason": "Preserve legacy Lua bytes only when all executable bytes are ASCII and undecodable bytes occur solely inside valid comments, with both-VM rejection regressions."
+    },
+    {
+      "path": "crates/asb-interpreter/tests/macro_builtin_precedence.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "7db5842c271282ac18efbc9f7d5bbef1895a5d4211c57960f329e0b70064e36c",
+      "reason": "Owned both-VM authored macro precedence regressions for filtered CSV placement, source/native dispatch, filter consumption, native special cases and macro deletion fallback."
+    },
+    {
+      "path": "crates/asb-interpreter/tests/queued_event_continuation.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "7bf7babdf9c1fc551a9ec4a4e7c7937a0afe257a4c49154bf6805d0cdf39984d",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/asb-interpreter/tests/release_source_repairs.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "90f104d3305a228033b4f66dfb5f9cd66b357490d03fe69d988dad14031dfd69",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/asb-interpreter/tests/scenario_text_filter.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "e86052debb0da4d1bd87a151e6bbc025bb52eac6216a0276f2c183f15010fdc3",
+      "reason": "Owned both-VM narrative print-filter regressions for authored language selection, literal forwarding, queued waits, macro/source attribution and error propagation."
+    },
+    {
+      "path": "crates/asb-interpreter/tests/sound_finish_parameters.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "e6a86210c58f279b32b21700d14ec8911ae8e680bf7ea138a7f7d11f07429196",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/asb-interpreter/tests/text_macro_expressions.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "ced2e905c1a672581adb1b382b443c1a98e622b7ff6fbc785a2586b1ebd215ea",
+      "reason": "Text macros retain source labels and exact prior frozen value substitution, with bounded private saveable bindings, live expression/queued-tag behavior and both-VM regressions."
+    },
+    {
+      "path": "crates/asb-interpreter/tests/text_macro_locals.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "1675915927b3247e2106cc422ac7d51d98d5e213b092a7eb0288a171945e1aac",
+      "reason": "Text macro invocation-local optional argument existence and explicit local values, depth-based mixed macro nesting, backwards-compatible save defaults, deletion tombstones and snapshot/journal cleanup."
+    },
+    {
+      "path": "crates/asb-interpreter/tests/text_macro_origin.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "59a2ac21045e83f08277b27d62b41c677044109647b67f84c1c7d7de28ca05d5",
+      "reason": "Text macros retain source labels and exact prior frozen value substitution, with bounded private saveable bindings, live expression/queued-tag behavior and both-VM regressions."
+    },
+    {
+      "path": "crates/asb-interpreter/tests/text_macro_value_contract.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "c669a964dcdd9036b29e0260a4d88f1dcc17fc2544bbbad3000659ab45b9e04f",
+      "reason": "Text macros retain source labels and exact prior frozen value substitution, with bounded private saveable bindings, live expression/queued-tag behavior and both-VM regressions."
+    },
+    {
+      "path": "crates/asb-interpreter/tests/transition_parameters.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "68e83f67fb766b605229ef4bc0d876404fdb6c5f0307cde63603e1ab96e32a66",
+      "reason": "Transition rule and numeric parameters resolve through the existing expression contract; fractional anime milliseconds round to exact runtime ticks while preserving 16-frame schedules and rejecting invalid or overflowing values."
+    },
+    {
+      "path": "crates/pf8/Cargo.lock",
+      "operation": "removed",
+      "upstream_sha256": "240f2534f42ae304f88448cf513eec48d942544e0d4d3660c5912c624d478fd3",
+      "maintained_sha256": null,
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/pf8/src/format.rs",
+      "operation": "modified",
+      "upstream_sha256": "7c334bf38bc1f4a2e253154a68830f137d82ed3d39ef563643fdd45386e3d431",
+      "maintained_sha256": "027388c6b6bca87ddfaf95bbd90b402e2ddc5d7129b7fc68c3ec2c0e2312ae44",
+      "reason": "Bounded index parsing with PF1 and PF2 legacy record layouts."
+    },
+    {
+      "path": "crates/pf8/src/reader.rs",
+      "operation": "modified",
+      "upstream_sha256": "d1da3358f593efe01c6b07edc5822f27d9da7a98a6cf296f9261d84f888e0740",
+      "maintained_sha256": "a53e5152b5e59f61ebb864bbb1a39204ee3792698fcdb9b0fef98aac479e99a1",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/pf8/tests/integration_tests.rs",
+      "operation": "modified",
+      "upstream_sha256": "79d26e5644fe5063a1d129a9a3ea66aacc79a2be3af1951a60ecd459c0d53560",
+      "maintained_sha256": "944880b4ab56eae39d5cfc95fc68ed1deeb9c84cb9e6a97e04a4ec27ee6dc8d6",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/pfs-upk-rust/Cargo.lock",
+      "operation": "removed",
+      "upstream_sha256": "d347cc92072a97818773e9cdfe3cb9e16debf44f792fac6cbf3c8a3267e0beaa",
+      "maintained_sha256": null,
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "crates/pfs-upk-rust/Cargo.toml",
+      "operation": "modified",
+      "upstream_sha256": "821b68e41bd81b2e33093c838c38e869f9ccdcec7ff36e02c67e2cf48d3750d6",
+      "maintained_sha256": "52bd3a718c504e5cc49c2343325a2b96a2f94a95ebcf4bd36c6f3faaa275c6aa",
+      "reason": "Local pinned dependency closure, portable image codecs and embedding build configuration."
+    },
+    {
+      "path": "crates/pfs-upk-rust/tests/archive_ffi.rs",
+      "operation": "modified",
+      "upstream_sha256": "36bd38e455c28f283e7eab7195a61415f79ccf9e5cc3615daa8cf49ebef7677a",
+      "maintained_sha256": "f1adf8895241014fbee8e00689e6f138e1047c40a9c4f4e19407d82a3095a6da",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "doc/FFI_REFERENCE.md",
+      "operation": "modified",
+      "upstream_sha256": "7a79b221f651e9ba8363a0aca16b7d15b37ae7833ca013ab10bf14b508445fba",
+      "maintained_sha256": "62a73b80467f379830b1905e69d043b20c5bd37a4e56036521bbb1731ccf0d83",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "doc/HOST_INTEGRATION.md",
+      "operation": "modified",
+      "upstream_sha256": "f70339060b80709fcf44e4387260c7cb50fe170fcb7665855bb389f53b5e01ed",
+      "maintained_sha256": "303210b2939c030d8f59b991c9bf013205689e254f8a5634697b71df0282c823",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "doc/KRKR_INTEGRATION.md",
+      "operation": "removed",
+      "upstream_sha256": "d1a60f157e21f0b04268eb935fb0d0c55bdcc749a0c34774930027722da064c8",
+      "maintained_sha256": null,
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "doc/crates/core-crate-migration-guide.md",
+      "operation": "removed",
+      "upstream_sha256": "f7452e5c41be9a97b061701461980f7af5c7dc652fde45437a99eb3b0f296cde",
+      "maintained_sha256": null,
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "doc/issue-3-input-pipeline-review-and-remediation.md",
+      "operation": "removed",
+      "upstream_sha256": "9404eefd08d632c6e20e8629626d4a06329cb63c4fb4a0dba16c21c26d1b0457",
+      "maintained_sha256": null,
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "scripts/test-all.sh",
+      "operation": "removed",
+      "upstream_sha256": "ccda36164228d0c9e4c60ef9905030abbdbc5ad58634c65ae6be98b8d3eab4d4",
+      "maintained_sha256": null,
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "src/audio/engine.rs",
+      "operation": "modified",
+      "upstream_sha256": "b662ff6973762f8e324aef516183186cce2ee47f12af1d817a8140928b6ea744",
+      "maintained_sha256": "75e3518c2e4611632048aceef1a5ef136b5d0f2bd836717f0999587c080d9b56",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "src/audio/state.rs",
+      "operation": "modified",
+      "upstream_sha256": "7f997558b1511975bce715b26c8099dd9109145269fd2046fa94a95a7524469e",
+      "maintained_sha256": "3e74d45d06041bb5aa78d8c4693a95b0f925a6628f6bd0afe2912ec1c4085fa3",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "src/backend/mod.rs",
+      "operation": "modified",
+      "upstream_sha256": "5a1420b2f4ef810437c4f80a82fedc98ffb2a2801b38e21ce9a25345c891e0d9",
+      "maintained_sha256": "16b9a170941fa2a88c894428a32babd1e875b2b8dd11831aa66ade0d0a2bca67",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "src/compositor/anim.rs",
+      "operation": "modified",
+      "upstream_sha256": "9d1cdee8c89540f40f7104784ae3af43dd09c155d56aa1dc98be3b7d218e1885",
+      "maintained_sha256": "30550dca08c7ca21b7207e411b8a9ee11b40f9a6e04146d6eecfc41723508022",
+      "reason": "Owned scene traversal, active animation texture retention, effective-frame invalidation and tween maintenance with borrowed sorted IDs, static-property reuse and idle-path allocation reduction."
+    },
+    {
+      "path": "src/compositor/build.rs",
+      "operation": "modified",
+      "upstream_sha256": "0323480994cdbedad59baa4eea413ec7296b97ece67141cccba0e8cb32e539c9",
+      "maintained_sha256": "8cfaa0a93133b4779e2f560a8a1b02b6fb0929254d0e369a7c48f6c91298d3f1",
+      "reason": "Owned scene traversal, active animation texture retention, effective-frame invalidation and tween maintenance with borrowed sorted IDs, static-property reuse and idle-path allocation reduction. Preserve transparent backgrounds for intermediate_render=2 groups and emit stage-positioned mask commands for intermediate_render_mask."
+    },
+    {
+      "path": "src/compositor/mock.rs",
+      "operation": "modified",
+      "upstream_sha256": "a1ad94ca13bef7b5cba8534878c5f16187b66f23f56151978b9c21d6588dc7f0",
+      "maintained_sha256": "e5575f0df0769c242b28d3e401fd5fe4f9f288265f7224250e0748a6ea6e967f",
+      "reason": "Owned scene traversal, active animation texture retention, effective-frame invalidation and tween maintenance with borrowed sorted IDs, static-property reuse and idle-path allocation reduction."
+    },
+    {
+      "path": "src/compositor/reduce.rs",
+      "operation": "modified",
+      "upstream_sha256": "a57005ff7f7363fee132096844724a7f453eed25e31e3c7f1ea12946ac175ae4",
+      "maintained_sha256": "5f7f8a57d58cd06ff8a515cf5640d52e0d8293ee68df2e5dc169ea6190c5d83f",
+      "reason": "Owned scene traversal, active animation texture retention, effective-frame invalidation and tween maintenance with borrowed sorted IDs, static-property reuse and idle-path allocation reduction."
+    },
+    {
+      "path": "src/compositor/reduce/hit_test.rs",
+      "operation": "modified",
+      "upstream_sha256": "5c1fabdfbe4440e787ebb48753b91f343274021956d1fc1b6ac84ab00bd630cb",
+      "maintained_sha256": "086d26f38fedadbfaeb88f9416bedee6cd4c51e4942c902ec77069f0399537ad",
+      "reason": "Owned scene traversal, active animation texture retention, effective-frame invalidation and tween maintenance with borrowed sorted IDs, static-property reuse and idle-path allocation reduction."
+    },
+    {
+      "path": "src/compositor/scene.rs",
+      "operation": "modified",
+      "upstream_sha256": "665f86c73d7070306f1dd2ca8be28b2ca066fbd7ad9f84cd668eb3731a1447e2",
+      "maintained_sha256": "324e1a698e9fd4e507a3731d20f4494367199eeda1af6c6f15a43139bc2451df",
+      "reason": "Owned scene hierarchy, layer ordering and effective visibility, including drawable identity comparisons for gameplay checkpoint captures."
+    },
+    {
+      "path": "src/ffi/handles.rs",
+      "operation": "removed",
+      "upstream_sha256": "f7c4aa56463c36a9c4b5cefd2cb9302f37cc1c1875990b5d300b9cbdcb036063",
+      "maintained_sha256": null,
+      "reason": "Artemis-only disabled foreign API gates; pinned public table layout retained."
+    },
+    {
+      "path": "src/ffi/krkr_api.rs",
+      "operation": "removed",
+      "upstream_sha256": "07860ef742d8e03de78395b794f09e41269b18d22b15ba899fd93c9ac257613b",
+      "maintained_sha256": null,
+      "reason": "Artemis-only disabled foreign API gates; pinned public table layout retained."
+    },
+    {
+      "path": "src/ffi/krkr_renderer.rs",
+      "operation": "removed",
+      "upstream_sha256": "26e2b4548b169b9d3e1323a10737ed747135f249a73d1f0a42b5e365885ac6ee",
+      "maintained_sha256": null,
+      "reason": "Artemis-only disabled foreign API gates; pinned public table layout retained."
+    },
+    {
+      "path": "src/ffi/mod.rs",
+      "operation": "modified",
+      "upstream_sha256": "4f8a2181e8a8bd9abe64749b345eeb0f389eb2920dbabdf9b3685066fde05931",
+      "maintained_sha256": "74e23f7324ecf3954574545730c79e33ef651d952af5478bfa872d189d1db2de",
+      "reason": "Artemis-only disabled foreign API gates; pinned public table layout retained."
+    },
+    {
+      "path": "src/ffi/rfvp_api.rs",
+      "operation": "removed",
+      "upstream_sha256": "4515e6abde6a3deee1393075e664cef553044ccfd7a33dfbba0b0224fcb7b6de",
+      "maintained_sha256": null,
+      "reason": "Artemis-only disabled foreign API gates; pinned public table layout retained."
+    },
+    {
+      "path": "src/ffi/siglus_api.rs",
+      "operation": "removed",
+      "upstream_sha256": "1e35357990d43a5d734c0fdb998407f7f268637fd925f07ac473396178169121",
+      "maintained_sha256": null,
+      "reason": "Artemis-only disabled foreign API gates; pinned public table layout retained."
+    },
+    {
+      "path": "src/host/environment_patch.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "89567718ab86daa1e2688208e447124b1442a0c0c0717e31352bd05323c550a4",
+      "reason": "Complete pinned Art3m1s environment profile: five virtual Lua files, byte-preserving startup comment transform, explicit override activation and owned both-VM regressions; source/MPL-2.0 receipt included."
+    },
+    {
+      "path": "src/host/environment_patch/README.md",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "9a8c98d110a28c255705e09bee5fd14e0f9c14d905831fa80f16b55388efe255",
+      "reason": "Complete pinned Art3m1s environment profile: five virtual Lua files, byte-preserving startup comment transform, explicit override activation and owned both-VM regressions; source/MPL-2.0 receipt included."
+    },
+    {
+      "path": "src/host/environment_patch/system/dmm.lua",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "63eca3accb5092dad769b66517830bea9ef692fc157b43fb377f77c122d4ef59",
+      "reason": "Complete pinned Art3m1s environment profile: five virtual Lua files, byte-preserving startup comment transform, explicit override activation and owned both-VM regressions; source/MPL-2.0 receipt included."
+    },
+    {
+      "path": "src/host/environment_patch/system/dmm.lub",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "63eca3accb5092dad769b66517830bea9ef692fc157b43fb377f77c122d4ef59",
+      "reason": "Complete pinned Art3m1s environment profile: five virtual Lua files, byte-preserving startup comment transform, explicit override activation and owned both-VM regressions; source/MPL-2.0 receipt included."
+    },
+    {
+      "path": "src/host/environment_patch/system/dmmck.lua",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "6bbd162323bf85613003605f946c20fb60b0b1560aa8e8e13abc91b72a6f991c",
+      "reason": "Complete pinned Art3m1s environment profile: five virtual Lua files, byte-preserving startup comment transform, explicit override activation and owned both-VM regressions; source/MPL-2.0 receipt included."
+    },
+    {
+      "path": "src/host/environment_patch/system/extend/auth.lua",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "ec53302cd58901f69b87706455f45828c80622140ead4af033e4bfd96337f9d0",
+      "reason": "Complete pinned Art3m1s environment profile: five virtual Lua files, byte-preserving startup comment transform, explicit override activation and owned both-VM regressions; source/MPL-2.0 receipt included."
+    },
+    {
+      "path": "src/host/environment_patch/system/extend/auth/dmmck.lua",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "d1c2e3b422da362d1e8348f2676b955a785c8ed56f67cc4685ae532db1e115f7",
+      "reason": "Complete pinned Art3m1s environment profile: five virtual Lua files, byte-preserving startup comment transform, explicit override activation and owned both-VM regressions; source/MPL-2.0 receipt included."
+    },
+    {
+      "path": "src/host/events.rs",
+      "operation": "modified",
+      "upstream_sha256": "1d9ffd61680321955da3b9a5cac54f16c91b36e1683261edd44df03aeb452677",
+      "maintained_sha256": "0bae28ad7c53ecda31e87fed6b44bd048e7b37c891f00c1c9b335f68f69d31a4",
+      "reason": "Explicit critical event overflow and owning asynchronous event routing."
+    },
+    {
+      "path": "src/host/files.rs",
+      "operation": "modified",
+      "upstream_sha256": "019ec451c58110182127ba33a118df90b435c863b21df0028fb87f337d7c4ee8",
+      "maintained_sha256": "9085eba626a875d5686a750399a8c29ee9d8c0c501c5cc2f79afdb2a1572825b",
+      "reason": "Descriptor-scoped reads, case aliases, durable atomic saves, independent save prefix, bounded resource catalogue, modification timestamps and physical Lua I/O distinct from packed resources, and validated base-stem numbered sibling archives with canonical-volume precedence."
+    },
+    {
+      "path": "src/host/files/archive_candidates.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "d6d2ac7e728888826601778b1efc652582a9d5f8cee0edf5b30038c1dd826ee4",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "src/host/logging.rs",
+      "operation": "modified",
+      "upstream_sha256": "f3e15af25a655721ed5254384a142d579fb40782356cc8d2b97715c58c066fcb",
+      "maintained_sha256": "473c9df76e4082a827a3c6e962f1808b6d68c3779757920e8253ed530f643141",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "src/host/media.rs",
+      "operation": "modified",
+      "upstream_sha256": "354ffe29e4ad4c90899efb0875dbfe74f0fb930a4d2e401ac4a36a889c2b839d",
+      "maintained_sha256": "fc450242c56d3226792ec2875bc4691ac938c1bd6e11c17a1f09416ca58eff41",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "src/host/mod.rs",
+      "operation": "modified",
+      "upstream_sha256": "84e72f4de2a52e85d7ad763bdfe4654677840e7fcb33d9f15c3468ee72a767dd",
+      "maintained_sha256": "ea0483e0085eba0bd7fea40d8e1e527392fab476f88f72abc5d417ed047f9c93",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "src/lib.rs",
+      "operation": "modified",
+      "upstream_sha256": "faf02437f51a2e152a46eae37217668497604bf8155fdc385cf70a23e7ebb352",
+      "maintained_sha256": "49ccca9621d459b916b7430861d659d00e141e55f6b6bb9d0b26f66f5fbc01f4",
+      "reason": "Artemis-only feature gates and project charset aliases including GBK/GB18030 and separate scoped physical/resource file readers."
+    },
+    {
+      "path": "src/platform/mod.rs",
+      "operation": "modified",
+      "upstream_sha256": "4c7726be3f4844bc12b752b023efbc14b31a1929ceea9aa2fa96b8bdb301f626",
+      "maintained_sha256": "4b73908641e849e4e0b1a93b82010b1067d3a2c9a3297fef50f25bb9c6fc69ff",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "src/runtime/builtin_backlog.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "696cf053cec408feb7fc3790ad221a84a170feee0e6c4094bdc9a52c1fb045e4",
+      "reason": "Owned media cache/events, diagnostics/cancellation, preserved resource overrides, save namespace, interpreter boot-entry contract, extensionless movie/image resolution, source-aware asynchronous wait completion and reviewed portable PSV waits/E-mote/thumbnail behavior."
+    },
+    {
+      "path": "src/runtime/callbacks.rs",
+      "operation": "modified",
+      "upstream_sha256": "f9e5f272846d176c0ed7a2fd3e9c498747f7bcfe97caed270122a27256b9c2fb",
+      "maintained_sha256": "2ed86cbc7e172817ac2fb1e8f6b79ca81abb684c1ace0ffa0324ddba2f682c28",
+      "reason": "Owned media cache/events, diagnostics/cancellation, preserved resource overrides, save namespace, interpreter boot-entry contract, extensionless movie/image resolution, source-aware asynchronous wait completion and reviewed portable PSV waits/E-mote/thumbnail behavior. debugSkip leaves its status code to the engine and passes waits until [stop exskip] fires onDebugSkipOut."
+    },
+    {
+      "path": "src/runtime/control.rs",
+      "operation": "modified",
+      "upstream_sha256": "a597e99f5a06d6d51ec350edb5f18608145acce0e930962ad825946a66fceeca",
+      "maintained_sha256": "6bb603288c9a15fbc817484d530741a696a5aa239964b485166fd40febb27028",
+      "reason": "Persistent command Skip and game-authored semantic Skip/stop-key discovery with visual-state reporting for synchronized host controls."
+    },
+    {
+      "path": "src/runtime/emote.rs",
+      "operation": "modified",
+      "upstream_sha256": "92c2b2c35669e927ff556b23266efd2f56fed05ed85c28e92fc3bd8981fbc677",
+      "maintained_sha256": "a0fcbf2b317d465fb5e7dfcb2859d9eca4efe8baef65539c6f0ab55fbcefc11d",
+      "reason": "Owned E-Mote runtime integration, attachment retention by tracked scene IDs and portable model behavior."
+    },
+    {
+      "path": "src/runtime/events.rs",
+      "operation": "modified",
+      "upstream_sha256": "4b05f7bc19d26f71010f577f928542e678ba5f62878aa22786511080e23f3d7e",
+      "maintained_sha256": "255f1e0f17907208a9c4e9ea4d726bca6adeeb9d2a78355a69e644876c220ff3",
+      "reason": "Owned media cache/events, diagnostics/cancellation, preserved resource overrides, save namespace, interpreter boot-entry contract, extensionless movie/image resolution, source-aware asynchronous wait completion and reviewed portable PSV waits/E-mote/thumbnail behavior."
+    },
+    {
+      "path": "src/runtime/input.rs",
+      "operation": "modified",
+      "upstream_sha256": "12eb6626e721aefa39b57898c91f3d356a1233cf591f0900c7f1f087c4c84ae6",
+      "maintained_sha256": "4dd6c8bc3d7390d275919bcf3515b4960c8e9b9c7b2f5c7e748353e597c9090a",
+      "reason": "Owned media cache/events, diagnostics/cancellation, preserved resource overrides, save namespace, interpreter boot-entry contract, extensionless movie/image resolution, source-aware asynchronous wait completion and reviewed portable PSV waits/E-mote/thumbnail behavior. Active command Skip stop keys take priority over registered push handlers."
+    },
+    {
+      "path": "src/runtime/layer_info.rs",
+      "operation": "modified",
+      "upstream_sha256": "dcebce0cbfcf959524bc4b2a49496c0e7a580ea95367dd4556cba870e6b3ed3a",
+      "maintained_sha256": "9984476b407b0d4dd2ecd95c49509ec2308c50f55723cb467da9e75874df3e41",
+      "reason": "Owned media cache/events, diagnostics/cancellation, preserved resource overrides, save namespace, interpreter boot-entry contract, extensionless movie/image resolution, source-aware asynchronous wait completion and reviewed portable PSV waits/E-mote/thumbnail behavior."
+    },
+    {
+      "path": "src/runtime/media.rs",
+      "operation": "modified",
+      "upstream_sha256": "bb6555f60da826a7777945453c37e087840207534d92552b005c368e4e9e0a2e",
+      "maintained_sha256": "0e1135235fdb49f1b6717aaf252e7c42200ddad0e89239454f042b351a0566fe",
+      "reason": "Owned media cache/events, diagnostics/cancellation, preserved resource overrides, save namespace, interpreter boot-entry contract, extensionless movie/image resolution, source-aware asynchronous wait completion and reviewed portable PSV waits/E-mote/thumbnail behavior."
+    },
+    {
+      "path": "src/runtime/media_session.rs",
+      "operation": "modified",
+      "upstream_sha256": "500cbfda5561bf081c64221892f37dca6f9b6b98c1dfa8a94de98860ca3cce06",
+      "maintained_sha256": "4a497dd918d929b5f824ab68e8bd432da4e516ca7cc5e94851f509dd18e3cc07",
+      "reason": "Owned media cache/events, diagnostics/cancellation, preserved resource overrides, save namespace, interpreter boot-entry contract, extensionless movie/image resolution, source-aware asynchronous wait completion and reviewed portable PSV waits/E-mote/thumbnail behavior."
+    },
+    {
+      "path": "src/runtime/media_session/paired_tests.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "1e427c69375cdca360466d273d2a3812a205ad9c36ebbece02737dd79506ddb6",
+      "reason": "Owned media cache/events, diagnostics/cancellation, preserved resource overrides, save namespace, interpreter boot-entry contract, extensionless movie/image resolution, source-aware asynchronous wait completion and reviewed portable PSV waits/E-mote/thumbnail behavior."
+    },
+    {
+      "path": "src/runtime/memory_save.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "58602212a34352cc7c6cfb3c47b79fa87daecd307dbc621036a66dc318688a43",
+      "reason": "Owned media cache/events, diagnostics/cancellation, preserved resource overrides, save namespace, interpreter boot-entry contract, extensionless movie/image resolution, source-aware asynchronous wait completion and reviewed portable PSV waits/E-mote/thumbnail behavior."
+    },
+    {
+      "path": "src/runtime/mod.rs",
+      "operation": "modified",
+      "upstream_sha256": "f6333e5a544e5aea17332bf12be6671e2883e28ab3510f8024e4944bf78f3a3d",
+      "maintained_sha256": "f11552e7ae0b8238b339d68fe658e390a6a3649b502350e17ae2d9cffc0cb336",
+      "reason": "Owned runtime embedding, host sampler override, idle-frame invalidation and idempotent native surface attachment with retry-safe replacement."
+    },
+    {
+      "path": "src/runtime/project.rs",
+      "operation": "modified",
+      "upstream_sha256": "8216af011f4e9dd3a8eff628ca40153885e8eb7a36be1f5a7f72ee56a2c25f29",
+      "maintained_sha256": "85fd18ec4e383dd67b3f01f56d0c044d3613ff7e700b004f0e4a6db73b4f0662",
+      "reason": "Owned media cache/events, diagnostics/cancellation, preserved resource overrides, save namespace, interpreter boot-entry contract, extensionless movie/image resolution, source-aware asynchronous wait completion and reviewed portable PSV waits/E-mote/thumbnail behavior. Scoped interpreter bootstrap reads mounted tag.ini before BOOT parsing, with owned project-reload argument-mapping regressions."
+    },
+    {
+      "path": "src/runtime/render.rs",
+      "operation": "modified",
+      "upstream_sha256": "15bb3dc4cbe953081a31228fb8377226beca23a2bf4f3445aeaad3e667fb581c",
+      "maintained_sha256": "f9984d2fedab2312fe6fe32870ec90440ddf14e4f1329636cf4795a9595c4811",
+      "reason": "Owned frame invalidation, live animation texture retention and post-build texture revision accounting for correct damage and cache reuse."
+    },
+    {
+      "path": "src/runtime/save_io.rs",
+      "operation": "modified",
+      "upstream_sha256": "4317fe7057eca780edffb92afed8b1892c3ec734c7832ba3485b6cfab681a910",
+      "maintained_sha256": "671ebc012b8d4f7a1435c8c60e6f813a70664b83deaaef37a2fa3c035017de27",
+      "reason": "Save callback/checkpoint reconciliation and restored wait metadata. A renewed capture of the same story page retains its authored presentation changes across numbered saves."
+    },
+    {
+      "path": "src/runtime/script.rs",
+      "operation": "modified",
+      "upstream_sha256": "883fbf66ec5911768d78c6dbd436891adae367aaeb1d394ef73b9c59499b105f",
+      "maintained_sha256": "0907f91f9204e81efdbb9190735e07e13e3e9355672be15f4c219ad29f1a47f7",
+      "reason": "Owned media cache/events, diagnostics/cancellation, preserved resource overrides, save namespace, interpreter boot-entry contract, extensionless movie/image resolution, source-aware asynchronous wait completion and reviewed portable PSV waits/E-mote/thumbnail behavior. debugSkip leaves its status code to the engine and passes waits until [stop exskip] fires onDebugSkipOut."
+    },
+    {
+      "path": "src/runtime/system_locale.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "4350c76781beda1ae08efa9c4e8e565ab915d578acef055b502abe0c24f48c5c",
+      "reason": "Owned media cache/events, diagnostics/cancellation, preserved resource overrides, save namespace, interpreter boot-entry contract, extensionless movie/image resolution, source-aware asynchronous wait completion and reviewed portable PSV waits/E-mote/thumbnail behavior."
+    },
+    {
+      "path": "src/runtime/text.rs",
+      "operation": "modified",
+      "upstream_sha256": "108be47c6427472d2446b0344546e7546d3b9b277964c3287cb20504fc70918b",
+      "maintained_sha256": "d8601fe38c1f35693f52898eee917d8cf50a6b76382b12966f162d46e47534c8",
+      "reason": "Owned text/host snapshot integration with cached backlog reproduction tags, invalidated by complete page, font and message-layer source comparisons; authored comma-separated message font queries and owned glyph-metric/replay regressions. Plain message-layer text and the layer of the last backlog page for the host Recent Lines panel."
+    },
+    {
+      "path": "src/runtime/translation.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "6b659cc3637e2231c9a16ea8d44c2c680a4e5d77dda2b38123fdd5321d3f14f2",
+      "reason": "Owned media cache/events, diagnostics/cancellation, preserved resource overrides, save namespace, interpreter boot-entry contract, extensionless movie/image resolution, source-aware asynchronous wait completion and reviewed portable PSV waits/E-mote/thumbnail behavior."
+    },
+    {
+      "path": "src/save/mod.rs",
+      "operation": "modified",
+      "upstream_sha256": "104e1e12e742141e79c69c887132244cb1effbe4465494d09a66ca57f0a44ff3",
+      "maintained_sha256": "0284b20d77c90b13e9a279585ac46a589f25b127975cf39d0702432742a64c8e",
+      "reason": "Save callback/checkpoint reconciliation and optional restored wait metadata."
+    },
+    {
+      "path": "src/text/backlog.rs",
+      "operation": "modified",
+      "upstream_sha256": "496db44416c9f582d249fe7fbfd451f4b80b2b45dd324b87865bb5d39a6f2f3f",
+      "maintained_sha256": "86dbc78c38678d2b03ce0e8287efc3e17f3c591222ad8c29fe9f4e5b806d4d8a",
+      "reason": "Authored get_message_tags font records use comma-separated escaped key/value fields; stored backlog/script serialization retains its existing format."
+    },
+    {
+      "path": "src/text/glyph.rs",
+      "operation": "modified",
+      "upstream_sha256": "75f6f154731339be230fc782e15ba05cd6cffd96133e81e56460e7da006239f9",
+      "maintained_sha256": "507fab541744d0450fde14566e2448a19a2acf723fa7292b31f41e562c07b60f",
+      "reason": "Reviewed vertical page geometry for body glyphs, ruby, link targets and the click-wait cursor, PSV whitespace metric advance, empty-atlas diagnostic guard, bounded dirty-rectangle atlas updates and antialiased cached glyph-stroke masks with ordered shadow, outline and fill passes, preserving configured animations and font regressions including the authored message-font query format."
+    },
+    {
+      "path": "src/text/mod.rs",
+      "operation": "modified",
+      "upstream_sha256": "bd70ab05c512dfe99bd14ffc1a260b42923861227dff6fdc2c923043362e59f0",
+      "maintained_sha256": "5da23d2405c7e9ed57fa3fdb83e0e70428dd7b19cdcddc5d859ba6aa3ffcc316",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "src/text/render.rs",
+      "operation": "modified",
+      "upstream_sha256": "3bb37ee5e864eaeee79ae2513267d674af9aa204da1a161b7afb0306e2e5071d",
+      "maintained_sha256": "8eb28677ff8d6a59d18a532287d947652435a6b597e13005b7dd3f9522bc0304",
+      "reason": "Authored get_message_tags font records use comma-separated escaped key/value fields; stored backlog/script serialization retains its existing format."
+    },
+    {
+      "path": "src/text/shaping.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "388620e5cdb4dcf464a20bbfc85f85644b2326307952b2281015a0df234316db",
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "tests/README.md",
+      "operation": "removed",
+      "upstream_sha256": "491ead846ccfecc5f0d0b81ef03ba8cbfba93eced52321ca0eda30379c8f1431",
+      "maintained_sha256": null,
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "tests/button_layer_contract.rs",
+      "operation": "added",
+      "upstream_sha256": null,
+      "maintained_sha256": "048350b568d35fb3bfb962dbf95cd9d30bf257484feff578cca54f3fe784dbf8",
+      "reason": "Compound macro arguments retain evaluable expressions, frozen values and exact string IDs using the existing lexer/precedence; computed variable-name lookup returns stored values once, safe quoted literals, arithmetic/concatenation regressions and real layer-event/hit registration fixture."
+    },
+    {
+      "path": "tests/common/mod.rs",
+      "operation": "removed",
+      "upstream_sha256": "3a0f30a2232474f93f407ea5e2e434598a36fbf38ed0e0fed97b3f7df4cdf40d",
+      "maintained_sha256": null,
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "tests/compatibility.rs",
+      "operation": "removed",
+      "upstream_sha256": "7a07689549ca66c89211b712b2efa82a0db0bfde75e27b937bfaeec3504cf7d8",
+      "maintained_sha256": null,
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "tests/compatibility/dialog_save_chain.rs",
+      "operation": "removed",
+      "upstream_sha256": "ab86dc813639b7e6c4a660162c77252ac07da034332473a88d5d29c96d7f875c",
+      "maintained_sha256": null,
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "tests/compatibility/full_boot_restore.rs",
+      "operation": "removed",
+      "upstream_sha256": "95cf5cb7c27622e48a11286b4b1fe246b55e7c8b6a4a94d392480935c95ca025",
+      "maintained_sha256": null,
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "tests/compatibility/game_entry.rs",
+      "operation": "removed",
+      "upstream_sha256": "cb380314762399cd0f2d2aca72e315d28b3df498451fe28f902d6add6ec4fffd",
+      "maintained_sha256": null,
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "tests/compatibility/nekomiko_entry.rs",
+      "operation": "removed",
+      "upstream_sha256": "b0203055d775dde8aeb7383a02bfda2462bb2d61f3d372aeb8bd150bcf6f1c63",
+      "maintained_sha256": null,
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "tests/compatibility/popfunc_backtoback.rs",
+      "operation": "removed",
+      "upstream_sha256": "12b34518b6df405026e92f1a15b07a0b2b5609c5642f4167799f36a533ebbebc",
+      "maintained_sha256": null,
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "tests/compatibility/sv_save_real.rs",
+      "operation": "removed",
+      "upstream_sha256": "cd693d23f615662420da1814b59e805b6fcad820d105b25aeb146bea451111b5",
+      "maintained_sha256": null,
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    },
+    {
+      "path": "tests/compatibility/syssave_roundtrip.rs",
+      "operation": "removed",
+      "upstream_sha256": "2001b627765f4136841af8f6715d0f17ddf579b249cb020b86295f90413f4c00",
+      "maintained_sha256": null,
+      "reason": "Maintained platform embedding adaptation; original bytes recorded separately."
+    }
+  ],
+  "asb_decrypt": {
+    "source": {
+      "url": "https://github.com/Alphaly2K/asb-decrypt",
+      "commit": "824663bd41388ee701ee10348a069005f4b72a1d"
+    },
+    "files": {
+      "Cargo.toml": "53844750ef164408510ef077ae58832b3b23630bc3444843318a44d3de90c21f",
+      "LICENSE": "a51079326dfff82c8bffff3dce45d5cdbf1e91fd9bb76808d6ebfce4b5434278",
+      "README.md": "41932cd1293b91cc32ca65efe5735bcd071be948c5c4abeb030cefd0baca938b",
+      "src/lib.rs": "e4f273301d9cce6abaac71b504a817c08a96a65b8fbc90ba60d95d25522487cf"
+    }
+  }
+}

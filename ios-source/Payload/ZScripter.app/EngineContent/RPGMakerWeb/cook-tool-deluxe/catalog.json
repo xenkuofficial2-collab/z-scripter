@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "catalogID": "rpgmaker-web/cook-tool-deluxe/v1",
+  "familyID": "rpgmaker-web.package.cook-tool-deluxe-halva2-v1",
+  "rootMarker": "GameConfig.sbcf",
+  "packageDirectory": "GamePackages",
+  "commonDirectory": "Common",
+  "platformPackageName": "EnginePackage.halva2",
+  "packages": [
+    {
+      "role": "engine",
+      "location": "platform",
+      "fileName": "EnginePackage.halva2",
+      "allowedPrefixes": ["www/js/"],
+      "allowedFiles": ["www/index.html", "package.json"],
+      "requiredFiles": ["www/index.html", "www/js/main.js", "www/js/plugins.js"]
+    },
+    {
+      "role": "database",
+      "location": "common",
+      "fileName": "DatabasePackage.halva2",
+      "allowedPrefixes": ["www/data/"],
+      "allowedFiles": [],
+      "requiredFiles": ["www/data/System.json"]
+    },
+    {
+      "role": "assets",
+      "location": "common",
+      "fileName": "AssetsPackage.halva2",
+      "allowedPrefixes": ["www/css/", "www/img/", "www/icon/", "www/fonts/", "www/movies/"],
+      "allowedFiles": ["Credits.txt", "TermsOfUse.txt"],
+      "requiredPrefixes": ["www/img/"]
+    },
+    {
+      "role": "audio",
+      "location": "common",
+      "fileName": "AudioPackage.halva2",
+      "allowedPrefixes": ["www/audio/"],
+      "allowedFiles": [],
+      "requiredPrefixes": ["www/audio/"]
+    }
+  ],
+  "runtimeAlternatives": [
+    {
+      "variant": "mv",
+      "requiredFiles": [
+        "www/js/rpg_core.js",
+        "www/js/rpg_managers.js",
+        "www/js/rpg_objects.js",
+        "www/js/rpg_scenes.js",
+        "www/js/rpg_sprites.js",
+        "www/js/rpg_windows.js"
+      ]
+    },
+    {
+      "variant": "mz",
+      "requiredFiles": [
+        "www/js/rmmz_core.js",
+        "www/js/rmmz_managers.js",
+        "www/js/rmmz_objects.js",
+        "www/js/rmmz_scenes.js",
+        "www/js/rmmz_sprites.js",
+        "www/js/rmmz_windows.js"
+      ]
+    }
+  ]
+}

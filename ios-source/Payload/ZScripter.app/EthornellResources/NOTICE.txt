@@ -1,0 +1,7 @@
+ethornell-rs
+Copyright xmoezzz and contributors
+https://github.com/xmoezzz/ethornell-rs (revision 3ee43dab43854e2f9c614dd1d26213e17911d877)
+
+Licensed under the Mozilla Public License 2.0. This copy is modified. Its
+source code, including the modifications, is available on request from
+support@zscripter.com.

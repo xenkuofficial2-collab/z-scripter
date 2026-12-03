@@ -1,0 +1,5774 @@
+[
+  {
+    "name": "ab_glyph",
+    "version": "0.2.32",
+    "license": "Apache-2.0",
+    "authors": [
+      "Alex Butler <alexheretic@gmail.com>"
+    ],
+    "repository": "https://github.com/alexheretic/ab-glyph",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "ab_glyph_rasterizer",
+    "version": "0.1.10",
+    "license": "Apache-2.0",
+    "authors": [
+      "Alex Butler <alexheretic@gmail.com>"
+    ],
+    "repository": "https://github.com/alexheretic/ab-glyph",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "adler2",
+    "version": "2.0.1",
+    "license": "0BSD OR MIT OR Apache-2.0",
+    "authors": [
+      "Jonas Schievink <jonasschievink@gmail.com>",
+      "oyvindln <oyvindln@users.noreply.github.com>"
+    ],
+    "repository": "https://github.com/oyvindln/adler2",
+    "notices": [
+      "NOTICE-0-LICENSE-0BSD.txt",
+      "NOTICE-1-LICENSE-APACHE.txt",
+      "NOTICE-2-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "ahash",
+    "version": "0.8.12",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Tom Kaitchuck <Tom.Kaitchuck@gmail.com>"
+    ],
+    "repository": "https://github.com/tkaitchuck/ahash",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "aho-corasick",
+    "version": "1.1.4",
+    "license": "Unlicense OR MIT",
+    "authors": [
+      "Andrew Gallant <jamslam@gmail.com>"
+    ],
+    "repository": "https://github.com/BurntSushi/aho-corasick",
+    "notices": [
+      "NOTICE-0-COPYING.txt",
+      "NOTICE-1-LICENSE-MIT.txt",
+      "NOTICE-2-UNLICENSE.txt"
+    ]
+  },
+  {
+    "name": "allocator-api2",
+    "version": "0.2.21",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Zakarum <zaq.dev@icloud.com>"
+    ],
+    "repository": "https://github.com/zakarumych/allocator-api2",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "anyhow",
+    "version": "1.0.103",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "repository": "https://github.com/dtolnay/anyhow",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "arrayvec",
+    "version": "0.7.7",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "bluss"
+    ],
+    "repository": "https://github.com/bluss/arrayvec",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "ash",
+    "version": "0.37.3+1.3.251",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Maik Klein <maikklein@googlemail.com>",
+      "Benjamin Saunders <ben.e.saunders@gmail.com>",
+      "Marijn Suijten <marijn@traverseresearch.nl>"
+    ],
+    "repository": "https://github.com/MaikKlein/ash",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "ash",
+    "version": "0.38.0+1.3.281",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Maik Klein <maikklein@googlemail.com>",
+      "Benjamin Saunders <ben.e.saunders@gmail.com>",
+      "Marijn Suijten <marijn@traverseresearch.nl>"
+    ],
+    "repository": "https://github.com/ash-rs/ash",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "async-channel",
+    "version": "2.5.0",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Stjepan Glavina <stjepang@gmail.com>"
+    ],
+    "repository": "https://github.com/smol-rs/async-channel",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "atomic-arena",
+    "version": "0.1.2",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Andrew Minnich <aminnich3@gmail.com>"
+    ],
+    "repository": "https://github.com/tesselode/atomic-arena",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "bit-set",
+    "version": "0.5.3",
+    "license": "MIT/Apache-2.0",
+    "authors": [
+      "Alexis Beingessner <a.beingessner@gmail.com>"
+    ],
+    "repository": "https://github.com/contain-rs/bit-set",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "bit-set",
+    "version": "0.8.0",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Alexis Beingessner <a.beingessner@gmail.com>"
+    ],
+    "repository": "https://github.com/contain-rs/bit-set",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "bit-vec",
+    "version": "0.6.3",
+    "license": "MIT/Apache-2.0",
+    "authors": [
+      "Alexis Beingessner <a.beingessner@gmail.com>"
+    ],
+    "repository": "https://github.com/contain-rs/bit-vec",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "bit-vec",
+    "version": "0.8.0",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Alexis Beingessner <a.beingessner@gmail.com>"
+    ],
+    "repository": "https://github.com/contain-rs/bit-vec",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "bitflags",
+    "version": "1.3.2",
+    "license": "MIT/Apache-2.0",
+    "authors": [
+      "The Rust Project Developers"
+    ],
+    "repository": "https://github.com/bitflags/bitflags",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "bitflags",
+    "version": "2.13.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rust Project Developers"
+    ],
+    "repository": "https://github.com/bitflags/bitflags",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "bitstream-io",
+    "version": "4.10.0",
+    "license": "MIT/Apache-2.0",
+    "authors": [
+      "Brian Langenberger <bjl@usa.net>"
+    ],
+    "repository": "https://github.com/tuffy/bitstream-io",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "block",
+    "version": "0.1.6",
+    "license": "MIT",
+    "authors": [
+      "Steven Sheldon"
+    ],
+    "repository": "http://github.com/SSheldon/rust-block",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-Cargo-license-declaration.txt",
+      "NOTICE-pinned-1-NOTICE-MIT.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "block",
+      "version": "0.1.6",
+      "license": "MIT",
+      "repository": "http://github.com/SSheldon/rust-block",
+      "revision": "47178790cfc9d4a8b092051d8b413b78bd31254a",
+      "path_in_vcs": "",
+      "provenance": "repository version tag 0.1.6; original Cargo.toml and src/lib.rs match published crate",
+      "fallback_reason": "Published crate and exact repository revision omit a license body; original license declaration and canonical SPDX terms supplied without creating copyright statements."
+    },
+    "notice_sources": [
+      {
+        "path": "block-0.1.6/NOTICE-Cargo-license-declaration.txt",
+        "source_url": "https://raw.githubusercontent.com/SSheldon/rust-block/47178790cfc9d4a8b092051d8b413b78bd31254a/Cargo.toml",
+        "source_path": "Cargo.toml",
+        "sha256": "24df2f33b48c9e756a4f864f882c1ab07a159b6c2b790f45af2e8162499b6719",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-Cargo-license-declaration.txt"
+      },
+      {
+        "path": "canonical-spdx-v3.27.0/NOTICE-MIT.txt",
+        "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/d46e94e2c78ceede1cfc63cfa0396472d2798d4c/text/MIT.txt",
+        "source_path": "text/MIT.txt",
+        "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+        "source_repository": "https://github.com/spdx/license-list-data",
+        "source_revision": "d46e94e2c78ceede1cfc63cfa0396472d2798d4c",
+        "kind": "canonical-spdx-standard-license",
+        "bundled_notice": "NOTICE-pinned-1-NOTICE-MIT.txt"
+      }
+    ]
+  },
+  {
+    "name": "block2",
+    "version": "0.6.2",
+    "license": "MIT",
+    "authors": [
+      "Mads Marquart <mads@marquart.dk>"
+    ],
+    "repository": "https://github.com/madsmtm/objc2",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-original-LICENSE.md.txt",
+      "NOTICE-pinned-1-NOTICE-SPDX-MIT.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "block2",
+      "version": "0.6.2",
+      "repository": "https://github.com/madsmtm/objc2",
+      "revision": "b4167b582b2f75f9a1be75495c41b765344fd03c",
+      "path_in_vcs": "crates/block2",
+      "license": "MIT"
+    },
+    "notice_sources": [
+      {
+        "path": "block2-0.6.2/NOTICE-original-LICENSE.md.txt",
+        "source_url": "https://raw.githubusercontent.com/madsmtm/objc2/b4167b582b2f75f9a1be75495c41b765344fd03c/LICENSE.md",
+        "source_path": "LICENSE.md",
+        "sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-original-LICENSE.md.txt"
+      },
+      {
+        "path": "block2-0.6.2/NOTICE-SPDX-MIT.txt",
+        "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/d46e94e2c78ceede1cfc63cfa0396472d2798d4c/text/MIT.txt",
+        "source_path": "text/MIT.txt",
+        "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+        "source_repository": "https://github.com/spdx/license-list-data",
+        "source_revision": "d46e94e2c78ceede1cfc63cfa0396472d2798d4c",
+        "bundled_notice": "NOTICE-pinned-1-NOTICE-SPDX-MIT.txt"
+      }
+    ]
+  },
+  {
+    "name": "borsh",
+    "version": "1.8.1",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Near Inc <hello@near.org>"
+    ],
+    "repository": "https://github.com/near/borsh-rs",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "bstr",
+    "version": "1.13.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Andrew Gallant <jamslam@gmail.com>"
+    ],
+    "repository": "https://github.com/BurntSushi/bstr",
+    "notices": [
+      "NOTICE-0-COPYING.txt",
+      "NOTICE-1-LICENSE-APACHE.txt",
+      "NOTICE-2-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "bytemuck",
+    "version": "1.25.0",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "authors": [
+      "Lokathor <zefria@gmail.com>"
+    ],
+    "repository": "https://github.com/Lokathor/bytemuck",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt",
+      "NOTICE-2-LICENSE-ZLIB.txt"
+    ]
+  },
+  {
+    "name": "bytemuck_derive",
+    "version": "1.10.2",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "authors": [
+      "Lokathor <zefria@gmail.com>"
+    ],
+    "repository": "https://github.com/Lokathor/bytemuck",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt",
+      "NOTICE-2-LICENSE-ZLIB.txt"
+    ]
+  },
+  {
+    "name": "byteorder",
+    "version": "1.5.0",
+    "license": "Unlicense OR MIT",
+    "authors": [
+      "Andrew Gallant <jamslam@gmail.com>"
+    ],
+    "repository": "https://github.com/BurntSushi/byteorder",
+    "notices": [
+      "NOTICE-0-COPYING.txt",
+      "NOTICE-1-LICENSE-MIT.txt",
+      "NOTICE-2-UNLICENSE.txt"
+    ]
+  },
+  {
+    "name": "byteorder-lite",
+    "version": "0.1.0",
+    "license": "Unlicense OR MIT",
+    "authors": [],
+    "repository": "https://github.com/image-rs/byteorder-lite",
+    "notices": [
+      "NOTICE-0-LICENSE-MIT.txt",
+      "NOTICE-1-UNLICENSE.txt"
+    ]
+  },
+  {
+    "name": "bytes",
+    "version": "1.12.0",
+    "license": "MIT",
+    "authors": [
+      "Carl Lerche <me@carllerche.com>",
+      "Sean McArthur <sean@seanmonstar.com>"
+    ],
+    "repository": "https://github.com/tokio-rs/bytes",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "cfg-if",
+    "version": "1.0.4",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Alex Crichton <alex@alexcrichton.com>"
+    ],
+    "repository": "https://github.com/rust-lang/cfg-if",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "chardetng",
+    "version": "0.1.17",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Henri Sivonen <hsivonen@hsivonen.fi>"
+    ],
+    "repository": "https://github.com/hsivonen/chardetng",
+    "notices": [
+      "NOTICE-0-COPYRIGHT.txt",
+      "NOTICE-1-LICENSE-APACHE.txt",
+      "NOTICE-2-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "chrono",
+    "version": "0.4.45",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "repository": "https://github.com/chronotope/chrono",
+    "notices": [
+      "NOTICE-0-LICENSE.txt.txt"
+    ]
+  },
+  {
+    "name": "codespan-reporting",
+    "version": "0.11.1",
+    "license": "Apache-2.0",
+    "authors": [
+      "Brendan Zabarauskas <bjzaba@yahoo.com.au>"
+    ],
+    "repository": "https://github.com/brendanzab/codespan",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-LICENSE.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "codespan-reporting",
+      "version": "0.11.1",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/brendanzab/codespan",
+      "revision": "fd389a13f5bb6d625b71e2e4694b26e127f393f9",
+      "path_in_vcs": ""
+    },
+    "notice_sources": [
+      {
+        "path": "codespan-reporting-0.11.1/NOTICE-LICENSE.txt",
+        "source_url": "https://raw.githubusercontent.com/brendanzab/codespan/fd389a13f5bb6d625b71e2e4694b26e127f393f9/LICENSE",
+        "source_path": "LICENSE",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-LICENSE.txt"
+      }
+    ]
+  },
+  {
+    "name": "codespan-reporting",
+    "version": "0.12.0",
+    "license": "Apache-2.0",
+    "authors": [
+      "Brendan Zabarauskas <bjzaba@yahoo.com.au>"
+    ],
+    "repository": "https://github.com/brendanzab/codespan",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "color_quant",
+    "version": "1.1.0",
+    "license": "MIT",
+    "authors": [
+      "nwin <nwin@users.noreply.github.com>"
+    ],
+    "repository": "https://github.com/image-rs/color_quant.git",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "concurrent-queue",
+    "version": "2.5.0",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Stjepan Glavina <stjepang@gmail.com>",
+      "Taiki Endo <te316e89@gmail.com>",
+      "John Nunley <dev@notgull.net>"
+    ],
+    "repository": "https://github.com/smol-rs/concurrent-queue",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "core-foundation",
+    "version": "0.10.1",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Servo Project Developers"
+    ],
+    "repository": "https://github.com/servo/core-foundation-rs",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "core-foundation",
+    "version": "0.9.4",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Servo Project Developers"
+    ],
+    "repository": "https://github.com/servo/core-foundation-rs",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "core-foundation-sys",
+    "version": "0.8.7",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Servo Project Developers"
+    ],
+    "repository": "https://github.com/servo/core-foundation-rs",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "core-graphics-types",
+    "version": "0.1.3",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Servo Project Developers"
+    ],
+    "repository": "https://github.com/servo/core-foundation-rs",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "core-graphics-types",
+    "version": "0.2.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Servo Project Developers"
+    ],
+    "repository": "https://github.com/servo/core-foundation-rs",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "coreaudio-rs",
+    "version": "0.11.3",
+    "license": "MIT/Apache-2.0",
+    "authors": [
+      "mitchmindtree <mitchell.nordine@gmail.com>",
+      "yupferris <jake@fusetools.com>"
+    ],
+    "repository": "https://github.com/RustAudio/coreaudio-rs.git",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "coreaudio-sys",
+    "version": "0.2.18",
+    "license": "MIT",
+    "authors": [
+      "Mitchell Nordine <mitchell.nordine@gmail.com>"
+    ],
+    "repository": "https://github.com/RustAudio/coreaudio-sys.git",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "cpal",
+    "version": "0.15.3",
+    "license": "Apache-2.0",
+    "authors": [],
+    "repository": "https://github.com/rustaudio/cpal",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "crc",
+    "version": "3.4.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Rui Hu <code@mrhooray.com>",
+      "Akhil Velagapudi <4@4khil.com>"
+    ],
+    "repository": "https://github.com/mrhooray/crc-rs.git",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "crc-catalog",
+    "version": "2.5.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Akhil Velagapudi <akhilvelagapudi@gmail.com>"
+    ],
+    "repository": "https://github.com/akhilles/crc-catalog.git",
+    "notices": [
+      "NOTICE-0-Apache-2.0.txt.txt",
+      "NOTICE-1-MIT.txt.txt"
+    ]
+  },
+  {
+    "name": "crc32fast",
+    "version": "1.5.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Sam Rijs <srijs@airpost.net>",
+      "Alex Crichton <alex@alexcrichton.com>"
+    ],
+    "repository": "https://github.com/srijs/rust-crc32fast",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "crossbeam-deque",
+    "version": "0.8.7",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "repository": "https://github.com/crossbeam-rs/crossbeam",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "crossbeam-epoch",
+    "version": "0.9.20",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "repository": "https://github.com/crossbeam-rs/crossbeam",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "crossbeam-utils",
+    "version": "0.8.21",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "repository": "https://github.com/crossbeam-rs/crossbeam",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "cursor-icon",
+    "version": "1.2.0",
+    "license": "MIT OR Apache-2.0 OR Zlib",
+    "authors": [
+      "Kirill Chibisov <contact@kchibisov.com>"
+    ],
+    "repository": "https://github.com/rust-windowing/cursor-icon",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt",
+      "NOTICE-2-LICENSE-ZLIB.txt"
+    ]
+  },
+  {
+    "name": "darling",
+    "version": "0.21.3",
+    "license": "MIT",
+    "authors": [
+      "Ted Driggs <ted.driggs@outlook.com>"
+    ],
+    "repository": "https://github.com/TedDriggs/darling",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "darling_core",
+    "version": "0.21.3",
+    "license": "MIT",
+    "authors": [
+      "Ted Driggs <ted.driggs@outlook.com>"
+    ],
+    "repository": "https://github.com/TedDriggs/darling",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "darling_macro",
+    "version": "0.21.3",
+    "license": "MIT",
+    "authors": [
+      "Ted Driggs <ted.driggs@outlook.com>"
+    ],
+    "repository": "https://github.com/TedDriggs/darling",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "dasp_sample",
+    "version": "0.11.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "mitchmindtree <mitchell.nordine@gmail.com>"
+    ],
+    "repository": "https://github.com/rustaudio/sample.git",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-LICENSE-APACHE.txt",
+      "NOTICE-pinned-1-NOTICE-LICENSE-MIT.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "dasp_sample",
+      "version": "0.11.0",
+      "license": "MIT OR Apache-2.0",
+      "repository": "https://github.com/rustaudio/sample.git",
+      "revision": "97c3bb9b2363c0b46ac1633858bf1054fd02a980",
+      "path_in_vcs": ""
+    },
+    "notice_sources": [
+      {
+        "path": "dasp_sample-0.11.0/NOTICE-LICENSE-APACHE.txt",
+        "source_url": "https://raw.githubusercontent.com/rustaudio/sample/97c3bb9b2363c0b46ac1633858bf1054fd02a980/LICENSE-APACHE",
+        "source_path": "LICENSE-APACHE",
+        "sha256": "756c8d2ab2dc24f256e1455b5f03937f4933d83d7bc9f2d55009fc962377d512",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-LICENSE-APACHE.txt"
+      },
+      {
+        "path": "dasp_sample-0.11.0/NOTICE-LICENSE-MIT.txt",
+        "source_url": "https://raw.githubusercontent.com/rustaudio/sample/97c3bb9b2363c0b46ac1633858bf1054fd02a980/LICENSE-MIT",
+        "source_path": "LICENSE-MIT",
+        "sha256": "b1d6df41ed3aa96806e74c729444d7c121d90e6660a6aed01d298e03fde475a0",
+        "bundled_notice": "NOTICE-pinned-1-NOTICE-LICENSE-MIT.txt"
+      }
+    ]
+  },
+  {
+    "name": "dataview",
+    "version": "1.0.2",
+    "license": "MIT",
+    "authors": [
+      "Casper <CasualX@users.noreply.github.com>"
+    ],
+    "repository": "https://github.com/CasualX/dataview",
+    "notices": [
+      "NOTICE-0-license.txt.txt"
+    ]
+  },
+  {
+    "name": "deranged",
+    "version": "0.5.8",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Jacob Pratt <jacob@jhpratt.dev>"
+    ],
+    "repository": "https://github.com/jhpratt/deranged",
+    "notices": [
+      "NOTICE-0-LICENSE-Apache.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "dispatch2",
+    "version": "0.3.1",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "authors": [
+      "Mads Marquart <mads@marquart.dk>",
+      "Mary <mary@mary.zone>"
+    ],
+    "repository": "https://github.com/madsmtm/objc2",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-original-LICENSE.md.txt",
+      "NOTICE-pinned-1-NOTICE-SPDX-MIT.txt",
+      "NOTICE-pinned-2-NOTICE-SPDX-Apache-2.0.txt",
+      "NOTICE-pinned-3-NOTICE-SPDX-Zlib.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "dispatch2",
+      "version": "0.3.1",
+      "repository": "https://github.com/madsmtm/objc2",
+      "revision": "8852b424193ca41602281b3d7540d7c8ed51e49a",
+      "path_in_vcs": "crates/dispatch2",
+      "license": "Zlib OR Apache-2.0 OR MIT"
+    },
+    "notice_sources": [
+      {
+        "path": "dispatch2-0.3.1/NOTICE-original-LICENSE.md.txt",
+        "source_url": "https://raw.githubusercontent.com/madsmtm/objc2/8852b424193ca41602281b3d7540d7c8ed51e49a/LICENSE.md",
+        "source_path": "LICENSE.md",
+        "sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-original-LICENSE.md.txt"
+      },
+      {
+        "path": "dispatch2-0.3.1/NOTICE-SPDX-MIT.txt",
+        "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/d46e94e2c78ceede1cfc63cfa0396472d2798d4c/text/MIT.txt",
+        "source_path": "text/MIT.txt",
+        "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+        "source_repository": "https://github.com/spdx/license-list-data",
+        "source_revision": "d46e94e2c78ceede1cfc63cfa0396472d2798d4c",
+        "bundled_notice": "NOTICE-pinned-1-NOTICE-SPDX-MIT.txt"
+      },
+      {
+        "path": "dispatch2-0.3.1/NOTICE-SPDX-Apache-2.0.txt",
+        "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/d46e94e2c78ceede1cfc63cfa0396472d2798d4c/text/Apache-2.0.txt",
+        "source_path": "text/Apache-2.0.txt",
+        "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+        "source_repository": "https://github.com/spdx/license-list-data",
+        "source_revision": "d46e94e2c78ceede1cfc63cfa0396472d2798d4c",
+        "bundled_notice": "NOTICE-pinned-2-NOTICE-SPDX-Apache-2.0.txt"
+      },
+      {
+        "path": "dispatch2-0.3.1/NOTICE-SPDX-Zlib.txt",
+        "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/d46e94e2c78ceede1cfc63cfa0396472d2798d4c/text/Zlib.txt",
+        "source_path": "text/Zlib.txt",
+        "sha256": "bfb1112d49db5b1daecdfef24bd7e2f3ea0bafb33aa67aa0ab51e2bf8407c03d",
+        "source_repository": "https://github.com/spdx/license-list-data",
+        "source_revision": "d46e94e2c78ceede1cfc63cfa0396472d2798d4c",
+        "bundled_notice": "NOTICE-pinned-3-NOTICE-SPDX-Zlib.txt"
+      }
+    ]
+  },
+  {
+    "name": "displaydoc",
+    "version": "0.2.7",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Jane Lusby <jlusby@yaah.dev>"
+    ],
+    "repository": "https://github.com/yaahc/displaydoc",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "dlib",
+    "version": "0.5.3",
+    "license": "MIT",
+    "authors": [
+      "Elinor Berger <elinor@safaradeg.net>"
+    ],
+    "repository": "https://github.com/elinorbgr/dlib",
+    "notices": [
+      "NOTICE-0-LICENSE.txt.txt"
+    ]
+  },
+  {
+    "name": "document-features",
+    "version": "0.2.12",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Slint Developers <info@slint.dev>"
+    ],
+    "repository": "https://github.com/slint-ui/document-features",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "dpi",
+    "version": "0.1.2",
+    "license": "Apache-2.0 AND MIT",
+    "authors": [],
+    "repository": "https://github.com/rust-windowing/winit",
+    "notices": [
+      "NOTICE-0-LICENSE.txt",
+      "NOTICE-1-LICENSE-LIBM-MIT.txt"
+    ]
+  },
+  {
+    "name": "either",
+    "version": "1.16.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "repository": "https://github.com/rayon-rs/either",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "encoding_rs",
+    "version": "0.8.35",
+    "license": "(Apache-2.0 OR MIT) AND BSD-3-Clause",
+    "authors": [
+      "Henri Sivonen <hsivonen@hsivonen.fi>"
+    ],
+    "repository": "https://github.com/hsivonen/encoding_rs",
+    "notices": [
+      "NOTICE-0-COPYRIGHT.txt",
+      "NOTICE-1-LICENSE-APACHE.txt",
+      "NOTICE-2-LICENSE-MIT.txt",
+      "NOTICE-3-LICENSE-WHATWG.txt"
+    ]
+  },
+  {
+    "name": "enum-map",
+    "version": "2.7.3",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Kamila Borowska <kamila@borowska.pw>"
+    ],
+    "repository": "https://codeberg.org/xfix/enum-map",
+    "notices": [
+      "NOTICE-0-Apache-2.0.txt.txt",
+      "NOTICE-1-CC0-1.0.txt.txt",
+      "NOTICE-2-MIT.txt.txt"
+    ]
+  },
+  {
+    "name": "enum-map-derive",
+    "version": "0.17.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Kamila Borowska <kamila@borowska.pw>"
+    ],
+    "repository": "https://codeberg.org/xfix/enum-map",
+    "notices": [
+      "NOTICE-0-Apache-2.0.txt.txt",
+      "NOTICE-1-CC0-1.0.txt.txt",
+      "NOTICE-2-MIT.txt.txt"
+    ]
+  },
+  {
+    "name": "enumset",
+    "version": "1.1.13",
+    "license": "MIT/Apache-2.0",
+    "authors": [
+      "Alissa Rao <aura@aura.moe>"
+    ],
+    "repository": "https://github.com/Lymia/enumset",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "enumset_derive",
+    "version": "0.15.0",
+    "license": "MIT/Apache-2.0",
+    "authors": [
+      "Alissa Rao <aura@aura.moe>"
+    ],
+    "repository": "https://github.com/Lymia/enumset",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "equivalent",
+    "version": "1.0.2",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [],
+    "repository": "https://github.com/indexmap-rs/equivalent",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "ethornell-app",
+    "version": "0.1.0",
+    "license": null,
+    "authors": [],
+    "repository": null,
+    "notices": [
+      "NOTICE-0-LICENSE.txt",
+      "NOTICE-1-NOTICE.txt.txt"
+    ]
+  },
+  {
+    "name": "ethornell-archive",
+    "version": "0.1.0",
+    "license": null,
+    "authors": [],
+    "repository": null,
+    "notices": [
+      "NOTICE-0-LICENSE.txt",
+      "NOTICE-1-NOTICE.txt.txt"
+    ]
+  },
+  {
+    "name": "ethornell-audio",
+    "version": "0.1.0",
+    "license": null,
+    "authors": [],
+    "repository": null,
+    "notices": [
+      "NOTICE-0-LICENSE.txt",
+      "NOTICE-1-NOTICE.txt.txt"
+    ]
+  },
+  {
+    "name": "ethornell-core",
+    "version": "0.1.0",
+    "license": null,
+    "authors": [],
+    "repository": null,
+    "notices": [
+      "NOTICE-0-LICENSE.txt",
+      "NOTICE-1-NOTICE.txt.txt"
+    ]
+  },
+  {
+    "name": "ethornell-image",
+    "version": "0.1.0",
+    "license": null,
+    "authors": [],
+    "repository": null,
+    "notices": [
+      "NOTICE-0-LICENSE.txt",
+      "NOTICE-1-NOTICE.txt.txt"
+    ]
+  },
+  {
+    "name": "ethornell-render",
+    "version": "0.1.0",
+    "license": null,
+    "authors": [],
+    "repository": null,
+    "notices": [
+      "NOTICE-0-LICENSE.txt",
+      "NOTICE-1-NOTICE.txt.txt"
+    ]
+  },
+  {
+    "name": "ethornell-script",
+    "version": "0.1.0",
+    "license": null,
+    "authors": [],
+    "repository": null,
+    "notices": [
+      "NOTICE-0-LICENSE.txt",
+      "NOTICE-1-NOTICE.txt.txt"
+    ]
+  },
+  {
+    "name": "ethornell-vm",
+    "version": "0.1.0",
+    "license": null,
+    "authors": [],
+    "repository": null,
+    "notices": [
+      "NOTICE-0-LICENSE.txt",
+      "NOTICE-1-NOTICE.txt.txt"
+    ]
+  },
+  {
+    "name": "ethornell-zscripter",
+    "version": "0.1.0",
+    "license": "MPL-2.0",
+    "authors": [],
+    "repository": null,
+    "notices": [
+      "NOTICE-0-LICENSE.txt",
+      "NOTICE-1-NOTICE.txt.txt"
+    ]
+  },
+  {
+    "name": "euclid",
+    "version": "0.22.14",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Servo Project Developers"
+    ],
+    "repository": "https://github.com/servo/euclid",
+    "notices": [
+      "NOTICE-0-COPYRIGHT.txt",
+      "NOTICE-1-LICENSE-APACHE.txt",
+      "NOTICE-2-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "event-listener",
+    "version": "5.4.2",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Stjepan Glavina <stjepang@gmail.com>",
+      "John Nunley <dev@notgull.net>"
+    ],
+    "repository": "https://github.com/smol-rs/event-listener",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "event-listener-strategy",
+    "version": "0.5.4",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "John Nunley <dev@notgull.net>"
+    ],
+    "repository": "https://github.com/smol-rs/event-listener-strategy",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "extended",
+    "version": "0.1.0",
+    "license": "MIT",
+    "authors": [
+      "Dietrich Epp <depp@zdome.net>"
+    ],
+    "repository": "https://github.com/depp/extended-rs",
+    "notices": [
+      "NOTICE-0-LICENSE.txt.txt"
+    ]
+  },
+  {
+    "name": "fax",
+    "version": "0.2.7",
+    "license": "MIT",
+    "authors": [
+      "Sebastian K <s3bk@protonmail.com>"
+    ],
+    "repository": "https://github.com/pdf-rs/fax",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "fdeflate",
+    "version": "0.3.7",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The image-rs Developers"
+    ],
+    "repository": "https://github.com/image-rs/fdeflate",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "flash-lso",
+    "version": "0.6.0",
+    "license": "MIT",
+    "authors": [
+      "CUB3D <callumthom11@gmail.com>"
+    ],
+    "repository": "https://github.com/CUB3D/rust-sol",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ],
+    "git_checkout_notices": {
+      "source": "git+https://github.com/ruffle-rs/rust-flash-lso?rev=61b717248aae853a4f5d8a103eba704268d286c8#61b717248aae853a4f5d8a103eba704268d286c8",
+      "paths": [
+        "LICENSE"
+      ]
+    }
+  },
+  {
+    "name": "flate2",
+    "version": "1.1.9",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Alex Crichton <alex@alexcrichton.com>",
+      "Josh Triplett <josh@joshtriplett.org>"
+    ],
+    "repository": "https://github.com/rust-lang/flate2-rs",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "float_next_after",
+    "version": "1.0.0",
+    "license": "MIT",
+    "authors": [
+      "Bronson Brown-deVost <bronsonbdevost@gmail.com>"
+    ],
+    "repository": "https://gitlab.com/bronsonbdevost/next_afterf",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "fluent-bundle",
+    "version": "0.16.0",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Caleb Maclennan <caleb@alerque.com>",
+      "Bruce Mitchener <bruce.mitchener@gmail.com",
+      "Zibi Braniecki <zibi@unicode.org>",
+      "Sta\u015b Ma\u0142olepszy <stas@mozilla.com>"
+    ],
+    "repository": "https://github.com/projectfluent/fluent-rs",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "fluent-langneg",
+    "version": "0.13.1",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Zibi Braniecki <gandalf@mozilla.com>"
+    ],
+    "repository": "https://github.com/projectfluent/fluent-langneg-rs",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-LICENSE-APACHE.txt",
+      "NOTICE-pinned-1-NOTICE-LICENSE-MIT.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "fluent-langneg",
+      "version": "0.13.1",
+      "license": "Apache-2.0 OR MIT",
+      "repository": "https://github.com/projectfluent/fluent-langneg-rs",
+      "revision": "7fdc590466ea63ca2367ac10fb1b881fe561f1a8",
+      "path_in_vcs": ""
+    },
+    "notice_sources": [
+      {
+        "path": "fluent-langneg-0.13.1/NOTICE-LICENSE-APACHE.txt",
+        "source_url": "https://raw.githubusercontent.com/projectfluent/fluent-langneg-rs/7fdc590466ea63ca2367ac10fb1b881fe561f1a8/LICENSE-APACHE",
+        "source_path": "LICENSE-APACHE",
+        "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-LICENSE-APACHE.txt"
+      },
+      {
+        "path": "fluent-langneg-0.13.1/NOTICE-LICENSE-MIT.txt",
+        "source_url": "https://raw.githubusercontent.com/projectfluent/fluent-langneg-rs/7fdc590466ea63ca2367ac10fb1b881fe561f1a8/LICENSE-MIT",
+        "source_path": "LICENSE-MIT",
+        "sha256": "016fcc02048817d628b04b140c54db290fd9d29a5e8a55b77871194e810716ac",
+        "bundled_notice": "NOTICE-pinned-1-NOTICE-LICENSE-MIT.txt"
+      }
+    ]
+  },
+  {
+    "name": "fluent-syntax",
+    "version": "0.12.0",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Caleb Maclennan <caleb@alerque.com>",
+      "Bruce Mitchener <bruce.mitchener@gmail.com",
+      "Zibi Braniecki <zibi@unicode.org>",
+      "Sta\u015b Ma\u0142olepszy <stas@mozilla.com>"
+    ],
+    "repository": "https://github.com/projectfluent/fluent-rs",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "fluent-template-macros",
+    "version": "0.13.3",
+    "license": "MIT/Apache-2.0",
+    "authors": [
+      "XAMPPRocky <xampprocky@icloud.com>"
+    ],
+    "repository": "https://github.com/XAMPPRocky/fluent-templates",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-LICENSE-APACHE.txt",
+      "NOTICE-pinned-1-NOTICE-LICENSE-MIT.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "fluent-template-macros",
+      "version": "0.13.3",
+      "license": "MIT/Apache-2.0",
+      "repository": "https://github.com/XAMPPRocky/fluent-templates",
+      "revision": "6f1111b8bbec63b67434418d258adb554cb8b2d9",
+      "path_in_vcs": "macros"
+    },
+    "notice_sources": [
+      {
+        "path": "fluent-template-macros-0.13.3/NOTICE-LICENSE-APACHE.txt",
+        "source_url": "https://raw.githubusercontent.com/XAMPPRocky/fluent-templates/6f1111b8bbec63b67434418d258adb554cb8b2d9/LICENSE-APACHE",
+        "source_path": "LICENSE-APACHE",
+        "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-LICENSE-APACHE.txt"
+      },
+      {
+        "path": "fluent-template-macros-0.13.3/NOTICE-LICENSE-MIT.txt",
+        "source_url": "https://raw.githubusercontent.com/XAMPPRocky/fluent-templates/6f1111b8bbec63b67434418d258adb554cb8b2d9/LICENSE-MIT",
+        "source_path": "LICENSE-MIT",
+        "sha256": "15656cc11a8331f28c0986b8ab97220d3e76f98e60ed388b5ffad37dfac4710c",
+        "bundled_notice": "NOTICE-pinned-1-NOTICE-LICENSE-MIT.txt"
+      }
+    ]
+  },
+  {
+    "name": "fluent-templates",
+    "version": "0.13.3",
+    "license": "MIT/Apache-2.0",
+    "authors": [
+      "XAMPPRocky <xampprocky@icloud.com>"
+    ],
+    "repository": "https://github.com/XAMPPRocky/fluent-templates",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "flume",
+    "version": "0.11.1",
+    "license": "Apache-2.0/MIT",
+    "authors": [
+      "Joshua Barretto <joshua.s.barretto@gmail.com>"
+    ],
+    "repository": "https://github.com/zesterer/flume",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "flv-rs",
+    "version": "0.4.1",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Wendt <dcrkid@gmail.com>"
+    ],
+    "repository": null,
+    "notices": [
+      "NOTICE-0-LICENSE.md.txt"
+    ],
+    "git_checkout_notices": {
+      "source": "git+https://github.com/ruffle-rs/ruffle.git?tag=v0.4.1#a1ac4ce8647352ad03044031cad0454a636427b8",
+      "paths": [
+        "LICENSE.md"
+      ]
+    }
+  },
+  {
+    "name": "fnv",
+    "version": "1.0.7",
+    "license": "Apache-2.0 / MIT",
+    "authors": [
+      "Alex Crichton <alex@alexcrichton.com>"
+    ],
+    "repository": "https://github.com/servo/rust-fnv",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "foldhash",
+    "version": "0.1.5",
+    "license": "Zlib",
+    "authors": [
+      "Orson Peters <orsonpeters@gmail.com>"
+    ],
+    "repository": "https://github.com/orlp/foldhash",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "foldhash",
+    "version": "0.2.0",
+    "license": "Zlib",
+    "authors": [
+      "Orson Peters <orsonpeters@gmail.com>"
+    ],
+    "repository": "https://github.com/orlp/foldhash",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "foreign-types",
+    "version": "0.5.0",
+    "license": "MIT/Apache-2.0",
+    "authors": [
+      "Steven Fackler <sfackler@gmail.com>"
+    ],
+    "repository": "https://github.com/sfackler/foreign-types",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "foreign-types-macros",
+    "version": "0.2.3",
+    "license": "MIT/Apache-2.0",
+    "authors": [
+      "Steven Fackler <sfackler@gmail.com>"
+    ],
+    "repository": "https://github.com/sfackler/foreign-types",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "foreign-types-shared",
+    "version": "0.3.1",
+    "license": "MIT/Apache-2.0",
+    "authors": [
+      "Steven Fackler <sfackler@gmail.com>"
+    ],
+    "repository": "https://github.com/sfackler/foreign-types",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "form_urlencoded",
+    "version": "1.2.2",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The rust-url developers"
+    ],
+    "repository": "https://github.com/servo/rust-url",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "futures",
+    "version": "0.3.32",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "repository": "https://github.com/rust-lang/futures-rs",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "futures-channel",
+    "version": "0.3.32",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "repository": "https://github.com/rust-lang/futures-rs",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "futures-core",
+    "version": "0.3.32",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "repository": "https://github.com/rust-lang/futures-rs",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "futures-executor",
+    "version": "0.3.32",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "repository": "https://github.com/rust-lang/futures-rs",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "futures-io",
+    "version": "0.3.33",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "repository": "https://github.com/rust-lang/futures-rs",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "futures-macro",
+    "version": "0.3.32",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "repository": "https://github.com/rust-lang/futures-rs",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "futures-sink",
+    "version": "0.3.33",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "repository": "https://github.com/rust-lang/futures-rs",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "futures-task",
+    "version": "0.3.32",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "repository": "https://github.com/rust-lang/futures-rs",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "futures-util",
+    "version": "0.3.32",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "repository": "https://github.com/rust-lang/futures-rs",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "gc-arena",
+    "version": "0.5.3",
+    "license": "MIT",
+    "authors": [
+      "kyren <catherine@kyju.org>",
+      "moulins",
+      "Aaron Hill <aa1ronham@gmail.com>"
+    ],
+    "repository": "https://github.com/kyren/gc-arena",
+    "notices": [
+      "NOTICE-0-LICENSE-CC0.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "gc-arena-derive",
+    "version": "0.5.3",
+    "license": "MIT",
+    "authors": [
+      "kyren <catherine@kyju.org>",
+      "moulins",
+      "Aaron Hill <aa1ronham@gmail.com>"
+    ],
+    "repository": "https://github.com/kyren/gc-arena",
+    "notices": [
+      "NOTICE-0-LICENSE-CC0.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ],
+    "git_checkout_notices": {
+      "source": "git+https://github.com/kyren/gc-arena.git?rev=75671ae03f53718357b741ed4027560f14e90836#75671ae03f53718357b741ed4027560f14e90836",
+      "paths": [
+        "LICENSE-CC0",
+        "LICENSE-MIT"
+      ]
+    }
+  },
+  {
+    "name": "getrandom",
+    "version": "0.3.4",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rand Project Developers"
+    ],
+    "repository": "https://github.com/rust-random/getrandom",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "gif",
+    "version": "0.14.2",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The image-rs Developers"
+    ],
+    "repository": "https://github.com/image-rs/image-gif",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "glam",
+    "version": "0.25.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Cameron Hart <cameron.hart@gmail.com>"
+    ],
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "globset",
+    "version": "0.4.19",
+    "license": "Unlicense OR MIT",
+    "authors": [
+      "Andrew Gallant <jamslam@gmail.com>"
+    ],
+    "repository": "https://github.com/BurntSushi/ripgrep/tree/master/crates/globset",
+    "notices": [
+      "NOTICE-0-COPYING.txt",
+      "NOTICE-1-LICENSE-MIT.txt",
+      "NOTICE-2-UNLICENSE.txt"
+    ]
+  },
+  {
+    "name": "glow",
+    "version": "0.13.1",
+    "license": "MIT OR Apache-2.0 OR Zlib",
+    "authors": [
+      "Joshua Groves <josh@joshgroves.com>",
+      "Dzmitry Malyshau <kvarkus@gmail.com>"
+    ],
+    "repository": "https://github.com/grovesNL/glow",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt",
+      "NOTICE-2-LICENSE-ZLIB.txt"
+    ]
+  },
+  {
+    "name": "glow",
+    "version": "0.16.0",
+    "license": "MIT OR Apache-2.0 OR Zlib",
+    "authors": [
+      "Joshua Groves <josh@joshgroves.com>",
+      "Dzmitry Malyshau <kvarkus@gmail.com>"
+    ],
+    "repository": "https://github.com/grovesNL/glow",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt",
+      "NOTICE-2-LICENSE-ZLIB.txt"
+    ]
+  },
+  {
+    "name": "gpu-alloc",
+    "version": "0.6.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Zakarum <zakarumych@ya.ru>"
+    ],
+    "repository": "https://github.com/zakarumych/gpu-alloc",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-0-COPYING.txt",
+      "NOTICE-pinned-1-NOTICE-1-license-APACHE.txt",
+      "NOTICE-pinned-2-NOTICE-2-license-MIT.txt",
+      "NOTICE-pinned-3-NOTICE-Apache-2.0.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "gpu-alloc",
+      "version": "0.6.0",
+      "repository": "https://github.com/zakarumych/gpu-alloc",
+      "revision": "84ca166ba69b95b69f36c2cb3b0160a6c4efa90a",
+      "path_in_vcs": "gpu-alloc",
+      "license": "MIT OR Apache-2.0"
+    },
+    "notice_sources": [
+      {
+        "path": "gpu-alloc-0.6.0/NOTICE-0-COPYING.txt",
+        "source_url": "https://raw.githubusercontent.com/zakarumych/gpu-alloc/84ca166ba69b95b69f36c2cb3b0160a6c4efa90a/COPYING",
+        "source_path": "COPYING",
+        "sha256": "12121dfa588677007848ab922a45a1e3248868f6ff063598fceb3141d7897314",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-0-COPYING.txt"
+      },
+      {
+        "path": "gpu-alloc-0.6.0/NOTICE-1-license-APACHE.txt",
+        "source_url": "https://raw.githubusercontent.com/zakarumych/gpu-alloc/84ca166ba69b95b69f36c2cb3b0160a6c4efa90a/license/APACHE",
+        "source_path": "license/APACHE",
+        "sha256": "58317934bf818c379e4215fad7e8dfb6812edff32c9557b8b039343f69711e08",
+        "bundled_notice": "NOTICE-pinned-1-NOTICE-1-license-APACHE.txt"
+      },
+      {
+        "path": "gpu-alloc-0.6.0/NOTICE-2-license-MIT.txt",
+        "source_url": "https://raw.githubusercontent.com/zakarumych/gpu-alloc/84ca166ba69b95b69f36c2cb3b0160a6c4efa90a/license/MIT",
+        "source_path": "license/MIT",
+        "sha256": "f774bf68151714985324d90adbd59e8f271b7ba518608d871b6ba16464692879",
+        "bundled_notice": "NOTICE-pinned-2-NOTICE-2-license-MIT.txt"
+      },
+      {
+        "path": "canonical-spdx-v3.27.0/NOTICE-Apache-2.0.txt",
+        "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/d46e94e2c78ceede1cfc63cfa0396472d2798d4c/text/Apache-2.0.txt",
+        "source_path": "text/Apache-2.0.txt",
+        "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+        "source_repository": "https://github.com/spdx/license-list-data",
+        "source_revision": "d46e94e2c78ceede1cfc63cfa0396472d2798d4c",
+        "kind": "canonical-spdx-standard-license",
+        "bundled_notice": "NOTICE-pinned-3-NOTICE-Apache-2.0.txt"
+      }
+    ]
+  },
+  {
+    "name": "gpu-alloc-types",
+    "version": "0.3.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Zakarum <zakarumych@ya.ru>"
+    ],
+    "repository": "https://github.com/zakarumych/gpu-alloc",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-0-COPYING.txt",
+      "NOTICE-pinned-1-NOTICE-1-license-APACHE.txt",
+      "NOTICE-pinned-2-NOTICE-2-license-MIT.txt",
+      "NOTICE-pinned-3-NOTICE-Apache-2.0.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "gpu-alloc-types",
+      "version": "0.3.0",
+      "repository": "https://github.com/zakarumych/gpu-alloc",
+      "revision": "84ca166ba69b95b69f36c2cb3b0160a6c4efa90a",
+      "path_in_vcs": "types",
+      "license": "MIT OR Apache-2.0"
+    },
+    "notice_sources": [
+      {
+        "path": "gpu-alloc-types-0.3.0/NOTICE-0-COPYING.txt",
+        "source_url": "https://raw.githubusercontent.com/zakarumych/gpu-alloc/84ca166ba69b95b69f36c2cb3b0160a6c4efa90a/COPYING",
+        "source_path": "COPYING",
+        "sha256": "12121dfa588677007848ab922a45a1e3248868f6ff063598fceb3141d7897314",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-0-COPYING.txt"
+      },
+      {
+        "path": "gpu-alloc-types-0.3.0/NOTICE-1-license-APACHE.txt",
+        "source_url": "https://raw.githubusercontent.com/zakarumych/gpu-alloc/84ca166ba69b95b69f36c2cb3b0160a6c4efa90a/license/APACHE",
+        "source_path": "license/APACHE",
+        "sha256": "58317934bf818c379e4215fad7e8dfb6812edff32c9557b8b039343f69711e08",
+        "bundled_notice": "NOTICE-pinned-1-NOTICE-1-license-APACHE.txt"
+      },
+      {
+        "path": "gpu-alloc-types-0.3.0/NOTICE-2-license-MIT.txt",
+        "source_url": "https://raw.githubusercontent.com/zakarumych/gpu-alloc/84ca166ba69b95b69f36c2cb3b0160a6c4efa90a/license/MIT",
+        "source_path": "license/MIT",
+        "sha256": "f774bf68151714985324d90adbd59e8f271b7ba518608d871b6ba16464692879",
+        "bundled_notice": "NOTICE-pinned-2-NOTICE-2-license-MIT.txt"
+      },
+      {
+        "path": "canonical-spdx-v3.27.0/NOTICE-Apache-2.0.txt",
+        "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/d46e94e2c78ceede1cfc63cfa0396472d2798d4c/text/Apache-2.0.txt",
+        "source_path": "text/Apache-2.0.txt",
+        "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+        "source_repository": "https://github.com/spdx/license-list-data",
+        "source_revision": "d46e94e2c78ceede1cfc63cfa0396472d2798d4c",
+        "kind": "canonical-spdx-standard-license",
+        "bundled_notice": "NOTICE-pinned-3-NOTICE-Apache-2.0.txt"
+      }
+    ]
+  },
+  {
+    "name": "gpu-descriptor",
+    "version": "0.2.4",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Zakarum <zakarumych@ya.ru>"
+    ],
+    "repository": "https://github.com/zakarumych/gpu-descriptor",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-COPYING.txt",
+      "NOTICE-pinned-1-NOTICE-license-APACHE.txt",
+      "NOTICE-pinned-2-NOTICE-license-MIT.txt",
+      "NOTICE-pinned-3-NOTICE-Apache-2.0.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "gpu-descriptor",
+      "version": "0.2.4",
+      "license": "MIT OR Apache-2.0",
+      "repository": "https://github.com/zakarumych/gpu-descriptor",
+      "revision": "706689f8be1621bd1bc6da363fca43aa1df11f8c",
+      "path_in_vcs": "gpu-descriptor"
+    },
+    "notice_sources": [
+      {
+        "path": "gpu-descriptor-0.2.4/NOTICE-COPYING.txt",
+        "source_url": "https://raw.githubusercontent.com/zakarumych/gpu-descriptor/706689f8be1621bd1bc6da363fca43aa1df11f8c/COPYING",
+        "source_path": "COPYING",
+        "sha256": "f72143f7e9d9fb8bd336b139fa22f825a299591c29f2f7338c5566347b137613",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-COPYING.txt"
+      },
+      {
+        "path": "gpu-descriptor-0.2.4/NOTICE-license-APACHE.txt",
+        "source_url": "https://raw.githubusercontent.com/zakarumych/gpu-descriptor/706689f8be1621bd1bc6da363fca43aa1df11f8c/license/APACHE",
+        "source_path": "license/APACHE",
+        "sha256": "6bec8c944a6d4251be50ac86bb4ca360bcce5aea472505dee2800e160bf1cdbf",
+        "bundled_notice": "NOTICE-pinned-1-NOTICE-license-APACHE.txt"
+      },
+      {
+        "path": "gpu-descriptor-0.2.4/NOTICE-license-MIT.txt",
+        "source_url": "https://raw.githubusercontent.com/zakarumych/gpu-descriptor/706689f8be1621bd1bc6da363fca43aa1df11f8c/license/MIT",
+        "source_path": "license/MIT",
+        "sha256": "5226e27d5fbc683db56c52853cdb9d15b69abadb525a60f95c862c2dbd77cdc8",
+        "bundled_notice": "NOTICE-pinned-2-NOTICE-license-MIT.txt"
+      },
+      {
+        "path": "canonical-spdx-v3.27.0/NOTICE-Apache-2.0.txt",
+        "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/d46e94e2c78ceede1cfc63cfa0396472d2798d4c/text/Apache-2.0.txt",
+        "source_path": "text/Apache-2.0.txt",
+        "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+        "source_repository": "https://github.com/spdx/license-list-data",
+        "source_revision": "d46e94e2c78ceede1cfc63cfa0396472d2798d4c",
+        "kind": "canonical-spdx-standard-license",
+        "bundled_notice": "NOTICE-pinned-3-NOTICE-Apache-2.0.txt"
+      }
+    ]
+  },
+  {
+    "name": "gpu-descriptor",
+    "version": "0.3.2",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Zakarum <zakarumych@ya.ru>"
+    ],
+    "repository": "https://github.com/zakarumych/gpu-descriptor",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-0-COPYING.txt",
+      "NOTICE-pinned-1-NOTICE-1-license-APACHE.txt",
+      "NOTICE-pinned-2-NOTICE-2-license-MIT.txt",
+      "NOTICE-pinned-3-NOTICE-Apache-2.0.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "gpu-descriptor",
+      "version": "0.3.2",
+      "repository": "https://github.com/zakarumych/gpu-descriptor",
+      "revision": "bb28b4e55b742e0ea3e7a0968e7ee6287ba0e06a",
+      "path_in_vcs": "gpu-descriptor",
+      "license": "MIT OR Apache-2.0"
+    },
+    "notice_sources": [
+      {
+        "path": "gpu-descriptor-0.3.2/NOTICE-0-COPYING.txt",
+        "source_url": "https://raw.githubusercontent.com/zakarumych/gpu-descriptor/bb28b4e55b742e0ea3e7a0968e7ee6287ba0e06a/COPYING",
+        "source_path": "COPYING",
+        "sha256": "f72143f7e9d9fb8bd336b139fa22f825a299591c29f2f7338c5566347b137613",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-0-COPYING.txt"
+      },
+      {
+        "path": "gpu-descriptor-0.3.2/NOTICE-1-license-APACHE.txt",
+        "source_url": "https://raw.githubusercontent.com/zakarumych/gpu-descriptor/bb28b4e55b742e0ea3e7a0968e7ee6287ba0e06a/license/APACHE",
+        "source_path": "license/APACHE",
+        "sha256": "6bec8c944a6d4251be50ac86bb4ca360bcce5aea472505dee2800e160bf1cdbf",
+        "bundled_notice": "NOTICE-pinned-1-NOTICE-1-license-APACHE.txt"
+      },
+      {
+        "path": "gpu-descriptor-0.3.2/NOTICE-2-license-MIT.txt",
+        "source_url": "https://raw.githubusercontent.com/zakarumych/gpu-descriptor/bb28b4e55b742e0ea3e7a0968e7ee6287ba0e06a/license/MIT",
+        "source_path": "license/MIT",
+        "sha256": "5226e27d5fbc683db56c52853cdb9d15b69abadb525a60f95c862c2dbd77cdc8",
+        "bundled_notice": "NOTICE-pinned-2-NOTICE-2-license-MIT.txt"
+      },
+      {
+        "path": "canonical-spdx-v3.27.0/NOTICE-Apache-2.0.txt",
+        "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/d46e94e2c78ceede1cfc63cfa0396472d2798d4c/text/Apache-2.0.txt",
+        "source_path": "text/Apache-2.0.txt",
+        "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+        "source_repository": "https://github.com/spdx/license-list-data",
+        "source_revision": "d46e94e2c78ceede1cfc63cfa0396472d2798d4c",
+        "kind": "canonical-spdx-standard-license",
+        "bundled_notice": "NOTICE-pinned-3-NOTICE-Apache-2.0.txt"
+      }
+    ]
+  },
+  {
+    "name": "gpu-descriptor-types",
+    "version": "0.1.2",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Zakarum <zakarumych@ya.ru>"
+    ],
+    "repository": "https://github.com/zakarumych/gpu-descriptor",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-COPYING.txt",
+      "NOTICE-pinned-1-NOTICE-license-APACHE.txt",
+      "NOTICE-pinned-2-NOTICE-license-MIT.txt",
+      "NOTICE-pinned-3-NOTICE-Apache-2.0.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "gpu-descriptor-types",
+      "version": "0.1.2",
+      "license": "MIT OR Apache-2.0",
+      "repository": "https://github.com/zakarumych/gpu-descriptor",
+      "revision": "706689f8be1621bd1bc6da363fca43aa1df11f8c",
+      "path_in_vcs": "types"
+    },
+    "notice_sources": [
+      {
+        "path": "gpu-descriptor-types-0.1.2/NOTICE-COPYING.txt",
+        "source_url": "https://raw.githubusercontent.com/zakarumych/gpu-descriptor/706689f8be1621bd1bc6da363fca43aa1df11f8c/COPYING",
+        "source_path": "COPYING",
+        "sha256": "f72143f7e9d9fb8bd336b139fa22f825a299591c29f2f7338c5566347b137613",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-COPYING.txt"
+      },
+      {
+        "path": "gpu-descriptor-types-0.1.2/NOTICE-license-APACHE.txt",
+        "source_url": "https://raw.githubusercontent.com/zakarumych/gpu-descriptor/706689f8be1621bd1bc6da363fca43aa1df11f8c/license/APACHE",
+        "source_path": "license/APACHE",
+        "sha256": "6bec8c944a6d4251be50ac86bb4ca360bcce5aea472505dee2800e160bf1cdbf",
+        "bundled_notice": "NOTICE-pinned-1-NOTICE-license-APACHE.txt"
+      },
+      {
+        "path": "gpu-descriptor-types-0.1.2/NOTICE-license-MIT.txt",
+        "source_url": "https://raw.githubusercontent.com/zakarumych/gpu-descriptor/706689f8be1621bd1bc6da363fca43aa1df11f8c/license/MIT",
+        "source_path": "license/MIT",
+        "sha256": "5226e27d5fbc683db56c52853cdb9d15b69abadb525a60f95c862c2dbd77cdc8",
+        "bundled_notice": "NOTICE-pinned-2-NOTICE-license-MIT.txt"
+      },
+      {
+        "path": "canonical-spdx-v3.27.0/NOTICE-Apache-2.0.txt",
+        "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/d46e94e2c78ceede1cfc63cfa0396472d2798d4c/text/Apache-2.0.txt",
+        "source_path": "text/Apache-2.0.txt",
+        "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+        "source_repository": "https://github.com/spdx/license-list-data",
+        "source_revision": "d46e94e2c78ceede1cfc63cfa0396472d2798d4c",
+        "kind": "canonical-spdx-standard-license",
+        "bundled_notice": "NOTICE-pinned-3-NOTICE-Apache-2.0.txt"
+      }
+    ]
+  },
+  {
+    "name": "gpu-descriptor-types",
+    "version": "0.2.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Zakarum <zakarumych@ya.ru>"
+    ],
+    "repository": "https://github.com/zakarumych/gpu-descriptor",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-0-COPYING.txt",
+      "NOTICE-pinned-1-NOTICE-1-license-APACHE.txt",
+      "NOTICE-pinned-2-NOTICE-2-license-MIT.txt",
+      "NOTICE-pinned-3-NOTICE-Apache-2.0.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "gpu-descriptor-types",
+      "version": "0.2.0",
+      "repository": "https://github.com/zakarumych/gpu-descriptor",
+      "revision": "9f2fb9546591322e7b77ee1e79385e01effd85e4",
+      "path_in_vcs": "types",
+      "license": "MIT OR Apache-2.0"
+    },
+    "notice_sources": [
+      {
+        "path": "gpu-descriptor-types-0.2.0/NOTICE-0-COPYING.txt",
+        "source_url": "https://raw.githubusercontent.com/zakarumych/gpu-descriptor/9f2fb9546591322e7b77ee1e79385e01effd85e4/COPYING",
+        "source_path": "COPYING",
+        "sha256": "f72143f7e9d9fb8bd336b139fa22f825a299591c29f2f7338c5566347b137613",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-0-COPYING.txt"
+      },
+      {
+        "path": "gpu-descriptor-types-0.2.0/NOTICE-1-license-APACHE.txt",
+        "source_url": "https://raw.githubusercontent.com/zakarumych/gpu-descriptor/9f2fb9546591322e7b77ee1e79385e01effd85e4/license/APACHE",
+        "source_path": "license/APACHE",
+        "sha256": "6bec8c944a6d4251be50ac86bb4ca360bcce5aea472505dee2800e160bf1cdbf",
+        "bundled_notice": "NOTICE-pinned-1-NOTICE-1-license-APACHE.txt"
+      },
+      {
+        "path": "gpu-descriptor-types-0.2.0/NOTICE-2-license-MIT.txt",
+        "source_url": "https://raw.githubusercontent.com/zakarumych/gpu-descriptor/9f2fb9546591322e7b77ee1e79385e01effd85e4/license/MIT",
+        "source_path": "license/MIT",
+        "sha256": "5226e27d5fbc683db56c52853cdb9d15b69abadb525a60f95c862c2dbd77cdc8",
+        "bundled_notice": "NOTICE-pinned-2-NOTICE-2-license-MIT.txt"
+      },
+      {
+        "path": "canonical-spdx-v3.27.0/NOTICE-Apache-2.0.txt",
+        "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/d46e94e2c78ceede1cfc63cfa0396472d2798d4c/text/Apache-2.0.txt",
+        "source_path": "text/Apache-2.0.txt",
+        "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+        "source_repository": "https://github.com/spdx/license-list-data",
+        "source_revision": "d46e94e2c78ceede1cfc63cfa0396472d2798d4c",
+        "kind": "canonical-spdx-standard-license",
+        "bundled_notice": "NOTICE-pinned-3-NOTICE-Apache-2.0.txt"
+      }
+    ]
+  },
+  {
+    "name": "h263-rs-yuv",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Mike Welsh <mwelsh@gmail.com>"
+    ],
+    "repository": null,
+    "notices": [
+      "NOTICE-0-LICENSE.md.txt"
+    ],
+    "git_checkout_notices": {
+      "source": "git+https://github.com/ruffle-rs/h263-rs?rev=b3f905511acc7b80861dac45fdc5ca913b6029e5#b3f905511acc7b80861dac45fdc5ca913b6029e5",
+      "paths": [
+        "LICENSE.md"
+      ]
+    }
+  },
+  {
+    "name": "half",
+    "version": "2.7.1",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Kathryn Long <squeeself@gmail.com>"
+    ],
+    "repository": "https://github.com/VoidStarKat/half-rs",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "hashbrown",
+    "version": "0.14.5",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Amanieu d'Antras <amanieu@gmail.com>"
+    ],
+    "repository": "https://github.com/rust-lang/hashbrown",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "hashbrown",
+    "version": "0.15.5",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Amanieu d'Antras <amanieu@gmail.com>"
+    ],
+    "repository": "https://github.com/rust-lang/hashbrown",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "hashbrown",
+    "version": "0.16.1",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Amanieu d'Antras <amanieu@gmail.com>"
+    ],
+    "repository": "https://github.com/rust-lang/hashbrown",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "hashbrown",
+    "version": "0.17.1",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "repository": "https://github.com/rust-lang/hashbrown",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "hexf-parse",
+    "version": "0.2.1",
+    "license": "CC0-1.0",
+    "authors": [
+      "Kang Seonghoon <public+rust@mearie.org>"
+    ],
+    "repository": "https://github.com/lifthrasiir/hexf",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-Cargo-license-declaration.txt",
+      "NOTICE-pinned-1-NOTICE-CC0-1.0.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "hexf-parse",
+      "version": "0.2.1",
+      "license": "CC0-1.0",
+      "repository": "https://github.com/lifthrasiir/hexf",
+      "revision": "4225763d744183d720f575ae96d04161b4d08ea0",
+      "path_in_vcs": "parse",
+      "provenance": "published Cargo VCS revision",
+      "fallback_reason": "Published crate and exact repository revision omit a license body; original license declaration and canonical SPDX terms supplied without creating copyright statements."
+    },
+    "notice_sources": [
+      {
+        "path": "hexf-parse-0.2.1/NOTICE-Cargo-license-declaration.txt",
+        "source_url": "https://raw.githubusercontent.com/lifthrasiir/hexf/4225763d744183d720f575ae96d04161b4d08ea0/parse/Cargo.toml",
+        "source_path": "parse/Cargo.toml",
+        "sha256": "4a56dbdbc12054fd33b7a2634a45cbbe6fe12f5e6f4081002cbfa527f7220c70",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-Cargo-license-declaration.txt"
+      },
+      {
+        "path": "canonical-spdx-v3.27.0/NOTICE-CC0-1.0.txt",
+        "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/d46e94e2c78ceede1cfc63cfa0396472d2798d4c/text/CC0-1.0.txt",
+        "source_path": "text/CC0-1.0.txt",
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "source_repository": "https://github.com/spdx/license-list-data",
+        "source_revision": "d46e94e2c78ceede1cfc63cfa0396472d2798d4c",
+        "kind": "canonical-spdx-standard-license",
+        "bundled_notice": "NOTICE-pinned-1-NOTICE-CC0-1.0.txt"
+      }
+    ]
+  },
+  {
+    "name": "iana-time-zone",
+    "version": "0.1.65",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Andrew Straw <strawman@astraw.com>",
+      "Ren\u00e9 Kijewski <rene.kijewski@fu-berlin.de>",
+      "Ryan Lopopolo <rjl@hyperbo.la>"
+    ],
+    "repository": "https://github.com/strawlab/iana-time-zone",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "icu_collections",
+    "version": "2.2.0",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "repository": "https://github.com/unicode-org/icu4x",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "icu_locale_core",
+    "version": "2.2.0",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "repository": "https://github.com/unicode-org/icu4x",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "icu_normalizer",
+    "version": "2.2.0",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "repository": "https://github.com/unicode-org/icu4x",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "icu_normalizer_data",
+    "version": "2.2.0",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "repository": "https://github.com/unicode-org/icu4x",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "icu_properties",
+    "version": "2.2.0",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "repository": "https://github.com/unicode-org/icu4x",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "icu_properties_data",
+    "version": "2.2.0",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "repository": "https://github.com/unicode-org/icu4x",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "icu_provider",
+    "version": "2.2.0",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "repository": "https://github.com/unicode-org/icu4x",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "id3",
+    "version": "1.17.1",
+    "license": "MIT",
+    "authors": [
+      "polyfloyd <floyd@polyfloyd.net>"
+    ],
+    "repository": "https://codeberg.org/polyfloyd/rust-id3",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "ident_case",
+    "version": "1.0.1",
+    "license": "MIT/Apache-2.0",
+    "authors": [
+      "Ted Driggs <ted.driggs@outlook.com>"
+    ],
+    "repository": "https://github.com/TedDriggs/ident_case",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "idna",
+    "version": "1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The rust-url developers"
+    ],
+    "repository": "https://github.com/servo/rust-url/",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "idna_adapter",
+    "version": "1.2.2",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "The rust-url developers"
+    ],
+    "repository": "https://github.com/hsivonen/idna_adapter",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "ignore",
+    "version": "0.4.31",
+    "license": "Unlicense OR MIT",
+    "authors": [
+      "Andrew Gallant <jamslam@gmail.com>"
+    ],
+    "repository": "https://github.com/BurntSushi/ripgrep/tree/master/crates/ignore",
+    "notices": [
+      "NOTICE-0-COPYING.txt",
+      "NOTICE-1-LICENSE-MIT.txt",
+      "NOTICE-2-UNLICENSE.txt"
+    ]
+  },
+  {
+    "name": "image",
+    "version": "0.25.10",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The image-rs Developers"
+    ],
+    "repository": "https://github.com/image-rs/image",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "indexmap",
+    "version": "2.14.0",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [],
+    "repository": "https://github.com/indexmap-rs/indexmap",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "intl-memoizer",
+    "version": "0.5.3",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Caleb Maclennan <caleb@alerque.com>",
+      "Bruce Mitchener <bruce.mitchener@gmail.com",
+      "Zibi Braniecki <zibi@unicode.org>",
+      "Sta\u015b Ma\u0142olepszy <stas@mozilla.com>"
+    ],
+    "repository": "https://github.com/projectfluent/fluent-rs",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "intl_pluralrules",
+    "version": "7.0.2",
+    "license": "Apache-2.0/MIT",
+    "authors": [
+      "Kekoa Riggin <kekoariggin@gmail.com>",
+      "Zibi Braniecki <zbraniecki@mozilla.com>"
+    ],
+    "repository": "https://github.com/zbraniecki/pluralrules",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-intl_pluralrules-LICENSE-APACHE.txt",
+      "NOTICE-pinned-1-NOTICE-intl_pluralrules-LICENSE-MIT.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "intl_pluralrules",
+      "version": "7.0.2",
+      "license": "Apache-2.0/MIT",
+      "repository": "https://github.com/zbraniecki/pluralrules",
+      "revision": "d0715d5b7cca72e228d6e6c4de154bd30dfdd06a",
+      "path_in_vcs": "intl_pluralrules"
+    },
+    "notice_sources": [
+      {
+        "path": "intl_pluralrules-7.0.2/NOTICE-intl_pluralrules-LICENSE-APACHE.txt",
+        "source_url": "https://raw.githubusercontent.com/zbraniecki/pluralrules/d0715d5b7cca72e228d6e6c4de154bd30dfdd06a/intl_pluralrules/LICENSE-APACHE",
+        "source_path": "intl_pluralrules/LICENSE-APACHE",
+        "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-intl_pluralrules-LICENSE-APACHE.txt"
+      },
+      {
+        "path": "intl_pluralrules-7.0.2/NOTICE-intl_pluralrules-LICENSE-MIT.txt",
+        "source_url": "https://raw.githubusercontent.com/zbraniecki/pluralrules/d0715d5b7cca72e228d6e6c4de154bd30dfdd06a/intl_pluralrules/LICENSE-MIT",
+        "source_path": "intl_pluralrules/LICENSE-MIT",
+        "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+        "bundled_notice": "NOTICE-pinned-1-NOTICE-intl_pluralrules-LICENSE-MIT.txt"
+      }
+    ]
+  },
+  {
+    "name": "itertools",
+    "version": "0.14.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "bluss"
+    ],
+    "repository": "https://github.com/rust-itertools/itertools",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "itoa",
+    "version": "1.0.18",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "repository": "https://github.com/dtolnay/itoa",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "jpeg-decoder",
+    "version": "0.3.2",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The image-rs Developers"
+    ],
+    "repository": "https://github.com/image-rs/jpeg-decoder",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "keyboard-types",
+    "version": "0.8.3",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Pyfisch <pyfisch@posteo.org>"
+    ],
+    "repository": "https://github.com/rust-windowing/keyboard-types",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "khronos-egl",
+    "version": "6.0.0",
+    "license": "MIT/Apache-2.0",
+    "authors": [
+      "Timoth\u00e9e Haudebourg <author@haudebourg.net>",
+      "Sean Kerr <sean@metatomic.io>"
+    ],
+    "repository": "https://github.com/timothee-haudebourg/khronos-egl",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "kira",
+    "version": "0.8.7",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Andrew Minnich <aminnich3@gmail.com>"
+    ],
+    "repository": "https://github.com/tesselode/kira",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-LICENSE-APACHE.txt",
+      "NOTICE-pinned-1-NOTICE-LICENSE-MIT.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "kira",
+      "version": "0.8.7",
+      "license": "MIT OR Apache-2.0",
+      "repository": "https://github.com/tesselode/kira",
+      "revision": "f46857e121872416fba0d539ff3d59aa99876fb8",
+      "path_in_vcs": "crates/kira"
+    },
+    "notice_sources": [
+      {
+        "path": "kira-0.8.7/NOTICE-LICENSE-APACHE.txt",
+        "source_url": "https://raw.githubusercontent.com/tesselode/kira/f46857e121872416fba0d539ff3d59aa99876fb8/LICENSE-APACHE",
+        "source_path": "LICENSE-APACHE",
+        "sha256": "85bb5389360900e5ef360073a906f7ff6c2866995743242671091f376fe2c92d",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-LICENSE-APACHE.txt"
+      },
+      {
+        "path": "kira-0.8.7/NOTICE-LICENSE-MIT.txt",
+        "source_url": "https://raw.githubusercontent.com/tesselode/kira/f46857e121872416fba0d539ff3d59aa99876fb8/LICENSE-MIT",
+        "source_path": "LICENSE-MIT",
+        "sha256": "1d075e895672c131d6adda4c0d03933e4162ca732d8c99b0cc497af884b8e703",
+        "bundled_notice": "NOTICE-pinned-1-NOTICE-LICENSE-MIT.txt"
+      }
+    ]
+  },
+  {
+    "name": "lazy_static",
+    "version": "1.5.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Marvin L\u00f6bel <loebel.marvin@gmail.com>"
+    ],
+    "repository": "https://github.com/rust-lang-nursery/lazy-static.rs",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "libc",
+    "version": "0.2.186",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rust Project Developers"
+    ],
+    "repository": "https://github.com/rust-lang/libc",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "libloading",
+    "version": "0.7.4",
+    "license": "ISC",
+    "authors": [
+      "Simonas Kazlauskas <libloading@kazlauskas.me>"
+    ],
+    "repository": "https://github.com/nagisa/rust_libloading/",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "libloading",
+    "version": "0.8.9",
+    "license": "ISC",
+    "authors": [
+      "Simonas Kazlauskas <libloading@kazlauskas.me>"
+    ],
+    "repository": "https://github.com/nagisa/rust_libloading/",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "libm",
+    "version": "0.2.16",
+    "license": "MIT",
+    "authors": [
+      "Alex Crichton <alex@alexcrichton.com>",
+      "Amanieu d'Antras <amanieu@gmail.com>",
+      "Jorge Aparicio <japaricious@gmail.com>",
+      "Trevor Gross <tg@trevorgross.com>"
+    ],
+    "repository": "https://github.com/rust-lang/compiler-builtins",
+    "notices": [
+      "NOTICE-0-LICENSE.txt.txt"
+    ]
+  },
+  {
+    "name": "litemap",
+    "version": "0.8.2",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "repository": "https://github.com/unicode-org/icu4x",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "litrs",
+    "version": "1.0.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Lukas Kalbertodt <lukas.kalbertodt@gmail.com>"
+    ],
+    "repository": "https://github.com/LukasKalbertodt/litrs",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "lock_api",
+    "version": "0.4.14",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Amanieu d'Antras <amanieu@gmail.com>"
+    ],
+    "repository": "https://github.com/Amanieu/parking_lot",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "log",
+    "version": "0.4.33",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rust Project Developers"
+    ],
+    "repository": "https://github.com/rust-lang/log",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "lru",
+    "version": "0.16.4",
+    "license": "MIT",
+    "authors": [
+      "Jerome Froelich <jeromefroelic@hotmail.com>"
+    ],
+    "repository": "https://github.com/jeromefroe/lru-rs.git",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "lyon",
+    "version": "1.0.19",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Nicolas Silva <nical@fastmail.com>"
+    ],
+    "repository": "https://github.com/nical/lyon",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-LICENSE-APACHE.txt",
+      "NOTICE-pinned-1-NOTICE-LICENSE-MIT.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "lyon",
+      "version": "1.0.19",
+      "license": "MIT OR Apache-2.0",
+      "repository": "https://github.com/nical/lyon",
+      "revision": "56219c95c658d4f39de7b190d98e57d5773ba241",
+      "path_in_vcs": "crates/lyon"
+    },
+    "notice_sources": [
+      {
+        "path": "lyon-1.0.19/NOTICE-LICENSE-APACHE.txt",
+        "source_url": "https://raw.githubusercontent.com/nical/lyon/56219c95c658d4f39de7b190d98e57d5773ba241/LICENSE-APACHE",
+        "source_path": "LICENSE-APACHE",
+        "sha256": "216486f29671a4262efe32af6d84a75bef398127f8c5f369b5c8305983887a06",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-LICENSE-APACHE.txt"
+      },
+      {
+        "path": "lyon-1.0.19/NOTICE-LICENSE-MIT.txt",
+        "source_url": "https://raw.githubusercontent.com/nical/lyon/56219c95c658d4f39de7b190d98e57d5773ba241/LICENSE-MIT",
+        "source_path": "LICENSE-MIT",
+        "sha256": "80f275e90d799911ed3830a7f242a2ef5a4ade2092fe0aa07bfb2d2cf2f2b95e",
+        "bundled_notice": "NOTICE-pinned-1-NOTICE-LICENSE-MIT.txt"
+      }
+    ]
+  },
+  {
+    "name": "lyon_algorithms",
+    "version": "1.0.20",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Nicolas Silva <nical@fastmail.com>"
+    ],
+    "repository": "https://github.com/nical/lyon",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-LICENSE-APACHE.txt",
+      "NOTICE-pinned-1-NOTICE-LICENSE-MIT.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "lyon_algorithms",
+      "version": "1.0.20",
+      "license": "MIT OR Apache-2.0",
+      "repository": "https://github.com/nical/lyon",
+      "revision": "66b9ea7f4ab935763970e828781d8fd5e9305542",
+      "path_in_vcs": "crates/algorithms"
+    },
+    "notice_sources": [
+      {
+        "path": "lyon_algorithms-1.0.20/NOTICE-LICENSE-APACHE.txt",
+        "source_url": "https://raw.githubusercontent.com/nical/lyon/66b9ea7f4ab935763970e828781d8fd5e9305542/LICENSE-APACHE",
+        "source_path": "LICENSE-APACHE",
+        "sha256": "216486f29671a4262efe32af6d84a75bef398127f8c5f369b5c8305983887a06",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-LICENSE-APACHE.txt"
+      },
+      {
+        "path": "lyon_algorithms-1.0.20/NOTICE-LICENSE-MIT.txt",
+        "source_url": "https://raw.githubusercontent.com/nical/lyon/66b9ea7f4ab935763970e828781d8fd5e9305542/LICENSE-MIT",
+        "source_path": "LICENSE-MIT",
+        "sha256": "80f275e90d799911ed3830a7f242a2ef5a4ade2092fe0aa07bfb2d2cf2f2b95e",
+        "bundled_notice": "NOTICE-pinned-1-NOTICE-LICENSE-MIT.txt"
+      }
+    ]
+  },
+  {
+    "name": "lyon_geom",
+    "version": "1.0.19",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Nicolas Silva <nical@fastmail.com>"
+    ],
+    "repository": "https://github.com/nical/lyon",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-LICENSE-APACHE.txt",
+      "NOTICE-pinned-1-NOTICE-LICENSE-MIT.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "lyon_geom",
+      "version": "1.0.19",
+      "license": "MIT OR Apache-2.0",
+      "repository": "https://github.com/nical/lyon",
+      "revision": "56219c95c658d4f39de7b190d98e57d5773ba241",
+      "path_in_vcs": "crates/geom"
+    },
+    "notice_sources": [
+      {
+        "path": "lyon_geom-1.0.19/NOTICE-LICENSE-APACHE.txt",
+        "source_url": "https://raw.githubusercontent.com/nical/lyon/56219c95c658d4f39de7b190d98e57d5773ba241/LICENSE-APACHE",
+        "source_path": "LICENSE-APACHE",
+        "sha256": "216486f29671a4262efe32af6d84a75bef398127f8c5f369b5c8305983887a06",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-LICENSE-APACHE.txt"
+      },
+      {
+        "path": "lyon_geom-1.0.19/NOTICE-LICENSE-MIT.txt",
+        "source_url": "https://raw.githubusercontent.com/nical/lyon/56219c95c658d4f39de7b190d98e57d5773ba241/LICENSE-MIT",
+        "source_path": "LICENSE-MIT",
+        "sha256": "80f275e90d799911ed3830a7f242a2ef5a4ade2092fe0aa07bfb2d2cf2f2b95e",
+        "bundled_notice": "NOTICE-pinned-1-NOTICE-LICENSE-MIT.txt"
+      }
+    ]
+  },
+  {
+    "name": "lyon_path",
+    "version": "1.0.19",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Nicolas Silva <nical@fastmail.com>"
+    ],
+    "repository": "https://github.com/nical/lyon",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-LICENSE-APACHE.txt",
+      "NOTICE-pinned-1-NOTICE-LICENSE-MIT.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "lyon_path",
+      "version": "1.0.19",
+      "license": "MIT OR Apache-2.0",
+      "repository": "https://github.com/nical/lyon",
+      "revision": "56219c95c658d4f39de7b190d98e57d5773ba241",
+      "path_in_vcs": "crates/path"
+    },
+    "notice_sources": [
+      {
+        "path": "lyon_path-1.0.19/NOTICE-LICENSE-APACHE.txt",
+        "source_url": "https://raw.githubusercontent.com/nical/lyon/56219c95c658d4f39de7b190d98e57d5773ba241/LICENSE-APACHE",
+        "source_path": "LICENSE-APACHE",
+        "sha256": "216486f29671a4262efe32af6d84a75bef398127f8c5f369b5c8305983887a06",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-LICENSE-APACHE.txt"
+      },
+      {
+        "path": "lyon_path-1.0.19/NOTICE-LICENSE-MIT.txt",
+        "source_url": "https://raw.githubusercontent.com/nical/lyon/56219c95c658d4f39de7b190d98e57d5773ba241/LICENSE-MIT",
+        "source_path": "LICENSE-MIT",
+        "sha256": "80f275e90d799911ed3830a7f242a2ef5a4ade2092fe0aa07bfb2d2cf2f2b95e",
+        "bundled_notice": "NOTICE-pinned-1-NOTICE-LICENSE-MIT.txt"
+      }
+    ]
+  },
+  {
+    "name": "lyon_tessellation",
+    "version": "1.0.20",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Nicolas Silva <nical@fastmail.com>"
+    ],
+    "repository": "https://github.com/nical/lyon",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-LICENSE-APACHE.txt",
+      "NOTICE-pinned-1-NOTICE-LICENSE-MIT.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "lyon_tessellation",
+      "version": "1.0.20",
+      "license": "MIT OR Apache-2.0",
+      "repository": "https://github.com/nical/lyon",
+      "revision": "7fa75ea8eea36255cae2abcf709900b0c7a5c309",
+      "path_in_vcs": "crates/tessellation"
+    },
+    "notice_sources": [
+      {
+        "path": "lyon_tessellation-1.0.20/NOTICE-LICENSE-APACHE.txt",
+        "source_url": "https://raw.githubusercontent.com/nical/lyon/7fa75ea8eea36255cae2abcf709900b0c7a5c309/LICENSE-APACHE",
+        "source_path": "LICENSE-APACHE",
+        "sha256": "216486f29671a4262efe32af6d84a75bef398127f8c5f369b5c8305983887a06",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-LICENSE-APACHE.txt"
+      },
+      {
+        "path": "lyon_tessellation-1.0.20/NOTICE-LICENSE-MIT.txt",
+        "source_url": "https://raw.githubusercontent.com/nical/lyon/7fa75ea8eea36255cae2abcf709900b0c7a5c309/LICENSE-MIT",
+        "source_path": "LICENSE-MIT",
+        "sha256": "80f275e90d799911ed3830a7f242a2ef5a4ade2092fe0aa07bfb2d2cf2f2b95e",
+        "bundled_notice": "NOTICE-pinned-1-NOTICE-LICENSE-MIT.txt"
+      }
+    ]
+  },
+  {
+    "name": "lzma-rs",
+    "version": "0.3.0",
+    "license": "MIT",
+    "authors": [
+      "Guillaume Endignoux <ggendx@gmail.com>"
+    ],
+    "repository": "https://github.com/gendx/lzma-rs",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "mach2",
+    "version": "0.4.3",
+    "license": "BSD-2-Clause OR MIT OR Apache-2.0",
+    "authors": [],
+    "repository": "https://github.com/JohnTitor/mach2",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-BSD.txt",
+      "NOTICE-2-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "malloc_buf",
+    "version": "0.0.6",
+    "license": "MIT",
+    "authors": [
+      "Steven Sheldon"
+    ],
+    "repository": "https://github.com/SSheldon/malloc_buf",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-Cargo-license-declaration.txt",
+      "NOTICE-pinned-1-NOTICE-MIT.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "malloc_buf",
+      "version": "0.0.6",
+      "license": "MIT",
+      "repository": "https://github.com/SSheldon/malloc_buf",
+      "revision": "a7811e5f4c6f9685dd57ad9bfe34e9bf6b0ba4f9",
+      "path_in_vcs": "",
+      "provenance": "repository version tag 0.0.6; original Cargo.toml and src/lib.rs match published crate",
+      "fallback_reason": "Published crate and exact repository revision omit a license body; original license declaration and canonical SPDX terms supplied without creating copyright statements."
+    },
+    "notice_sources": [
+      {
+        "path": "malloc_buf-0.0.6/NOTICE-Cargo-license-declaration.txt",
+        "source_url": "https://raw.githubusercontent.com/SSheldon/malloc_buf/a7811e5f4c6f9685dd57ad9bfe34e9bf6b0ba4f9/Cargo.toml",
+        "source_path": "Cargo.toml",
+        "sha256": "1c70c91688d9850272e43cee9b189ffe3fe667151d7caf576a36a720f8b28194",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-Cargo-license-declaration.txt"
+      },
+      {
+        "path": "canonical-spdx-v3.27.0/NOTICE-MIT.txt",
+        "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/d46e94e2c78ceede1cfc63cfa0396472d2798d4c/text/MIT.txt",
+        "source_path": "text/MIT.txt",
+        "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+        "source_repository": "https://github.com/spdx/license-list-data",
+        "source_revision": "d46e94e2c78ceede1cfc63cfa0396472d2798d4c",
+        "kind": "canonical-spdx-standard-license",
+        "bundled_notice": "NOTICE-pinned-1-NOTICE-MIT.txt"
+      }
+    ]
+  },
+  {
+    "name": "matchers",
+    "version": "0.2.0",
+    "license": "MIT",
+    "authors": [
+      "Eliza Weisman <eliza@buoyant.io>"
+    ],
+    "repository": "https://github.com/hawkw/matchers",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "memchr",
+    "version": "2.8.2",
+    "license": "Unlicense OR MIT",
+    "authors": [
+      "Andrew Gallant <jamslam@gmail.com>",
+      "bluss"
+    ],
+    "repository": "https://github.com/BurntSushi/memchr",
+    "notices": [
+      "NOTICE-0-COPYING.txt",
+      "NOTICE-1-LICENSE-MIT.txt",
+      "NOTICE-2-UNLICENSE.txt"
+    ]
+  },
+  {
+    "name": "memmap2",
+    "version": "0.9.11",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Dan Burkert <dan@danburkert.com>",
+      "Yevhenii Reizner <razrfalcon@gmail.com>",
+      "The Contributors"
+    ],
+    "repository": "https://github.com/RazrFalcon/memmap2-rs",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "metal",
+    "version": "0.27.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "gfx-rs developers"
+    ],
+    "repository": "https://github.com/gfx-rs/metal-rs",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "metal",
+    "version": "0.32.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "gfx-rs developers"
+    ],
+    "repository": "https://github.com/gfx-rs/metal-rs",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "miniz_oxide",
+    "version": "0.8.9",
+    "license": "MIT OR Zlib OR Apache-2.0",
+    "authors": [
+      "Frommi <daniil.liferenko@gmail.com>",
+      "oyvindln <oyvindln@users.noreply.github.com>",
+      "Rich Geldreich richgel99@gmail.com"
+    ],
+    "repository": "https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide",
+    "notices": [
+      "NOTICE-0-LICENSE.txt",
+      "NOTICE-1-LICENSE-APACHE.md.txt",
+      "NOTICE-2-LICENSE-MIT.md.txt",
+      "NOTICE-3-LICENSE-ZLIB.md.txt"
+    ]
+  },
+  {
+    "name": "mint",
+    "version": "0.5.9",
+    "license": "MIT",
+    "authors": [
+      "Benjamin Saunders <ben.e.saunders@gmail.com>",
+      "Dzmitry Malyshau <kvarkus@gmail.com>",
+      "Evgenii P. <eupn@protonmail.com>",
+      "George Burton <burtonageo@gmail.com>",
+      "Ilya Bogdanov <fumlead@gmail.com>",
+      "Osspial <osspial@gmail.com>",
+      "P\u00e2ris DOUADY <paris.douady@hotmail.fr>",
+      "R\u00e9mi Lauzier <remilauzier@protonmail.com>"
+    ],
+    "repository": "https://github.com/kvark/mint",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "moxcms",
+    "version": "0.8.1",
+    "license": "BSD-3-Clause OR Apache-2.0",
+    "authors": [
+      "Radzivon Bartoshyk"
+    ],
+    "repository": "https://github.com/awxkee/moxcms.git",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.md.txt",
+      "NOTICE-1-LICENSE.md.txt"
+    ]
+  },
+  {
+    "name": "na_mpeg2_decoder",
+    "version": "0.1.0",
+    "license": null,
+    "authors": [],
+    "repository": null,
+    "notices": [
+      "NOTICE-0-LICENSE.txt",
+      "NOTICE-1-NOTICE.txt.txt"
+    ]
+  },
+  {
+    "name": "naga",
+    "version": "0.19.2",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "gfx-rs developers"
+    ],
+    "repository": "https://github.com/gfx-rs/wgpu/tree/trunk/naga",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-LICENSE.APACHE.txt",
+      "NOTICE-pinned-1-NOTICE-LICENSE.MIT.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "naga",
+      "version": "0.19.2",
+      "license": "MIT OR Apache-2.0",
+      "repository": "https://github.com/gfx-rs/wgpu/tree/trunk/naga",
+      "revision": "61d779d4d67111bcf34f4b3b8b59e0d2dc6147f4",
+      "path_in_vcs": "naga"
+    },
+    "notice_sources": [
+      {
+        "path": "naga-0.19.2/NOTICE-LICENSE.APACHE.txt",
+        "source_url": "https://raw.githubusercontent.com/gfx-rs/wgpu/61d779d4d67111bcf34f4b3b8b59e0d2dc6147f4/LICENSE.APACHE",
+        "source_path": "LICENSE.APACHE",
+        "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-LICENSE.APACHE.txt"
+      },
+      {
+        "path": "naga-0.19.2/NOTICE-LICENSE.MIT.txt",
+        "source_url": "https://raw.githubusercontent.com/gfx-rs/wgpu/61d779d4d67111bcf34f4b3b8b59e0d2dc6147f4/LICENSE.MIT",
+        "source_path": "LICENSE.MIT",
+        "sha256": "c7fea58d1cfe49634cd92e54fc10a9d871f4b275321a4cd8c09e449122caaeb4",
+        "bundled_notice": "NOTICE-pinned-1-NOTICE-LICENSE.MIT.txt"
+      }
+    ]
+  },
+  {
+    "name": "naga",
+    "version": "27.0.3",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "gfx-rs developers"
+    ],
+    "repository": "https://github.com/gfx-rs/wgpu",
+    "notices": [
+      "NOTICE-0-LICENSE.APACHE.txt",
+      "NOTICE-1-LICENSE.MIT.txt"
+    ]
+  },
+  {
+    "name": "naga-agal",
+    "version": "0.4.1",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Ruffle LLC <ruffle@ruffle.rs>"
+    ],
+    "repository": "https://github.com/ruffle-rs/ruffle",
+    "notices": [
+      "NOTICE-0-LICENSE.md.txt"
+    ],
+    "git_checkout_notices": {
+      "source": "git+https://github.com/ruffle-rs/ruffle.git?tag=v0.4.1#a1ac4ce8647352ad03044031cad0454a636427b8",
+      "paths": [
+        "LICENSE.md"
+      ]
+    }
+  },
+  {
+    "name": "naga-pixelbender",
+    "version": "0.4.1",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Ruffle LLC <ruffle@ruffle.rs>"
+    ],
+    "repository": "https://github.com/ruffle-rs/ruffle",
+    "notices": [
+      "NOTICE-0-LICENSE.md.txt"
+    ],
+    "git_checkout_notices": {
+      "source": "git+https://github.com/ruffle-rs/ruffle.git?tag=v0.4.1#a1ac4ce8647352ad03044031cad0454a636427b8",
+      "paths": [
+        "LICENSE.md"
+      ]
+    }
+  },
+  {
+    "name": "nellymoser-rs",
+    "version": "0.1.2",
+    "license": "MIT",
+    "authors": [
+      "relrelb <relrelbachar@gmail.com>"
+    ],
+    "repository": null,
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "no-std-compat",
+    "version": "0.4.1",
+    "license": "MIT",
+    "authors": [
+      "jD91mZM2 <me@krake.one>"
+    ],
+    "repository": "https://gitlab.com/jD91mZM2/no-std-compat",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "no_std_io2",
+    "version": "0.9.4",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [],
+    "repository": "https://github.com/wcampbell0x2a/no-std-io2",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "nom",
+    "version": "8.0.0",
+    "license": "MIT",
+    "authors": [
+      "contact@geoffroycouprie.com"
+    ],
+    "repository": "https://github.com/rust-bakery/nom",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "nu-ansi-term",
+    "version": "0.50.3",
+    "license": "MIT",
+    "authors": [
+      "ogham@bsago.me",
+      "Ryan Scheel (Havvy) <ryan.havvy@gmail.com>",
+      "Josh Triplett <josh@joshtriplett.org>",
+      "The Nushell Project Developers"
+    ],
+    "repository": "https://github.com/nushell/nu-ansi-term",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "num-bigint",
+    "version": "0.4.8",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rust Project Developers"
+    ],
+    "repository": "https://github.com/rust-num/num-bigint",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "num-complex",
+    "version": "0.4.6",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rust Project Developers"
+    ],
+    "repository": "https://github.com/rust-num/num-complex",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "num-conv",
+    "version": "0.2.2",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Jacob Pratt <jacob@jhpratt.dev>"
+    ],
+    "repository": "https://github.com/jhpratt/num-conv",
+    "notices": [
+      "NOTICE-0-LICENSE-Apache.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "num-derive",
+    "version": "0.4.2",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rust Project Developers"
+    ],
+    "repository": "https://github.com/rust-num/num-derive",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "num-integer",
+    "version": "0.1.46",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rust Project Developers"
+    ],
+    "repository": "https://github.com/rust-num/num-integer",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "num-traits",
+    "version": "0.2.19",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rust Project Developers"
+    ],
+    "repository": "https://github.com/rust-num/num-traits",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "objc",
+    "version": "0.2.7",
+    "license": "MIT",
+    "authors": [
+      "Steven Sheldon"
+    ],
+    "repository": "http://github.com/SSheldon/rust-objc",
+    "notices": [
+      "NOTICE-0-LICENSE.txt.txt"
+    ]
+  },
+  {
+    "name": "objc2",
+    "version": "0.6.4",
+    "license": "MIT",
+    "authors": [
+      "Mads Marquart <mads@marquart.dk>"
+    ],
+    "repository": "https://github.com/madsmtm/objc2",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-original-LICENSE.md.txt",
+      "NOTICE-pinned-1-NOTICE-SPDX-MIT.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "objc2",
+      "version": "0.6.4",
+      "repository": "https://github.com/madsmtm/objc2",
+      "revision": "8852b424193ca41602281b3d7540d7c8ed51e49a",
+      "path_in_vcs": "crates/objc2",
+      "license": "MIT"
+    },
+    "notice_sources": [
+      {
+        "path": "objc2-0.6.4/NOTICE-original-LICENSE.md.txt",
+        "source_url": "https://raw.githubusercontent.com/madsmtm/objc2/8852b424193ca41602281b3d7540d7c8ed51e49a/LICENSE.md",
+        "source_path": "LICENSE.md",
+        "sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-original-LICENSE.md.txt"
+      },
+      {
+        "path": "objc2-0.6.4/NOTICE-SPDX-MIT.txt",
+        "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/d46e94e2c78ceede1cfc63cfa0396472d2798d4c/text/MIT.txt",
+        "source_path": "text/MIT.txt",
+        "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+        "source_repository": "https://github.com/spdx/license-list-data",
+        "source_revision": "d46e94e2c78ceede1cfc63cfa0396472d2798d4c",
+        "bundled_notice": "NOTICE-pinned-1-NOTICE-SPDX-MIT.txt"
+      }
+    ]
+  },
+  {
+    "name": "objc2-core-foundation",
+    "version": "0.3.2",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "authors": [],
+    "repository": "https://github.com/madsmtm/objc2",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-original-LICENSE.md.txt",
+      "NOTICE-pinned-1-NOTICE-SPDX-MIT.txt",
+      "NOTICE-pinned-2-NOTICE-SPDX-Apache-2.0.txt",
+      "NOTICE-pinned-3-NOTICE-SPDX-Zlib.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "objc2-core-foundation",
+      "version": "0.3.2",
+      "repository": "https://github.com/madsmtm/objc2",
+      "revision": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b",
+      "path_in_vcs": "framework-crates/objc2-core-foundation",
+      "license": "Zlib OR Apache-2.0 OR MIT"
+    },
+    "notice_sources": [
+      {
+        "path": "objc2-core-foundation-0.3.2/NOTICE-original-LICENSE.md.txt",
+        "source_url": "https://raw.githubusercontent.com/madsmtm/objc2/7b1abfd750a2cacaea71d6a56ecfb83cb7de560b/LICENSE.md",
+        "source_path": "LICENSE.md",
+        "sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-original-LICENSE.md.txt"
+      },
+      {
+        "path": "objc2-core-foundation-0.3.2/NOTICE-SPDX-MIT.txt",
+        "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/d46e94e2c78ceede1cfc63cfa0396472d2798d4c/text/MIT.txt",
+        "source_path": "text/MIT.txt",
+        "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+        "source_repository": "https://github.com/spdx/license-list-data",
+        "source_revision": "d46e94e2c78ceede1cfc63cfa0396472d2798d4c",
+        "bundled_notice": "NOTICE-pinned-1-NOTICE-SPDX-MIT.txt"
+      },
+      {
+        "path": "objc2-core-foundation-0.3.2/NOTICE-SPDX-Apache-2.0.txt",
+        "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/d46e94e2c78ceede1cfc63cfa0396472d2798d4c/text/Apache-2.0.txt",
+        "source_path": "text/Apache-2.0.txt",
+        "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+        "source_repository": "https://github.com/spdx/license-list-data",
+        "source_revision": "d46e94e2c78ceede1cfc63cfa0396472d2798d4c",
+        "bundled_notice": "NOTICE-pinned-2-NOTICE-SPDX-Apache-2.0.txt"
+      },
+      {
+        "path": "objc2-core-foundation-0.3.2/NOTICE-SPDX-Zlib.txt",
+        "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/d46e94e2c78ceede1cfc63cfa0396472d2798d4c/text/Zlib.txt",
+        "source_path": "text/Zlib.txt",
+        "sha256": "bfb1112d49db5b1daecdfef24bd7e2f3ea0bafb33aa67aa0ab51e2bf8407c03d",
+        "source_repository": "https://github.com/spdx/license-list-data",
+        "source_revision": "d46e94e2c78ceede1cfc63cfa0396472d2798d4c",
+        "bundled_notice": "NOTICE-pinned-3-NOTICE-SPDX-Zlib.txt"
+      }
+    ]
+  },
+  {
+    "name": "objc2-encode",
+    "version": "4.1.0",
+    "license": "MIT",
+    "authors": [
+      "Mads Marquart <mads@marquart.dk>"
+    ],
+    "repository": "https://github.com/madsmtm/objc2",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-original-LICENSE.md.txt",
+      "NOTICE-pinned-1-NOTICE-SPDX-MIT.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "objc2-encode",
+      "version": "4.1.0",
+      "repository": "https://github.com/madsmtm/objc2",
+      "revision": "8d214f5477365ffcbcbb7de058c86ed9a518efb7",
+      "path_in_vcs": "crates/objc2-encode",
+      "license": "MIT"
+    },
+    "notice_sources": [
+      {
+        "path": "objc2-encode-4.1.0/NOTICE-original-LICENSE.md.txt",
+        "source_url": "https://raw.githubusercontent.com/madsmtm/objc2/8d214f5477365ffcbcbb7de058c86ed9a518efb7/LICENSE.md",
+        "source_path": "LICENSE.md",
+        "sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-original-LICENSE.md.txt"
+      },
+      {
+        "path": "objc2-encode-4.1.0/NOTICE-SPDX-MIT.txt",
+        "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/d46e94e2c78ceede1cfc63cfa0396472d2798d4c/text/MIT.txt",
+        "source_path": "text/MIT.txt",
+        "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+        "source_repository": "https://github.com/spdx/license-list-data",
+        "source_revision": "d46e94e2c78ceede1cfc63cfa0396472d2798d4c",
+        "bundled_notice": "NOTICE-pinned-1-NOTICE-SPDX-MIT.txt"
+      }
+    ]
+  },
+  {
+    "name": "objc2-foundation",
+    "version": "0.3.2",
+    "license": "MIT",
+    "authors": [],
+    "repository": "https://github.com/madsmtm/objc2",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-original-LICENSE.md.txt",
+      "NOTICE-pinned-1-NOTICE-SPDX-MIT.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "objc2-foundation",
+      "version": "0.3.2",
+      "repository": "https://github.com/madsmtm/objc2",
+      "revision": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b",
+      "path_in_vcs": "framework-crates/objc2-foundation",
+      "license": "MIT"
+    },
+    "notice_sources": [
+      {
+        "path": "objc2-foundation-0.3.2/NOTICE-original-LICENSE.md.txt",
+        "source_url": "https://raw.githubusercontent.com/madsmtm/objc2/7b1abfd750a2cacaea71d6a56ecfb83cb7de560b/LICENSE.md",
+        "source_path": "LICENSE.md",
+        "sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-original-LICENSE.md.txt"
+      },
+      {
+        "path": "objc2-foundation-0.3.2/NOTICE-SPDX-MIT.txt",
+        "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/d46e94e2c78ceede1cfc63cfa0396472d2798d4c/text/MIT.txt",
+        "source_path": "text/MIT.txt",
+        "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+        "source_repository": "https://github.com/spdx/license-list-data",
+        "source_revision": "d46e94e2c78ceede1cfc63cfa0396472d2798d4c",
+        "bundled_notice": "NOTICE-pinned-1-NOTICE-SPDX-MIT.txt"
+      }
+    ]
+  },
+  {
+    "name": "objc2-ui-kit",
+    "version": "0.3.2",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "authors": [],
+    "repository": "https://github.com/madsmtm/objc2",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-original-LICENSE.md.txt",
+      "NOTICE-pinned-1-NOTICE-SPDX-MIT.txt",
+      "NOTICE-pinned-2-NOTICE-SPDX-Apache-2.0.txt",
+      "NOTICE-pinned-3-NOTICE-SPDX-Zlib.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "objc2-ui-kit",
+      "version": "0.3.2",
+      "repository": "https://github.com/madsmtm/objc2",
+      "revision": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b",
+      "path_in_vcs": "framework-crates/objc2-ui-kit",
+      "license": "Zlib OR Apache-2.0 OR MIT"
+    },
+    "notice_sources": [
+      {
+        "path": "objc2-ui-kit-0.3.2/NOTICE-original-LICENSE.md.txt",
+        "source_url": "https://raw.githubusercontent.com/madsmtm/objc2/7b1abfd750a2cacaea71d6a56ecfb83cb7de560b/LICENSE.md",
+        "source_path": "LICENSE.md",
+        "sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-original-LICENSE.md.txt"
+      },
+      {
+        "path": "objc2-ui-kit-0.3.2/NOTICE-SPDX-MIT.txt",
+        "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/d46e94e2c78ceede1cfc63cfa0396472d2798d4c/text/MIT.txt",
+        "source_path": "text/MIT.txt",
+        "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+        "source_repository": "https://github.com/spdx/license-list-data",
+        "source_revision": "d46e94e2c78ceede1cfc63cfa0396472d2798d4c",
+        "bundled_notice": "NOTICE-pinned-1-NOTICE-SPDX-MIT.txt"
+      },
+      {
+        "path": "objc2-ui-kit-0.3.2/NOTICE-SPDX-Apache-2.0.txt",
+        "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/d46e94e2c78ceede1cfc63cfa0396472d2798d4c/text/Apache-2.0.txt",
+        "source_path": "text/Apache-2.0.txt",
+        "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+        "source_repository": "https://github.com/spdx/license-list-data",
+        "source_revision": "d46e94e2c78ceede1cfc63cfa0396472d2798d4c",
+        "bundled_notice": "NOTICE-pinned-2-NOTICE-SPDX-Apache-2.0.txt"
+      },
+      {
+        "path": "objc2-ui-kit-0.3.2/NOTICE-SPDX-Zlib.txt",
+        "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/d46e94e2c78ceede1cfc63cfa0396472d2798d4c/text/Zlib.txt",
+        "source_path": "text/Zlib.txt",
+        "sha256": "bfb1112d49db5b1daecdfef24bd7e2f3ea0bafb33aa67aa0ab51e2bf8407c03d",
+        "source_repository": "https://github.com/spdx/license-list-data",
+        "source_revision": "d46e94e2c78ceede1cfc63cfa0396472d2798d4c",
+        "bundled_notice": "NOTICE-pinned-3-NOTICE-SPDX-Zlib.txt"
+      }
+    ]
+  },
+  {
+    "name": "objc_exception",
+    "version": "0.1.2",
+    "license": "MIT",
+    "authors": [
+      "Steven Sheldon"
+    ],
+    "repository": "http://github.com/SSheldon/rust-objc-exception",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-Cargo-license-declaration.txt",
+      "NOTICE-pinned-1-NOTICE-MIT.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "objc_exception",
+      "version": "0.1.2",
+      "license": "MIT",
+      "repository": "http://github.com/SSheldon/rust-objc-exception",
+      "revision": "c86ad3a52984461fc5c63980d12e8ceed847854c",
+      "path_in_vcs": "",
+      "provenance": "published Cargo VCS revision",
+      "fallback_reason": "Published crate and exact repository revision omit a license body; original license declaration and canonical SPDX terms supplied without creating copyright statements."
+    },
+    "notice_sources": [
+      {
+        "path": "objc_exception-0.1.2/NOTICE-Cargo-license-declaration.txt",
+        "source_url": "https://raw.githubusercontent.com/SSheldon/rust-objc-exception/c86ad3a52984461fc5c63980d12e8ceed847854c/Cargo.toml",
+        "source_path": "Cargo.toml",
+        "sha256": "2926e2f6211cb546e43cfc5769eebf0e4561816800ed77ddff88c71a8fdb2a0d",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-Cargo-license-declaration.txt"
+      },
+      {
+        "path": "canonical-spdx-v3.27.0/NOTICE-MIT.txt",
+        "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/d46e94e2c78ceede1cfc63cfa0396472d2798d4c/text/MIT.txt",
+        "source_path": "text/MIT.txt",
+        "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+        "source_repository": "https://github.com/spdx/license-list-data",
+        "source_revision": "d46e94e2c78ceede1cfc63cfa0396472d2798d4c",
+        "kind": "canonical-spdx-standard-license",
+        "bundled_notice": "NOTICE-pinned-1-NOTICE-MIT.txt"
+      }
+    ]
+  },
+  {
+    "name": "once_cell",
+    "version": "1.21.4",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Aleksey Kladov <aleksey.kladov@gmail.com>"
+    ],
+    "repository": "https://github.com/matklad/once_cell",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "ordered-float",
+    "version": "5.3.0",
+    "license": "MIT",
+    "authors": [
+      "Jonathan Reem <jonathan.reem@gmail.com>",
+      "Matt Brubeck <mbrubeck@limpet.net>"
+    ],
+    "repository": "https://github.com/reem/rust-ordered-float",
+    "notices": [
+      "NOTICE-0-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "owned_ttf_parser",
+    "version": "0.25.1",
+    "license": "Apache-2.0",
+    "authors": [
+      "Alex Butler <alexheretic@gmail.com>"
+    ],
+    "repository": "https://github.com/alexheretic/owned-ttf-parser",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "parking",
+    "version": "2.2.1",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Stjepan Glavina <stjepang@gmail.com>",
+      "The Rust Project Developers"
+    ],
+    "repository": "https://github.com/smol-rs/parking",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt",
+      "NOTICE-2-LICENSE-THIRD-PARTY.txt"
+    ]
+  },
+  {
+    "name": "parking_lot",
+    "version": "0.12.5",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Amanieu d'Antras <amanieu@gmail.com>"
+    ],
+    "repository": "https://github.com/Amanieu/parking_lot",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "parking_lot_core",
+    "version": "0.9.12",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Amanieu d'Antras <amanieu@gmail.com>"
+    ],
+    "repository": "https://github.com/Amanieu/parking_lot",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "paste",
+    "version": "1.0.15",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "repository": "https://github.com/dtolnay/paste",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "pelite",
+    "version": "0.10.0",
+    "license": "MIT",
+    "authors": [
+      "Casper <CasualX@users.noreply.github.com>"
+    ],
+    "repository": "https://github.com/CasualX/pelite",
+    "notices": [
+      "NOTICE-0-license.txt.txt"
+    ]
+  },
+  {
+    "name": "pelite-macros",
+    "version": "0.1.1",
+    "license": "MIT",
+    "authors": [
+      "Casper <CasualX@users.noreply.github.com>"
+    ],
+    "repository": "https://github.com/CasualX/pelite",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-license.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "pelite-macros",
+      "version": "0.1.1",
+      "license": "MIT",
+      "repository": "https://github.com/CasualX/pelite",
+      "revision": "432e769bf3152f21452a4b8908639f5ed1595912",
+      "path_in_vcs": "src/proc-macros",
+      "provenance": "published Cargo VCS revision; .cargo_vcs_info.json omits path_in_vcs, and the published lib.rs and pattern.rs match src/proc-macros at this revision apart from the published copies' CRLF line endings"
+    },
+    "notice_sources": [
+      {
+        "path": "pelite-macros-0.1.1/NOTICE-license.txt",
+        "source_url": "https://raw.githubusercontent.com/CasualX/pelite/432e769bf3152f21452a4b8908639f5ed1595912/license.txt",
+        "source_path": "license.txt",
+        "sha256": "1365d50f7e842b1e743ba450b43eb711d748dd04f04554c43b39dd4715d30e11",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-license.txt"
+      }
+    ]
+  },
+  {
+    "name": "percent-encoding",
+    "version": "2.3.2",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The rust-url developers"
+    ],
+    "repository": "https://github.com/servo/rust-url/",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "pin-project-lite",
+    "version": "0.2.17",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [],
+    "repository": "https://github.com/taiki-e/pin-project-lite",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "pixel_bender",
+    "version": "0.4.1",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Ruffle LLC <ruffle@ruffle.rs>"
+    ],
+    "repository": "https://github.com/ruffle-rs/ruffle",
+    "notices": [
+      "NOTICE-0-LICENSE.md.txt"
+    ],
+    "git_checkout_notices": {
+      "source": "git+https://github.com/ruffle-rs/ruffle.git?tag=v0.4.1#a1ac4ce8647352ad03044031cad0454a636427b8",
+      "paths": [
+        "LICENSE.md"
+      ]
+    }
+  },
+  {
+    "name": "png",
+    "version": "0.18.1",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The image-rs Developers"
+    ],
+    "repository": "https://github.com/image-rs/image-png",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "pollster",
+    "version": "0.3.0",
+    "license": "Apache-2.0/MIT",
+    "authors": [
+      "Joshua Barretto <joshua.s.barretto@gmail.com>"
+    ],
+    "repository": "https://github.com/zesterer/pollster",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "potential_utf",
+    "version": "0.1.5",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "repository": "https://github.com/unicode-org/icu4x",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "powerfmt",
+    "version": "0.2.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Jacob Pratt <jacob@jhpratt.dev>"
+    ],
+    "repository": "https://github.com/jhpratt/powerfmt",
+    "notices": [
+      "NOTICE-0-LICENSE-Apache.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "ppv-lite86",
+    "version": "0.2.21",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The CryptoCorrosion Contributors"
+    ],
+    "repository": "https://github.com/cryptocorrosion/cryptocorrosion",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "primal-check",
+    "version": "0.3.4",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Huon Wilson <dbau.pp@gmail.com>"
+    ],
+    "repository": "https://github.com/huonw/primal",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "proc-macro-hack",
+    "version": "0.5.20+deprecated",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "repository": "https://github.com/dtolnay/proc-macro-hack",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "proc-macro2",
+    "version": "1.0.106",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>",
+      "Alex Crichton <alex@alexcrichton.com>"
+    ],
+    "repository": "https://github.com/dtolnay/proc-macro2",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "profiling",
+    "version": "1.0.18",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Philip Degarmo <aclysma@gmail.com>"
+    ],
+    "repository": "https://github.com/aclysma/profiling",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-LICENSE-APACHE.txt",
+      "NOTICE-pinned-1-NOTICE-LICENSE-MIT.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "profiling",
+      "version": "1.0.18",
+      "license": "MIT OR Apache-2.0",
+      "repository": "https://github.com/aclysma/profiling",
+      "revision": "8271551172eb6fa4cba47369aedd93790c623df9",
+      "path_in_vcs": "profiling"
+    },
+    "notice_sources": [
+      {
+        "path": "profiling-1.0.18/NOTICE-LICENSE-APACHE.txt",
+        "source_url": "https://raw.githubusercontent.com/aclysma/profiling/8271551172eb6fa4cba47369aedd93790c623df9/LICENSE-APACHE",
+        "source_path": "LICENSE-APACHE",
+        "sha256": "10d30a673cd5e9349bdc02aeb48f14b3386d27d0da32df8f0a555d4aa16aa551",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-LICENSE-APACHE.txt"
+      },
+      {
+        "path": "profiling-1.0.18/NOTICE-LICENSE-MIT.txt",
+        "source_url": "https://raw.githubusercontent.com/aclysma/profiling/8271551172eb6fa4cba47369aedd93790c623df9/LICENSE-MIT",
+        "source_path": "LICENSE-MIT",
+        "sha256": "c8167fdeeed46d3f244d3f85c5bf998ce889343691c32be2c61a8bc4b5c08333",
+        "bundled_notice": "NOTICE-pinned-1-NOTICE-LICENSE-MIT.txt"
+      }
+    ]
+  },
+  {
+    "name": "pxfm",
+    "version": "0.1.29",
+    "license": "BSD-3-Clause OR Apache-2.0",
+    "authors": [
+      "Radzivon Bartoshyk"
+    ],
+    "repository": "https://github.com/awxkee/pxfm",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.md.txt",
+      "NOTICE-1-LICENSE.md.txt"
+    ]
+  },
+  {
+    "name": "quick-error",
+    "version": "2.0.1",
+    "license": "MIT/Apache-2.0",
+    "authors": [
+      "Paul Colomiets <paul@colomiets.name>",
+      "Colin Kiegel <kiegel@gmx.de>"
+    ],
+    "repository": "http://github.com/tailhook/quick-error",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "quick-xml",
+    "version": "0.37.5",
+    "license": "MIT",
+    "authors": [],
+    "repository": "https://github.com/tafia/quick-xml",
+    "notices": [
+      "NOTICE-0-LICENSE-MIT.md.txt"
+    ]
+  },
+  {
+    "name": "quote",
+    "version": "1.0.46",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "repository": "https://github.com/dtolnay/quote",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "rand",
+    "version": "0.9.5",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rand Project Developers",
+      "The Rust Project Developers"
+    ],
+    "repository": "https://github.com/rust-random/rand",
+    "notices": [
+      "NOTICE-0-COPYRIGHT.txt",
+      "NOTICE-1-LICENSE-APACHE.txt",
+      "NOTICE-2-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "rand_chacha",
+    "version": "0.9.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rand Project Developers",
+      "The Rust Project Developers",
+      "The CryptoCorrosion Contributors"
+    ],
+    "repository": "https://github.com/rust-random/rand",
+    "notices": [
+      "NOTICE-0-COPYRIGHT.txt",
+      "NOTICE-1-LICENSE-APACHE.txt",
+      "NOTICE-2-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "rand_core",
+    "version": "0.9.5",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rand Project Developers",
+      "The Rust Project Developers"
+    ],
+    "repository": "https://github.com/rust-random/rand",
+    "notices": [
+      "NOTICE-0-COPYRIGHT.txt",
+      "NOTICE-1-LICENSE-APACHE.txt",
+      "NOTICE-2-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "raw-window-handle",
+    "version": "0.6.2",
+    "license": "MIT OR Apache-2.0 OR Zlib",
+    "authors": [
+      "Osspial <osspial@gmail.com>"
+    ],
+    "repository": "https://github.com/rust-windowing/raw-window-handle",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.md.txt",
+      "NOTICE-1-LICENSE-MIT.md.txt",
+      "NOTICE-2-LICENSE-ZLIB.md.txt"
+    ]
+  },
+  {
+    "name": "realfft",
+    "version": "3.5.0",
+    "license": "MIT",
+    "authors": [
+      "HEnquist <henrik.enquist@gmail.com>"
+    ],
+    "repository": "https://github.com/HEnquist/realfft",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-Cargo-license-declaration.txt",
+      "NOTICE-pinned-1-NOTICE-MIT.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "realfft",
+      "version": "3.5.0",
+      "license": "MIT",
+      "repository": "https://github.com/HEnquist/realfft",
+      "revision": "d0d4eee0525fd27c96c8a046d6d107acd5ed84a6",
+      "path_in_vcs": "",
+      "provenance": "published Cargo VCS revision",
+      "fallback_reason": "Published crate and exact repository revision omit a license body; original license declaration and canonical SPDX terms supplied without creating copyright statements."
+    },
+    "notice_sources": [
+      {
+        "path": "realfft-3.5.0/NOTICE-Cargo-license-declaration.txt",
+        "source_url": "https://raw.githubusercontent.com/HEnquist/realfft/d0d4eee0525fd27c96c8a046d6d107acd5ed84a6/Cargo.toml",
+        "source_path": "Cargo.toml",
+        "sha256": "d72ddbadf9bb55ed21ae973ac97f0bb4e8df2064af628c54b802b2c7d764c8de",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-Cargo-license-declaration.txt"
+      },
+      {
+        "path": "canonical-spdx-v3.27.0/NOTICE-MIT.txt",
+        "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/d46e94e2c78ceede1cfc63cfa0396472d2798d4c/text/MIT.txt",
+        "source_path": "text/MIT.txt",
+        "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+        "source_repository": "https://github.com/spdx/license-list-data",
+        "source_revision": "d46e94e2c78ceede1cfc63cfa0396472d2798d4c",
+        "kind": "canonical-spdx-standard-license",
+        "bundled_notice": "NOTICE-pinned-1-NOTICE-MIT.txt"
+      }
+    ]
+  },
+  {
+    "name": "regex-automata",
+    "version": "0.4.14",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rust Project Developers",
+      "Andrew Gallant <jamslam@gmail.com>"
+    ],
+    "repository": "https://github.com/rust-lang/regex",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "regex-syntax",
+    "version": "0.8.11",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rust Project Developers",
+      "Andrew Gallant <jamslam@gmail.com>"
+    ],
+    "repository": "https://github.com/rust-lang/regex",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "regress",
+    "version": "0.10.3",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "ridiculousfish <corydoras@ridiculousfish.com>"
+    ],
+    "repository": "https://github.com/ridiculousfish/regress",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "renderdoc-sys",
+    "version": "1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Eyal Kalderon <ebkalderon@gmail.com>"
+    ],
+    "repository": "https://github.com/ebkalderon/renderdoc-rs",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "ringbuf",
+    "version": "0.3.3",
+    "license": "MIT/Apache-2.0",
+    "authors": [
+      "Alexey Gerasev <alexey.gerasev@gmail.com>"
+    ],
+    "repository": "https://github.com/agerasev/ringbuf.git",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "ruffle_common",
+    "version": "0.4.1",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Ruffle LLC <ruffle@ruffle.rs>"
+    ],
+    "repository": "https://github.com/ruffle-rs/ruffle",
+    "notices": [
+      "NOTICE-0-LICENSE.md.txt"
+    ],
+    "git_checkout_notices": {
+      "source": "git+https://github.com/ruffle-rs/ruffle.git?tag=v0.4.1#a1ac4ce8647352ad03044031cad0454a636427b8",
+      "paths": [
+        "LICENSE.md"
+      ]
+    }
+  },
+  {
+    "name": "ruffle_core",
+    "version": "0.4.1",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Ruffle LLC <ruffle@ruffle.rs>"
+    ],
+    "repository": "https://github.com/ruffle-rs/ruffle",
+    "notices": [
+      "NOTICE-0-LICENSE.md.txt"
+    ],
+    "git_checkout_notices": {
+      "source": "git+https://github.com/ruffle-rs/ruffle.git?tag=v0.4.1#a1ac4ce8647352ad03044031cad0454a636427b8",
+      "paths": [
+        "LICENSE.md"
+      ]
+    }
+  },
+  {
+    "name": "ruffle_macros",
+    "version": "0.4.1",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Ruffle LLC <ruffle@ruffle.rs>"
+    ],
+    "repository": "https://github.com/ruffle-rs/ruffle",
+    "notices": [
+      "NOTICE-0-LICENSE.md.txt"
+    ],
+    "git_checkout_notices": {
+      "source": "git+https://github.com/ruffle-rs/ruffle.git?tag=v0.4.1#a1ac4ce8647352ad03044031cad0454a636427b8",
+      "paths": [
+        "LICENSE.md"
+      ]
+    }
+  },
+  {
+    "name": "ruffle_render",
+    "version": "0.4.1",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Ruffle LLC <ruffle@ruffle.rs>"
+    ],
+    "repository": "https://github.com/ruffle-rs/ruffle",
+    "notices": [
+      "NOTICE-0-LICENSE.md.txt"
+    ],
+    "git_checkout_notices": {
+      "source": "git+https://github.com/ruffle-rs/ruffle.git?tag=v0.4.1#a1ac4ce8647352ad03044031cad0454a636427b8",
+      "paths": [
+        "LICENSE.md"
+      ]
+    }
+  },
+  {
+    "name": "ruffle_render_wgpu",
+    "version": "0.4.1",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Nathan Adams <dinnerbone@dinnerbone.com>"
+    ],
+    "repository": "https://github.com/ruffle-rs/ruffle",
+    "notices": [
+      "NOTICE-0-LICENSE.md.txt"
+    ],
+    "git_checkout_notices": {
+      "source": "git+https://github.com/ruffle-rs/ruffle.git?tag=v0.4.1#a1ac4ce8647352ad03044031cad0454a636427b8",
+      "paths": [
+        "LICENSE.md"
+      ]
+    }
+  },
+  {
+    "name": "ruffle_video",
+    "version": "0.4.1",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Ruffle LLC <ruffle@ruffle.rs>"
+    ],
+    "repository": "https://github.com/ruffle-rs/ruffle",
+    "notices": [
+      "NOTICE-0-LICENSE.md.txt"
+    ],
+    "git_checkout_notices": {
+      "source": "git+https://github.com/ruffle-rs/ruffle.git?tag=v0.4.1#a1ac4ce8647352ad03044031cad0454a636427b8",
+      "paths": [
+        "LICENSE.md"
+      ]
+    }
+  },
+  {
+    "name": "ruffle_wstr",
+    "version": "0.4.1",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Arthur Heuillard <arthur.heuillard<orange.fr>"
+    ],
+    "repository": "https://github.com/ruffle-rs/ruffle",
+    "notices": [
+      "NOTICE-0-LICENSE.md.txt"
+    ],
+    "git_checkout_notices": {
+      "source": "git+https://github.com/ruffle-rs/ruffle.git?tag=v0.4.1#a1ac4ce8647352ad03044031cad0454a636427b8",
+      "paths": [
+        "LICENSE.md"
+      ]
+    }
+  },
+  {
+    "name": "rustc-hash",
+    "version": "1.1.0",
+    "license": "Apache-2.0/MIT",
+    "authors": [
+      "The Rust Project Developers"
+    ],
+    "repository": "https://github.com/rust-lang-nursery/rustc-hash",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "rustc-hash",
+    "version": "2.1.2",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "The Rust Project Developers"
+    ],
+    "repository": "https://github.com/rust-lang/rustc-hash",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "rustdct",
+    "version": "0.7.1",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Elliott Mahler <join.together at gmail>"
+    ],
+    "repository": "https://github.com/ejmahler/rust_dct",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "rustfft",
+    "version": "6.4.1",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Allen Welkie <allen.welkie at gmail>",
+      "Elliott Mahler <join.together at gmail>"
+    ],
+    "repository": "https://github.com/ejmahler/RustFFT",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "safe_arch",
+    "version": "0.7.4",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "authors": [
+      "Lokathor <zefria@gmail.com>"
+    ],
+    "repository": "https://github.com/Lokathor/safe_arch",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.md.txt",
+      "NOTICE-1-LICENSE-MIT.md.txt",
+      "NOTICE-2-LICENSE-ZLIB.md.txt"
+    ]
+  },
+  {
+    "name": "same-file",
+    "version": "1.0.6",
+    "license": "Unlicense/MIT",
+    "authors": [
+      "Andrew Gallant <jamslam@gmail.com>"
+    ],
+    "repository": "https://github.com/BurntSushi/same-file",
+    "notices": [
+      "NOTICE-0-COPYING.txt",
+      "NOTICE-1-LICENSE-MIT.txt",
+      "NOTICE-2-UNLICENSE.txt"
+    ]
+  },
+  {
+    "name": "scopeguard",
+    "version": "1.2.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "bluss"
+    ],
+    "repository": "https://github.com/bluss/scopeguard",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "self_cell",
+    "version": "1.3.0",
+    "license": "Apache-2.0 OR GPL-2.0-only",
+    "authors": [
+      "Lukas Bergdoll <lukas.bergdoll@gmail.com>"
+    ],
+    "repository": "https://github.com/Voultapher/self_cell",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt"
+    ]
+  },
+  {
+    "name": "serde",
+    "version": "1.0.228",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Erick Tryzelaar <erick.tryzelaar@gmail.com>",
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "repository": "https://github.com/serde-rs/serde",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "serde_core",
+    "version": "1.0.228",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Erick Tryzelaar <erick.tryzelaar@gmail.com>",
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "repository": "https://github.com/serde-rs/serde",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "serde_derive",
+    "version": "1.0.228",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Erick Tryzelaar <erick.tryzelaar@gmail.com>",
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "repository": "https://github.com/serde-rs/serde",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "serde_json",
+    "version": "1.0.150",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Erick Tryzelaar <erick.tryzelaar@gmail.com>",
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "repository": "https://github.com/serde-rs/json",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "sharded-slab",
+    "version": "0.1.7",
+    "license": "MIT",
+    "authors": [
+      "Eliza Weisman <eliza@buoyant.io>"
+    ],
+    "repository": "https://github.com/hawkw/sharded-slab",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "simd-adler32",
+    "version": "0.3.9",
+    "license": "MIT",
+    "authors": [
+      "Marvin Countryman <me@maar.vin>"
+    ],
+    "repository": "https://github.com/mcountryman/simd-adler32",
+    "notices": [
+      "NOTICE-0-LICENSE.md.txt"
+    ]
+  },
+  {
+    "name": "simple_asn1",
+    "version": "0.6.4",
+    "license": "ISC",
+    "authors": [
+      "Adam Wick <awick@uhsure.com>"
+    ],
+    "repository": "https://github.com/acw/simple_asn1",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "slab",
+    "version": "0.4.12",
+    "license": "MIT",
+    "authors": [
+      "Carl Lerche <me@carllerche.com>"
+    ],
+    "repository": "https://github.com/tokio-rs/slab",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "slotmap",
+    "version": "1.1.1",
+    "license": "Zlib",
+    "authors": [
+      "Orson Peters <orsonpeters@gmail.com>"
+    ],
+    "repository": "https://github.com/orlp/slotmap",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "smallvec",
+    "version": "1.15.2",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Servo Project Developers"
+    ],
+    "repository": "https://github.com/servo/rust-smallvec",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "smol_str",
+    "version": "0.3.6",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Aleksey Kladov <aleksey.kladov@gmail.com>",
+      "Lukas Wirth <lukastw97@gmail.com>"
+    ],
+    "repository": "https://github.com/rust-lang/rust-analyzer/tree/master/lib/smol_str",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "spin",
+    "version": "0.9.9",
+    "license": "MIT",
+    "authors": [
+      "Mathijs van de Nes <git@mathijs.vd-nes.nl>",
+      "John Ericson <git@JohnEricson.me>",
+      "Joshua Barretto <joshua.s.barretto@gmail.com>"
+    ],
+    "repository": "https://github.com/mvdnes/spin-rs.git",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "spirv",
+    "version": "0.3.0+sdk-1.3.268.0",
+    "license": "Apache-2.0",
+    "authors": [
+      "Lei Zhang <antiagainst@gmail.com>"
+    ],
+    "repository": "https://github.com/gfx-rs/rspirv",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-LICENSE.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "spirv",
+      "version": "0.3.0+sdk-1.3.268.0",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/gfx-rs/rspirv",
+      "revision": "e91a5debc10c395b36db7721dfff6326d697a1e2",
+      "path_in_vcs": "spirv"
+    },
+    "notice_sources": [
+      {
+        "path": "spirv-0.3.0+sdk-1.3.268.0/NOTICE-LICENSE.txt",
+        "source_url": "https://raw.githubusercontent.com/gfx-rs/rspirv/e91a5debc10c395b36db7721dfff6326d697a1e2/LICENSE",
+        "source_path": "LICENSE",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-LICENSE.txt"
+      }
+    ]
+  },
+  {
+    "name": "stable_deref_trait",
+    "version": "1.2.1",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Robert Grosse <n210241048576@gmail.com>"
+    ],
+    "repository": "https://github.com/storyyeller/stable_deref_trait",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "static_assertions",
+    "version": "1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Nikolai Vazquez"
+    ],
+    "repository": "https://github.com/nvzqz/static-assertions-rs",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "strength_reduce",
+    "version": "0.2.4",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Elliott Mahler <join.together@gmail.com>"
+    ],
+    "repository": "http://github.com/ejmahler/strength_reduce",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "swf",
+    "version": "0.2.2",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Ruffle LLC <ruffle@ruffle.rs>"
+    ],
+    "repository": "https://github.com/ruffle-rs/ruffle",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "symphonia",
+    "version": "0.5.5",
+    "license": "MPL-2.0",
+    "authors": [
+      "Philip Deljanov <philip.deljanov@gmail.com>"
+    ],
+    "repository": "https://github.com/pdeljanov/Symphonia",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-0-LICENSE.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "symphonia",
+      "version": "0.5.5",
+      "repository": "https://github.com/pdeljanov/Symphonia",
+      "revision": "6d533f26150953a882a6a111ebd13f0abf7129d5",
+      "path_in_vcs": "symphonia",
+      "license": "MPL-2.0"
+    },
+    "notice_sources": [
+      {
+        "path": "symphonia-0.5.5/NOTICE-0-LICENSE.txt",
+        "source_url": "https://raw.githubusercontent.com/pdeljanov/Symphonia/6d533f26150953a882a6a111ebd13f0abf7129d5/LICENSE",
+        "source_path": "LICENSE",
+        "sha256": "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-0-LICENSE.txt"
+      }
+    ]
+  },
+  {
+    "name": "symphonia-bundle-flac",
+    "version": "0.5.5",
+    "license": "MPL-2.0",
+    "authors": [
+      "Philip Deljanov <philip.deljanov@gmail.com>"
+    ],
+    "repository": "https://github.com/pdeljanov/Symphonia",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-0-LICENSE.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "symphonia-bundle-flac",
+      "version": "0.5.5",
+      "repository": "https://github.com/pdeljanov/Symphonia",
+      "revision": "6d533f26150953a882a6a111ebd13f0abf7129d5",
+      "path_in_vcs": "symphonia-bundle-flac",
+      "license": "MPL-2.0"
+    },
+    "notice_sources": [
+      {
+        "path": "symphonia-bundle-flac-0.5.5/NOTICE-0-LICENSE.txt",
+        "source_url": "https://raw.githubusercontent.com/pdeljanov/Symphonia/6d533f26150953a882a6a111ebd13f0abf7129d5/LICENSE",
+        "source_path": "LICENSE",
+        "sha256": "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-0-LICENSE.txt"
+      }
+    ]
+  },
+  {
+    "name": "symphonia-bundle-mp3",
+    "version": "0.5.5",
+    "license": "MPL-2.0",
+    "authors": [
+      "Philip Deljanov <philip.deljanov@gmail.com>"
+    ],
+    "repository": "https://github.com/pdeljanov/Symphonia",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-0-LICENSE.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "symphonia-bundle-mp3",
+      "version": "0.5.5",
+      "repository": "https://github.com/pdeljanov/Symphonia",
+      "revision": "6d533f26150953a882a6a111ebd13f0abf7129d5",
+      "path_in_vcs": "symphonia-bundle-mp3",
+      "license": "MPL-2.0"
+    },
+    "notice_sources": [
+      {
+        "path": "symphonia-bundle-mp3-0.5.5/NOTICE-0-LICENSE.txt",
+        "source_url": "https://raw.githubusercontent.com/pdeljanov/Symphonia/6d533f26150953a882a6a111ebd13f0abf7129d5/LICENSE",
+        "source_path": "LICENSE",
+        "sha256": "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-0-LICENSE.txt"
+      }
+    ]
+  },
+  {
+    "name": "symphonia-codec-aac",
+    "version": "0.5.5",
+    "license": "MPL-2.0",
+    "authors": [
+      "Philip Deljanov <philip.deljanov@gmail.com>",
+      "Kostya Shishkov <kostya.shiskov@gmail.com>"
+    ],
+    "repository": "https://github.com/pdeljanov/Symphonia",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-LICENSE.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "symphonia-codec-aac",
+      "version": "0.5.5",
+      "license": "MPL-2.0",
+      "repository": "https://github.com/pdeljanov/Symphonia",
+      "revision": "6d533f26150953a882a6a111ebd13f0abf7129d5",
+      "path_in_vcs": "symphonia-codec-aac"
+    },
+    "notice_sources": [
+      {
+        "path": "symphonia-codec-aac-0.5.5/NOTICE-LICENSE.txt",
+        "source_url": "https://raw.githubusercontent.com/pdeljanov/Symphonia/6d533f26150953a882a6a111ebd13f0abf7129d5/LICENSE",
+        "source_path": "LICENSE",
+        "sha256": "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-LICENSE.txt"
+      }
+    ]
+  },
+  {
+    "name": "symphonia-codec-adpcm",
+    "version": "0.5.5",
+    "license": "MPL-2.0",
+    "authors": [
+      "Philip Deljanov <philip.deljanov@gmail.com>",
+      "Johannes Hackel <geckoxx90@gmail.com>"
+    ],
+    "repository": "https://github.com/pdeljanov/Symphonia",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-LICENSE.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "symphonia-codec-adpcm",
+      "version": "0.5.5",
+      "license": "MPL-2.0",
+      "repository": "https://github.com/pdeljanov/Symphonia",
+      "revision": "6d533f26150953a882a6a111ebd13f0abf7129d5",
+      "path_in_vcs": "symphonia-codec-adpcm"
+    },
+    "notice_sources": [
+      {
+        "path": "symphonia-codec-adpcm-0.5.5/NOTICE-LICENSE.txt",
+        "source_url": "https://raw.githubusercontent.com/pdeljanov/Symphonia/6d533f26150953a882a6a111ebd13f0abf7129d5/LICENSE",
+        "source_path": "LICENSE",
+        "sha256": "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-LICENSE.txt"
+      }
+    ]
+  },
+  {
+    "name": "symphonia-codec-pcm",
+    "version": "0.5.5",
+    "license": "MPL-2.0",
+    "authors": [
+      "Philip Deljanov <philip.deljanov@gmail.com>"
+    ],
+    "repository": "https://github.com/pdeljanov/Symphonia",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-0-LICENSE.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "symphonia-codec-pcm",
+      "version": "0.5.5",
+      "repository": "https://github.com/pdeljanov/Symphonia",
+      "revision": "6d533f26150953a882a6a111ebd13f0abf7129d5",
+      "path_in_vcs": "symphonia-codec-pcm",
+      "license": "MPL-2.0"
+    },
+    "notice_sources": [
+      {
+        "path": "symphonia-codec-pcm-0.5.5/NOTICE-0-LICENSE.txt",
+        "source_url": "https://raw.githubusercontent.com/pdeljanov/Symphonia/6d533f26150953a882a6a111ebd13f0abf7129d5/LICENSE",
+        "source_path": "LICENSE",
+        "sha256": "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-0-LICENSE.txt"
+      }
+    ]
+  },
+  {
+    "name": "symphonia-codec-vorbis",
+    "version": "0.5.5",
+    "license": "MPL-2.0",
+    "authors": [
+      "Philip Deljanov <philip.deljanov@gmail.com>"
+    ],
+    "repository": "https://github.com/pdeljanov/Symphonia",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-0-LICENSE.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "symphonia-codec-vorbis",
+      "version": "0.5.5",
+      "repository": "https://github.com/pdeljanov/Symphonia",
+      "revision": "6d533f26150953a882a6a111ebd13f0abf7129d5",
+      "path_in_vcs": "symphonia-codec-vorbis",
+      "license": "MPL-2.0"
+    },
+    "notice_sources": [
+      {
+        "path": "symphonia-codec-vorbis-0.5.5/NOTICE-0-LICENSE.txt",
+        "source_url": "https://raw.githubusercontent.com/pdeljanov/Symphonia/6d533f26150953a882a6a111ebd13f0abf7129d5/LICENSE",
+        "source_path": "LICENSE",
+        "sha256": "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-0-LICENSE.txt"
+      }
+    ]
+  },
+  {
+    "name": "symphonia-core",
+    "version": "0.5.5",
+    "license": "MPL-2.0",
+    "authors": [
+      "Philip Deljanov <philip.deljanov@gmail.com>"
+    ],
+    "repository": "https://github.com/pdeljanov/Symphonia",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-0-LICENSE.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "symphonia-core",
+      "version": "0.5.5",
+      "repository": "https://github.com/pdeljanov/Symphonia",
+      "revision": "6d533f26150953a882a6a111ebd13f0abf7129d5",
+      "path_in_vcs": "symphonia-core",
+      "license": "MPL-2.0"
+    },
+    "notice_sources": [
+      {
+        "path": "symphonia-core-0.5.5/NOTICE-0-LICENSE.txt",
+        "source_url": "https://raw.githubusercontent.com/pdeljanov/Symphonia/6d533f26150953a882a6a111ebd13f0abf7129d5/LICENSE",
+        "source_path": "LICENSE",
+        "sha256": "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-0-LICENSE.txt"
+      }
+    ]
+  },
+  {
+    "name": "symphonia-format-mkv",
+    "version": "0.5.5",
+    "license": "MPL-2.0",
+    "authors": [
+      "Dariusz Niedoba <dariusz.niedoba@gmail.com>"
+    ],
+    "repository": "https://github.com/pdeljanov/Symphonia",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-LICENSE.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "symphonia-format-mkv",
+      "version": "0.5.5",
+      "license": "MPL-2.0",
+      "repository": "https://github.com/pdeljanov/Symphonia",
+      "revision": "6d533f26150953a882a6a111ebd13f0abf7129d5",
+      "path_in_vcs": "symphonia-format-mkv"
+    },
+    "notice_sources": [
+      {
+        "path": "symphonia-format-mkv-0.5.5/NOTICE-LICENSE.txt",
+        "source_url": "https://raw.githubusercontent.com/pdeljanov/Symphonia/6d533f26150953a882a6a111ebd13f0abf7129d5/LICENSE",
+        "source_path": "LICENSE",
+        "sha256": "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-LICENSE.txt"
+      }
+    ]
+  },
+  {
+    "name": "symphonia-format-ogg",
+    "version": "0.5.5",
+    "license": "MPL-2.0",
+    "authors": [
+      "Philip Deljanov <philip.deljanov@gmail.com>"
+    ],
+    "repository": "https://github.com/pdeljanov/Symphonia",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-0-LICENSE.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "symphonia-format-ogg",
+      "version": "0.5.5",
+      "repository": "https://github.com/pdeljanov/Symphonia",
+      "revision": "6d533f26150953a882a6a111ebd13f0abf7129d5",
+      "path_in_vcs": "symphonia-format-ogg",
+      "license": "MPL-2.0"
+    },
+    "notice_sources": [
+      {
+        "path": "symphonia-format-ogg-0.5.5/NOTICE-0-LICENSE.txt",
+        "source_url": "https://raw.githubusercontent.com/pdeljanov/Symphonia/6d533f26150953a882a6a111ebd13f0abf7129d5/LICENSE",
+        "source_path": "LICENSE",
+        "sha256": "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-0-LICENSE.txt"
+      }
+    ]
+  },
+  {
+    "name": "symphonia-format-riff",
+    "version": "0.5.5",
+    "license": "MPL-2.0",
+    "authors": [
+      "Philip Deljanov <philip.deljanov@gmail.com>",
+      "dedobbin <dedobbindedobbin@gmail.com>"
+    ],
+    "repository": "https://github.com/pdeljanov/Symphonia",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-0-LICENSE.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "symphonia-format-riff",
+      "version": "0.5.5",
+      "repository": "https://github.com/pdeljanov/Symphonia",
+      "revision": "6d533f26150953a882a6a111ebd13f0abf7129d5",
+      "path_in_vcs": "symphonia-format-riff",
+      "license": "MPL-2.0"
+    },
+    "notice_sources": [
+      {
+        "path": "symphonia-format-riff-0.5.5/NOTICE-0-LICENSE.txt",
+        "source_url": "https://raw.githubusercontent.com/pdeljanov/Symphonia/6d533f26150953a882a6a111ebd13f0abf7129d5/LICENSE",
+        "source_path": "LICENSE",
+        "sha256": "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-0-LICENSE.txt"
+      }
+    ]
+  },
+  {
+    "name": "symphonia-metadata",
+    "version": "0.5.5",
+    "license": "MPL-2.0",
+    "authors": [
+      "Philip Deljanov <philip.deljanov@gmail.com>"
+    ],
+    "repository": "https://github.com/pdeljanov/Symphonia",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-0-LICENSE.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "symphonia-metadata",
+      "version": "0.5.5",
+      "repository": "https://github.com/pdeljanov/Symphonia",
+      "revision": "6d533f26150953a882a6a111ebd13f0abf7129d5",
+      "path_in_vcs": "symphonia-metadata",
+      "license": "MPL-2.0"
+    },
+    "notice_sources": [
+      {
+        "path": "symphonia-metadata-0.5.5/NOTICE-0-LICENSE.txt",
+        "source_url": "https://raw.githubusercontent.com/pdeljanov/Symphonia/6d533f26150953a882a6a111ebd13f0abf7129d5/LICENSE",
+        "source_path": "LICENSE",
+        "sha256": "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-0-LICENSE.txt"
+      }
+    ]
+  },
+  {
+    "name": "symphonia-utils-xiph",
+    "version": "0.5.5",
+    "license": "MPL-2.0",
+    "authors": [
+      "Philip Deljanov <philip.deljanov@gmail.com>"
+    ],
+    "repository": "https://github.com/pdeljanov/Symphonia",
+    "notices": [
+      "NOTICE-pinned-0-NOTICE-0-LICENSE.txt"
+    ],
+    "pinned_notice_provenance": {
+      "name": "symphonia-utils-xiph",
+      "version": "0.5.5",
+      "repository": "https://github.com/pdeljanov/Symphonia",
+      "revision": "6d533f26150953a882a6a111ebd13f0abf7129d5",
+      "path_in_vcs": "symphonia-utils-xiph",
+      "license": "MPL-2.0"
+    },
+    "notice_sources": [
+      {
+        "path": "symphonia-utils-xiph-0.5.5/NOTICE-0-LICENSE.txt",
+        "source_url": "https://raw.githubusercontent.com/pdeljanov/Symphonia/6d533f26150953a882a6a111ebd13f0abf7129d5/LICENSE",
+        "source_path": "LICENSE",
+        "sha256": "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30",
+        "bundled_notice": "NOTICE-pinned-0-NOTICE-0-LICENSE.txt"
+      }
+    ]
+  },
+  {
+    "name": "syn",
+    "version": "2.0.118",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "repository": "https://github.com/dtolnay/syn",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "syn",
+    "version": "3.0.3",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "repository": "https://github.com/dtolnay/syn",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "synstructure",
+    "version": "0.13.2",
+    "license": "MIT",
+    "authors": [
+      "Nika Layzell <nika@thelayzells.com>"
+    ],
+    "repository": "https://github.com/mystor/synstructure",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "termcolor",
+    "version": "1.4.1",
+    "license": "Unlicense OR MIT",
+    "authors": [
+      "Andrew Gallant <jamslam@gmail.com>"
+    ],
+    "repository": "https://github.com/BurntSushi/termcolor",
+    "notices": [
+      "NOTICE-0-COPYING.txt",
+      "NOTICE-1-LICENSE-MIT.txt",
+      "NOTICE-2-UNLICENSE.txt"
+    ]
+  },
+  {
+    "name": "thiserror",
+    "version": "1.0.69",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "repository": "https://github.com/dtolnay/thiserror",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "thiserror",
+    "version": "2.0.18",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "repository": "https://github.com/dtolnay/thiserror",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "thiserror-impl",
+    "version": "1.0.69",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "repository": "https://github.com/dtolnay/thiserror",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "thiserror-impl",
+    "version": "2.0.18",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "repository": "https://github.com/dtolnay/thiserror",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "thread_local",
+    "version": "1.1.9",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Amanieu d'Antras <amanieu@gmail.com>"
+    ],
+    "repository": "https://github.com/Amanieu/thread_local-rs",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "tiff",
+    "version": "0.11.3",
+    "license": "MIT",
+    "authors": [
+      "The image-rs Developers"
+    ],
+    "repository": "https://github.com/image-rs/image-tiff",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "time",
+    "version": "0.3.55",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Jacob Pratt <open-source@jhpratt.dev>",
+      "Time contributors"
+    ],
+    "repository": "https://github.com/time-rs/time",
+    "notices": [
+      "NOTICE-0-LICENSE-Apache.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "time-core",
+    "version": "0.1.9",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Jacob Pratt <open-source@jhpratt.dev>",
+      "Time contributors"
+    ],
+    "repository": "https://github.com/time-rs/time",
+    "notices": [
+      "NOTICE-0-LICENSE-Apache.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "time-macros",
+    "version": "0.2.32",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Jacob Pratt <open-source@jhpratt.dev>",
+      "Time contributors"
+    ],
+    "repository": "https://github.com/time-rs/time",
+    "notices": [
+      "NOTICE-0-LICENSE-Apache.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "tinystr",
+    "version": "0.8.3",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "repository": "https://github.com/unicode-org/icu4x",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "tracing",
+    "version": "0.1.44",
+    "license": "MIT",
+    "authors": [
+      "Eliza Weisman <eliza@buoyant.io>",
+      "Tokio Contributors <team@tokio.rs>"
+    ],
+    "repository": "https://github.com/tokio-rs/tracing",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "tracing-attributes",
+    "version": "0.1.31",
+    "license": "MIT",
+    "authors": [
+      "Tokio Contributors <team@tokio.rs>",
+      "Eliza Weisman <eliza@buoyant.io>",
+      "David Barsky <dbarsky@amazon.com>"
+    ],
+    "repository": "https://github.com/tokio-rs/tracing",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "tracing-core",
+    "version": "0.1.36",
+    "license": "MIT",
+    "authors": [
+      "Tokio Contributors <team@tokio.rs>"
+    ],
+    "repository": "https://github.com/tokio-rs/tracing",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "tracing-log",
+    "version": "0.2.0",
+    "license": "MIT",
+    "authors": [
+      "Tokio Contributors <team@tokio.rs>"
+    ],
+    "repository": "https://github.com/tokio-rs/tracing",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "tracing-subscriber",
+    "version": "0.3.23",
+    "license": "MIT",
+    "authors": [
+      "Eliza Weisman <eliza@buoyant.io>",
+      "David Barsky <me@davidbarsky.com>",
+      "Tokio Contributors <team@tokio.rs>"
+    ],
+    "repository": "https://github.com/tokio-rs/tracing",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "transpose",
+    "version": "0.2.3",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Elliott Mahler <join.together@gmail.com>"
+    ],
+    "repository": "https://github.com/ejmahler/transpose",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "ttf-parser",
+    "version": "0.25.1",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Caleb Maclennan <caleb@alerque.com>",
+      "Laurenz Stampfl <laurenz.stampfl@gmail.com>",
+      "Yevhenii Reizner <razrfalcon@gmail.com>",
+      "\u062e\u0627\u0644\u062f \u062d\u0633\u0646\u064a (Khaled Hosny) <khaled@aliftype.com>"
+    ],
+    "repository": "https://github.com/harfbuzz/ttf-parser",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "type-map",
+    "version": "0.5.1",
+    "license": "MIT/Apache-2.0",
+    "authors": [
+      "Jacob Brown <kardeiz@gmail.com>"
+    ],
+    "repository": "https://github.com/kardeiz/type-map",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "unic-langid",
+    "version": "0.9.6",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Zibi Braniecki <gandalf@mozilla.com>"
+    ],
+    "repository": "https://github.com/zbraniecki/unic-locale",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "unic-langid-impl",
+    "version": "0.9.6",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Zibi Braniecki <gandalf@mozilla.com>"
+    ],
+    "repository": "https://github.com/zbraniecki/unic-locale",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "unic-langid-macros",
+    "version": "0.9.6",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Zibi Braniecki <gandalf@mozilla.com>"
+    ],
+    "repository": "https://github.com/zbraniecki/unic-locale",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "unic-langid-macros-impl",
+    "version": "0.9.6",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Zibi Braniecki <gandalf@mozilla.com>"
+    ],
+    "repository": "https://github.com/zbraniecki/unic-locale",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "unicode-ident",
+    "version": "1.0.24",
+    "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "repository": "https://github.com/dtolnay/unicode-ident",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt",
+      "NOTICE-2-LICENSE-UNICODE.txt"
+    ]
+  },
+  {
+    "name": "unicode-segmentation",
+    "version": "1.13.3",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "kwantam <kwantam@gmail.com>",
+      "Manish Goregaokar <manishsmail@gmail.com>"
+    ],
+    "repository": "https://github.com/unicode-rs/unicode-segmentation",
+    "notices": [
+      "NOTICE-0-COPYRIGHT.txt",
+      "NOTICE-1-LICENSE-APACHE.txt",
+      "NOTICE-2-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "unicode-width",
+    "version": "0.1.14",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "kwantam <kwantam@gmail.com>",
+      "Manish Goregaokar <manishsmail@gmail.com>"
+    ],
+    "repository": "https://github.com/unicode-rs/unicode-width",
+    "notices": [
+      "NOTICE-0-COPYRIGHT.txt",
+      "NOTICE-1-LICENSE-APACHE.txt",
+      "NOTICE-2-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "unicode-width",
+    "version": "0.2.2",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "kwantam <kwantam@gmail.com>",
+      "Manish Goregaokar <manishsmail@gmail.com>"
+    ],
+    "repository": "https://github.com/unicode-rs/unicode-width",
+    "notices": [
+      "NOTICE-0-COPYRIGHT.txt",
+      "NOTICE-1-LICENSE-APACHE.txt",
+      "NOTICE-2-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "unicode-xid",
+    "version": "0.2.6",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "erick.tryzelaar <erick.tryzelaar@gmail.com>",
+      "kwantam <kwantam@gmail.com>",
+      "Manish Goregaokar <manishsmail@gmail.com>"
+    ],
+    "repository": "https://github.com/unicode-rs/unicode-xid",
+    "notices": [
+      "NOTICE-0-COPYRIGHT.txt",
+      "NOTICE-1-LICENSE-APACHE.txt",
+      "NOTICE-2-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "url",
+    "version": "2.5.8",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The rust-url developers"
+    ],
+    "repository": "https://github.com/servo/rust-url",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "utf8_iter",
+    "version": "1.0.4",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Henri Sivonen <hsivonen@hsivonen.fi>"
+    ],
+    "repository": "https://github.com/hsivonen/utf8_iter",
+    "notices": [
+      "NOTICE-0-COPYRIGHT.txt",
+      "NOTICE-1-LICENSE-APACHE.txt",
+      "NOTICE-2-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "walkdir",
+    "version": "2.5.0",
+    "license": "Unlicense/MIT",
+    "authors": [
+      "Andrew Gallant <jamslam@gmail.com>"
+    ],
+    "repository": "https://github.com/BurntSushi/walkdir",
+    "notices": [
+      "NOTICE-0-COPYING.txt",
+      "NOTICE-1-LICENSE-MIT.txt",
+      "NOTICE-2-UNLICENSE.txt"
+    ]
+  },
+  {
+    "name": "weak-table",
+    "version": "0.3.2",
+    "license": "MIT",
+    "authors": [
+      "Jesse A. Tov <jesse.tov@gmail.com>"
+    ],
+    "repository": "https://github.com/tov/weak-table-rs",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "web-time",
+    "version": "1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "repository": "https://github.com/daxpedda/web-time",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "weezl",
+    "version": "0.1.12",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The image-rs Developers"
+    ],
+    "repository": "https://github.com/image-rs/weezl",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "wgpu",
+    "version": "0.19.4",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "gfx-rs developers"
+    ],
+    "repository": "https://github.com/gfx-rs/wgpu",
+    "notices": [
+      "NOTICE-0-LICENSE.APACHE.txt",
+      "NOTICE-1-LICENSE.MIT.txt"
+    ]
+  },
+  {
+    "name": "wgpu",
+    "version": "27.0.1",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "gfx-rs developers"
+    ],
+    "repository": "https://github.com/gfx-rs/wgpu",
+    "notices": [
+      "NOTICE-0-LICENSE.APACHE.txt",
+      "NOTICE-1-LICENSE.MIT.txt"
+    ]
+  },
+  {
+    "name": "wgpu-core",
+    "version": "0.19.4",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "gfx-rs developers"
+    ],
+    "repository": "https://github.com/gfx-rs/wgpu",
+    "notices": [
+      "NOTICE-0-LICENSE.APACHE.txt",
+      "NOTICE-1-LICENSE.MIT.txt"
+    ]
+  },
+  {
+    "name": "wgpu-core",
+    "version": "27.0.3",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "gfx-rs developers"
+    ],
+    "repository": "https://github.com/gfx-rs/wgpu",
+    "notices": [
+      "NOTICE-0-LICENSE.APACHE.txt",
+      "NOTICE-1-LICENSE.MIT.txt"
+    ]
+  },
+  {
+    "name": "wgpu-core-deps-apple",
+    "version": "27.0.0",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "gfx-rs developers"
+    ],
+    "repository": "https://github.com/gfx-rs/wgpu",
+    "notices": [
+      "NOTICE-0-LICENSE.APACHE.txt",
+      "NOTICE-1-LICENSE.MIT.txt"
+    ]
+  },
+  {
+    "name": "wgpu-hal",
+    "version": "0.19.5",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "gfx-rs developers"
+    ],
+    "repository": "https://github.com/gfx-rs/wgpu",
+    "notices": [
+      "NOTICE-0-LICENSE.APACHE.txt",
+      "NOTICE-1-LICENSE.MIT.txt"
+    ]
+  },
+  {
+    "name": "wgpu-hal",
+    "version": "27.0.4",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "gfx-rs developers"
+    ],
+    "repository": "https://github.com/gfx-rs/wgpu",
+    "notices": [
+      "NOTICE-0-LICENSE.APACHE.txt",
+      "NOTICE-1-LICENSE.MIT.txt"
+    ]
+  },
+  {
+    "name": "wgpu-types",
+    "version": "0.19.2",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "gfx-rs developers"
+    ],
+    "repository": "https://github.com/gfx-rs/wgpu",
+    "notices": [
+      "NOTICE-0-LICENSE.APACHE.txt",
+      "NOTICE-1-LICENSE.MIT.txt"
+    ]
+  },
+  {
+    "name": "wgpu-types",
+    "version": "27.0.1",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "gfx-rs developers"
+    ],
+    "repository": "https://github.com/gfx-rs/wgpu",
+    "notices": [
+      "NOTICE-0-LICENSE.APACHE.txt",
+      "NOTICE-1-LICENSE.MIT.txt"
+    ]
+  },
+  {
+    "name": "wide",
+    "version": "0.7.33",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "authors": [
+      "Lokathor <zefria@gmail.com>"
+    ],
+    "repository": "https://github.com/Lokathor/wide",
+    "notices": [
+      "NOTICE-0-LICENSE-ZLIB.md.txt"
+    ]
+  },
+  {
+    "name": "winit",
+    "version": "0.31.0-beta.3",
+    "license": "Apache-2.0",
+    "authors": [],
+    "repository": "https://github.com/rust-windowing/winit",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "winit-common",
+    "version": "0.31.0-beta.3",
+    "license": "Apache-2.0",
+    "authors": [],
+    "repository": "https://github.com/rust-windowing/winit",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "winit-core",
+    "version": "0.31.0-beta.3",
+    "license": "Apache-2.0",
+    "authors": [
+      "The winit contributors",
+      "Kirill Chibisov <contact@kchibisov.com>"
+    ],
+    "repository": "https://github.com/rust-windowing/winit",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "winit-uikit",
+    "version": "0.31.0-beta.3",
+    "license": "Apache-2.0",
+    "authors": [],
+    "repository": "https://github.com/rust-windowing/winit",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "writeable",
+    "version": "0.6.3",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "repository": "https://github.com/unicode-org/icu4x",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "x11-dl",
+    "version": "2.21.0",
+    "license": "MIT",
+    "authors": [
+      "daggerbot <daggerbot@gmail.com>",
+      "Erle Pereira <erle@erlepereira.com>",
+      "AltF02 <contact@altf2.dev>"
+    ],
+    "repository": "https://github.com/AltF02/x11-rs.git",
+    "notices": [
+      "NOTICE-0-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "xkbcommon-dl",
+    "version": "0.4.2",
+    "license": "MIT",
+    "authors": [
+      "Francesca Frangipane <francesca@comfysoft.net>"
+    ],
+    "repository": "https://github.com/rust-windowing/xkbcommon-dl",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "xkeysym",
+    "version": "0.2.1",
+    "license": "MIT OR Apache-2.0 OR Zlib",
+    "authors": [
+      "John Nunley <jtnunley01@gmail.com>"
+    ],
+    "repository": "https://github.com/notgull/xkeysym",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt",
+      "NOTICE-2-LICENSE-ZLIB.txt"
+    ]
+  },
+  {
+    "name": "yoke",
+    "version": "0.8.3",
+    "license": "Unicode-3.0",
+    "authors": [
+      "Manish Goregaokar <manishsmail@gmail.com>"
+    ],
+    "repository": "https://github.com/unicode-org/icu4x",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "yoke-derive",
+    "version": "0.8.2",
+    "license": "Unicode-3.0",
+    "authors": [
+      "Manish Goregaokar <manishsmail@gmail.com>"
+    ],
+    "repository": "https://github.com/unicode-org/icu4x",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "zerocopy",
+    "version": "0.8.52",
+    "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
+    "authors": [
+      "Joshua Liebow-Feeser <joshlf@google.com>",
+      "Jack Wrenn <jswrenn@amazon.com>"
+    ],
+    "repository": "https://github.com/google/zerocopy",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-BSD.txt",
+      "NOTICE-2-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "zerocopy-derive",
+    "version": "0.8.52",
+    "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
+    "authors": [
+      "Joshua Liebow-Feeser <joshlf@google.com>",
+      "Jack Wrenn <jswrenn@amazon.com>"
+    ],
+    "repository": "https://github.com/google/zerocopy",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-BSD.txt",
+      "NOTICE-2-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "zerofrom",
+    "version": "0.1.8",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "repository": "https://github.com/unicode-org/icu4x",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "zerofrom-derive",
+    "version": "0.1.7",
+    "license": "Unicode-3.0",
+    "authors": [
+      "Manish Goregaokar <manishsmail@gmail.com>"
+    ],
+    "repository": "https://github.com/unicode-org/icu4x",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "zerotrie",
+    "version": "0.2.4",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "repository": "https://github.com/unicode-org/icu4x",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "zerovec",
+    "version": "0.11.6",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "repository": "https://github.com/unicode-org/icu4x",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "zerovec-derive",
+    "version": "0.11.3",
+    "license": "Unicode-3.0",
+    "authors": [
+      "Manish Goregaokar <manishsmail@gmail.com>"
+    ],
+    "repository": "https://github.com/unicode-org/icu4x",
+    "notices": [
+      "NOTICE-0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "zmij",
+    "version": "1.0.21",
+    "license": "MIT",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "repository": "https://github.com/dtolnay/zmij",
+    "notices": [
+      "NOTICE-0-LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "zune-core",
+    "version": "0.5.1",
+    "license": "MIT OR Apache-2.0 OR Zlib",
+    "authors": [],
+    "repository": "https://github.com/etemesi254/zune-image",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt",
+      "NOTICE-2-LICENSE-ZLIB.txt"
+    ]
+  },
+  {
+    "name": "zune-jpeg",
+    "version": "0.5.15",
+    "license": "MIT OR Apache-2.0 OR Zlib",
+    "authors": [
+      "caleb <etemesicaleb@gmail.com>"
+    ],
+    "repository": "https://github.com/etemesi254/zune-image/tree/dev/crates/zune-jpeg",
+    "notices": [
+      "NOTICE-0-LICENSE-APACHE.txt",
+      "NOTICE-1-LICENSE-MIT.txt",
+      "NOTICE-2-LICENSE-ZLIB.txt"
+    ]
+  }
+]

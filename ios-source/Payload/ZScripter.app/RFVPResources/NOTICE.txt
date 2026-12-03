@@ -1,0 +1,7 @@
+rfvp
+Copyright xmoezzz and contributors
+https://github.com/xmoezzz/rfvp (revision 9f07adef2eb5d559777f9bf59a67b756875cb24f)
+
+Licensed under the Mozilla Public License 2.0. This copy is modified. Its
+source code, including the modifications, is available on request from
+support@zscripter.com.

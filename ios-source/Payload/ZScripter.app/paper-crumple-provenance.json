@@ -1,0 +1,13 @@
+{
+  "source": "https://github.com/item-develop/paper-crumple-demo",
+  "author": "Toi Nagasawa / ITEM Inc.",
+  "license": "MIT",
+  "points": 3500,
+  "frames": 50,
+  "triangleVertices": 20286,
+  "maxAdjacentFrameMotion": 0.07110223174095154,
+  "inputSHA256": {
+    "vertex_animation_textures1_mesh.fbx": "1f8882cb799ec3c2788d4f65e99521ca3acd69d3a4cc1903b22bd19250e721a1",
+    "vertex_animation_textures1_pos.exr": "88ea8f26c5f6b261d0f21a8703243d4d0d6599091ecec35b7c4f417c965aaff8"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "core": {
+    "url": "https://github.com/Alphaly2K/art3m1s-core",
+    "commit": "ad90a62cb192b119b7cf8589aa7f87a94bd747c8"
+  },
+  "asb_decrypt": {
+    "url": "https://github.com/Alphaly2K/asb-decrypt",
+    "commit": "824663bd41388ee701ee10348a069005f4b72a1d"
+  },
+  "host_reference": {
+    "url": "https://github.com/Alphaly2K/art3m1s",
+    "commit": "2234686b9ccde9a4d6721ff0bfe8cf5364472bf7"
+  },
+  "excluded_adapters": [
+    "rfvp",
+    "krkr",
+    "siglus"
+  ],
+  "features": [
+    "metal-backend",
+    "ffmpeg"
+  ],
+  "rust": "1.98.1",
+  "ios_floor": "15.0",
+  "upstream_file_receipt": "provenance/upstream-files.json",
+  "psv_reference": {
+    "host_url": "https://github.com/DeQxJ00/Art3m1sPSV",
+    "host_commit": "5906ea6eaf5cda56a5e154aaf4a13de32a422da4",
+    "core_url": "https://github.com/DeQxJ00/art3m1s-core-psv",
+    "core_commit": "f1e18fe122d1a3191e7efc4c78c28f0c2dc229db",
+    "review": "compatibility/psv-review.txt",
+    "integrated_portable_commits": [
+      "d84d102e2b17a75063e4552840d378eba01e2538",
+      "3591d48c933465624dc83da48715b91507cda814",
+      "b7750c839397b90c29f408f682432ba7fe7a757d",
+      "ca079db6fd05a08b4c8b48811ca86ef99e140025",
+      "d81fa9f3cc0c98e10157d2d3c29b5e8d88d76ae9",
+      "a1af7becf051abd0ae7636816740749e0e7e85eb",
+      "896441fd72880c5956ef5422a73e2a619fda499f"
+    ]
+  }
+}

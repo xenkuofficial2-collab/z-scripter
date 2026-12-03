@@ -1,0 +1,27 @@
+Wine Tahoma, unchanged regular font
+
+Copyright (c) 2004 Larry Snyder. Based on Bitstream Vera Sans,
+Copyright (c) 2003 Bitstream, Inc. The font was renamed by its author
+in accordance with that font license. Do not contact Bitstream about it.
+
+Wine distributes this font under LGPL version 2.1 or, at your option, any
+later version. See COPYING.LIB for the full license and LICENSE for the
+upstream Wine notice. The full corresponding Tahoma font source (tahoma.sfd)
+and the original FontForge generator (genttf.ff) are included unchanged.
+
+Source: official Wine mirror, commit
+1dbc94083d1b508c3708c857b1715f9d379aa78a (wine-11.5).
+https://github.com/wine-mirror/wine/tree/1dbc94083d1b508c3708c857b1715f9d379aa78a/fonts
+
+The bundled TTF is the exact tracked upstream binary, not a font copied
+from a user installation. Its SHA-256 is
+90f1abad4da0ce03da5d2277ee75a9600ce812d37c90eab76e0838ffa7937e55.
+To generate a TTF from the corresponding source with FontForge, run:
+  fontforge -script genttf.ff tahoma.sfd tahoma-generated.ttf
+This command is source reproduction guidance; bit-for-bit identity of
+locally regenerated output is not asserted. The original Makefile.in is
+retained as the upstream source inventory, including unrelated font names.
+
+This named fallback is used only when the game supplies no Tahoma family
+and no custom font is forced. It does not replace the anonymous fallback,
+change Font.default_name/size, or change pixel-height/hinting policy.

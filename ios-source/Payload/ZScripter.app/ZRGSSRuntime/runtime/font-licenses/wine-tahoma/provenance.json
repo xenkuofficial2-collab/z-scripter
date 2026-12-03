@@ -1,0 +1,36 @@
+{
+  "upstream": "https://gitlab.winehq.org/wine/wine.git",
+  "mirror": "https://github.com/wine-mirror/wine",
+  "tag": "wine-11.5",
+  "commit": "1dbc94083d1b508c3708c857b1715f9d379aa78a",
+  "license": "LGPL-2.1-or-later",
+  "unchanged": true,
+  "files": {
+    "tahoma.ttf": {
+      "upstream_path": "fonts/tahoma.ttf",
+      "sha256": "90f1abad4da0ce03da5d2277ee75a9600ce812d37c90eab76e0838ffa7937e55"
+    },
+    "tahoma.sfd": {
+      "upstream_path": "fonts/tahoma.sfd",
+      "sha256": "0c1a3182a3a6b3d444113421121cbacf87322111aff245ee616109bd47479710"
+    },
+    "genttf.ff": {
+      "upstream_path": "fonts/genttf.ff",
+      "sha256": "9c5b09bf5d92f3e5b36d82707fd127125ab441901cd858f9518753e75067a2da"
+    },
+    "Makefile.in": {
+      "upstream_path": "fonts/Makefile.in",
+      "sha256": "ce150f8f4b070c1855ed850ff918e6685be84b0279af5718e3922c7de09bfac2"
+    },
+    "COPYING.LIB": {
+      "upstream_path": "COPYING.LIB",
+      "sha256": "e237fa56668030e928551ddd60f05df5fe957f75eab874bbd017e085ed722e7c"
+    },
+    "LICENSE": {
+      "upstream_path": "LICENSE",
+      "sha256": "ae025f125a5d639f0f7abe5146efa1e3d7453cc10b744b2910806fa3f46626ef"
+    }
+  },
+  "notices": "NOTICE.txt",
+  "fontforge_rebuild_bit_identity_claim": false
+}

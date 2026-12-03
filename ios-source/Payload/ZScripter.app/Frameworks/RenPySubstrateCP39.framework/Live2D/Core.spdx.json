@@ -1,0 +1,53 @@
+{
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "creationInfo": {
+    "created": "2026-09-05T00:00:00Z",
+    "creators": [
+      "Tool: ZScripter-renpy_live2d_sdk"
+    ]
+  },
+  "dataLicense": "CC0-1.0",
+  "documentDescribes": [
+    "SPDXRef-Live2D-Cubism-Core"
+  ],
+  "documentNamespace": "https://sbom.zscripter.app/renpy/live2d/d9b77e508cb6178d940f2ca6618127fb1dd82cb844625c557c5a682d22a3c29b",
+  "hasExtractedLicensingInfos": [
+    {
+      "extractedText": "## Live2D Proprietary Software License\n\nLive2D Cubism Core is available under Live2D Proprietary Software License.\n\n* [Live2D Proprietary Software License Agreement](https://www.live2d.com/eula/live2d-proprietary-software-license-agreement_en.html)\n* [Live2D Proprietary Software \u4f7f\u7528\u8a31\u8afe\u5951\u7d04\u66f8](https://www.live2d.com/eula/live2d-proprietary-software-license-agreement_jp.html)\n* [Live2D Proprietary Software \u4f7f\u7528\u6388\u6743\u534f\u8bae](https://www.live2d.com/eula/live2d-proprietary-software-license-agreement_cn.html)\n",
+      "licenseId": "LicenseRef-Live2D-Proprietary",
+      "name": "Live2D Proprietary Software License",
+      "seeAlsos": [
+        "https://www.live2d.com/eula/live2d-proprietary-software-license-agreement_en.html"
+      ]
+    }
+  ],
+  "name": "ZScripter-Live2D-Cubism-Core",
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-Live2D-Cubism-Core",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7ff3a4bbc19c0a8728965aa522ab77eb11b252916453e68a8a78d3b71188bb12"
+        }
+      ],
+      "comment": "SDK 5-r.5; SDK lock SHA-256: d9b77e508cb6178d940f2ca6618127fb1dd82cb844625c557c5a682d22a3c29b",
+      "copyrightText": "Copyright(c) Live2D Inc. All rights reserved.",
+      "downloadLocation": "https://cubism.live2d.com/sdk-native/bin/CubismSdkForNative-5-r.5.zip",
+      "filesAnalyzed": false,
+      "licenseConcluded": "LicenseRef-Live2D-Proprietary",
+      "licenseDeclared": "LicenseRef-Live2D-Proprietary",
+      "name": "Live2D Cubism Core",
+      "supplier": "Organization: Live2D Inc.",
+      "versionInfo": "6.0.1"
+    }
+  ],
+  "relationships": [
+    {
+      "relatedSpdxElement": "SPDXRef-Live2D-Cubism-Core",
+      "relationshipType": "DESCRIBES",
+      "spdxElementId": "SPDXRef-DOCUMENT"
+    }
+  ],
+  "spdxVersion": "SPDX-2.3"
+}

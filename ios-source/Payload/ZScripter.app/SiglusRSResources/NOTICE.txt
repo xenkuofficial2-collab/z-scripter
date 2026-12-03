@@ -1,0 +1,83 @@
+ZScripter SiglusRS iOS host integration
+
+This application includes siglus_rs by xmoezzz and contributors, pinned at
+5f358ef1360b0439e92aed2b749e8f25d8721954:
+https://github.com/xmoezzz/siglus_rs
+
+siglus_rs and this integration are distributed under the Mozilla Public
+License 2.0. Reviewed platform modifications are in
+engines/siglus-rs/patches/ios-host-platform.patch,
+engines/siglus-rs/patches/runtime-startup-compatibility.patch, and
+engines/siglus-rs/patches/runtime-text-patches.patch in ZScripter's source.
+No original commercial game program or game data is included.
+The dependency sources, Cargo.lock and upstream license files accompany the
+reproducible external source closure described by docs/building.md.
+
+RealLive command compatibility additions and synthetic regression fixtures are
+maintained in patches/runtime-zzzzz-command-parity.patch. The independently
+written Rust additions use command identities, numeric interpreter protocol
+data and behavioral contracts documented by ZRealLive's source audits. The
+Zig audit helper executes ZRealLive's existing ownership predicates for tooling;
+it is not linked into siglus_rs or the iOS host.
+
+Read-only route diagnostics and corpus-discovered graphics argument fixes are
+maintained in patches/runtime-zzzzzz-route-diagnostics.patch and
+patches/runtime-zzzzzzz-route-fixes.patch. Synthetic regressions contain no
+commercial scenario text or game resources. Native missing-PCM playback
+semantics and behavioral regressions are maintained in
+patches/runtime-zzzzzzzz-pcm-missing.patch, using the native contracts
+recorded in ZRealLive's Tomoyo main-route audit.
+Empty string-bank graphics operands retain prepared DC1 and the background
+identity under the native contracts documented in ZRealLive's grp module;
+the implementation and synthetic regressions are maintained in
+patches/runtime-zzzzzzzzz-empty-grp.patch. Literal empty GRP filenames and genuine
+missing resources retain their error behavior.
+
+The text patch compatibility implementation uses protocol and release facts
+documented in ZRealLive's Bokuten game_sc.dll and Russian rlBabel audits.
+Patch dictionaries, translated scripts, and game artwork are read from the
+user's installation and are not distributed here. Windows patch DLLs are
+neither executed nor distributed. AES and SHA-256 are provided by RustCrypto;
+their dependency notices are staged with the compiled dependency graph.
+
+Additional full-route native behavior fixes and synthetic regressions are
+maintained in patches/runtime-zzzzzzzzzz-full-route-native.patch. Their IDA
+function evidence and version-scoped policy are documented in
+FULL_ROUTE_NATIVE_FIXES.md. Original executables and decompilations are not
+included in this integration.
+
+Additional-route validation found null string-bank sources and empty compositor
+filenames in grpMulti ending sequences. The native dispatcher skips those
+loads while retaining prepared DC1; named missing resources remain errors.
+The implementation and synthetic regressions are maintained in
+patches/runtime-zzzzzzzzzzz-additional-route-native.patch.
+
+Clannad dialogue and selection font/layout compatibility is maintained in
+patches/runtime-zzzzzzzzzzzz-clannad-text-native.patch. Configured system font
+names share rasterization and layout metrics; fixed-width Latin replacement
+glyphs fit the native cell. Regular selections fit visible content and honor
+the independent native SELCOM_SETPOS axes. Synthetic fixtures contain no game
+assets; retained private native evidence documents the behavior.
+Apple system fallback fonts share CoreText rasterization and metrics across
+scripts. Manual graphics retain the scene while dialogue, selection windows
+and their animations continue to update as independent overlays.
+
+Western RLdev transport and native width conversions are maintained in
+patches/runtime-zzzzzzzzzzzzz-western-width-native.patch. Native DBCS string
+framing remains independent of Western character conversion, including
+encoded ellipses, accents and italic pages. Native width operands preserve
+Shift-JIS punctuation before converting it. Private IDA evidence from the
+installed RealLive and rlBabel binaries documents the protocol facts; no
+DLL, executable, decompilation or commercial script is redistributed.
+
+Native missing-BGM behavior is maintained in
+patches/runtime-zzzzzzzzzzzzzz-missing-bgm-native.patch. An unresolved music
+alias/file stops the current BGM and returns without an interpreter error;
+PCM channels remain active and actual decoder failures remain errors.
+
+ZScripter prepared and live translation for RealLive is maintained in
+patches/zzzzzzzzzzzzzzz-reallive-live-translation.patch. A prepared SEEN.TXT
+replaces the game's archive; its plain cp1252 scenarios are distinct from
+native Western framing. Live text units wait for, then replay, host-supplied
+fragments; selection options take host-supplied text. The protocol follows
+ZRealLive's live translation; no translated script is redistributed.

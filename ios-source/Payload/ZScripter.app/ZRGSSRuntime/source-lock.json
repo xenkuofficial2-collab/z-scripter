@@ -1,0 +1,23 @@
+{
+  "applicationSourceCommit": "25c092a513ed01ecd77bd3ce2aa0b228fa9b18d5",
+  "frameworkMode": "source",
+  "closureProfile": "full",
+  "sourceTree": "ZScripter/engines/rgss",
+  "frameworkSourceCommit": "25c092a513ed01ecd77bd3ce2aa0b228fa9b18d5",
+  "frameworkSourceDirty": false,
+  "dependencyClosureSHA256": "787b9fbebd300fce057f9dca6efe42e49eebe9690ccaebe8819e2c6eb597f66c",
+  "metalANGLEBackend": {
+    "inputSHA256": "68aa67b1f3207fd4838a52f64f97be513507ae948f292962bf883ad81b7d05eb",
+    "inputBytes": 9710432,
+    "variant": "zrgss-noncontracted-geometry-v1",
+    "provenanceManifestSHA256": "4cdeed6d3043b6961eba694073547a28f2381e1cb6294c6dbdd900988526c97b",
+    "provenanceManifestSelfSHA256": "b04a7905cc461f34b1aaa4a3713d3473805d6d0634b8ebde0d5f9157b8cd1473",
+    "canonicalCompileLockSHA256": "3acec0933ff09a28f4079d833a23c20742e8d920856bd3240630957aed580955",
+    "runtimeVariant": {
+      "id": "zrgss-noncontracted-geometry-v1",
+      "lockPath": "engines/rgss/bridge/third_party/metalangle/runtime-variant.lock.json",
+      "lockSHA256": "2e55f0fcbbcaba9fef687e0fd28d6ce1d972010ed7b09f8d3de3cf83a8e158ce",
+      "baseManifestSHA256": "cdd8941baec72508a6b5562ab103d01237382146f4a652fe481c2389bf75cf9d"
+    }
+  }
+}
