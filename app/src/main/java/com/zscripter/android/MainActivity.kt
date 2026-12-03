@@ -13,6 +13,7 @@ import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import com.zscripter.android.engine.DocumentedEngineCatalog
 import com.zscripter.android.engine.EngineDetector
 import com.zscripter.android.library.GameLibraryStore
 import com.zscripter.android.library.SafDirectoryScanner
@@ -73,7 +74,7 @@ class MainActivity : Activity() {
         }
 
         val runtimeStatus = TextView(this).apply {
-            text = "Game runtimes: integration in progress"
+            text = "${DocumentedEngineCatalog.all.size} engine families inventoried · Android runtimes not integrated"
             textSize = 14f
             gravity = Gravity.CENTER
             setPadding(0, 8, 0, 16)
