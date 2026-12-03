@@ -128,7 +128,7 @@ class SafDirectoryScanner(
             for (child in children) {
                 if (paths.size >= maxDocuments) break
                 val safeName = child.displayName
-                    .replace('\\\\', '/')
+                    .replace('\\', '/')
                     .substringAfterLast('/')
                     .takeIf { it.isNotBlank() && it != "." && it != ".." }
                     ?: continue
