@@ -45,6 +45,7 @@ class WebGameActivity : Activity() {
             return
         }
 
+        val gameHost = "game-${java.util.UUID.nameUUIDFromBytes(root.path.toByteArray()).toString().replace("-", "")}.$LOCAL_HOST"
         window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         val view = WebView(this)
         webView = view
@@ -60,10 +61,10 @@ class WebGameActivity : Activity() {
             javaScriptCanOpenWindowsAutomatically = false
             setSupportMultipleWindows(false)
         }
-        view.webViewClient = LocalGameWebViewClient(root, startPage)
+        view.webViewClient = LocalGameWebViewClient(root, startPage, gameHost)
         view.setBackgroundColor(android.graphics.Color.BLACK)
         setContentView(view)
-        view.loadUrl(localUrl(startPage))
+        view.loadUrl(localUrl(startPage, gameHost))
     }
 
     override fun onPause() {
@@ -117,21 +118,22 @@ class WebGameActivity : Activity() {
         return candidates.firstOrNull { File(root, it).isFile }
     }
 
-    private fun localUrl(relativePath: String): String {
+    private fun localUrl(relativePath: String, gameHost: String): String {
         val encoded = relativePath.split('/').joinToString("/") { Uri.encode(it) }
-        return "$LOCAL_ORIGIN/$encoded"
+        return "https://$gameHost/$encoded"
     }
 
     private inner class LocalGameWebViewClient(
         private val gameRoot: File,
-        private val startPage: String
+        private val startPage: String,
+        private val gameHost: String
     ) : WebViewClient() {
         override fun shouldOverrideUrlLoading(
             view: WebView?,
             request: WebResourceRequest?
         ): Boolean {
             val uri = request?.url ?: return true
-            return uri.scheme != "https" || uri.host != LOCAL_HOST
+            return uri.scheme != "https" || uri.host != gameHost
         }
 
         override fun shouldInterceptRequest(
@@ -139,7 +141,7 @@ class WebGameActivity : Activity() {
             request: WebResourceRequest?
         ): WebResourceResponse {
             val uri = request?.url
-            if (uri == null || uri.scheme != "https" || uri.host != LOCAL_HOST) {
+            if (uri == null || uri.scheme != "https" || uri.host != gameHost) {
                 return blockedResponse(403, "External network requests are disabled.")
             }
 
@@ -212,6 +214,5 @@ class WebGameActivity : Activity() {
     companion object {
         const val EXTRA_GAME_ROOT = "com.zscripter.android.extra.GAME_ROOT"
         private const val LOCAL_HOST = "zscripter.local"
-        private const val LOCAL_ORIGIN = "https://$LOCAL_HOST"
     }
 }
