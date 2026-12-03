@@ -319,13 +319,15 @@ class MainActivity : Activity() {
                     isLaunchableWebGame(it.directory, it.matches)
                 }?.directory
 
-                Triple(rootEntries, resolvedExternal, importedCandidates, launchableImported)
+                Triple(rootEntries, resolvedExternal, importedCandidates to launchableImported)
             }
 
             mainHandler.post {
                 if (isFinishing || isDestroyed) return@post
                 refreshButton.isEnabled = true
-                result.onSuccess { (entries, externalCandidates, importedCandidates, launchableImported) ->
+                result.onSuccess { (entries, externalCandidates, importedData) ->
+                    val importedCandidates = importedData.first
+                    val launchableImported = importedData.second
                     importedGameToLaunch = launchableImported
                     val canLaunchWeb = launchableImported != null
                     launchImportedButton.visibility = if (canLaunchWeb) View.VISIBLE else View.GONE
