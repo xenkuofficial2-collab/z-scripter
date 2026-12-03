@@ -87,14 +87,8 @@ class SafDirectoryScanner(
         )
     }
 
-    private fun queryChildren(uri: Uri, projection: Array<String>): Cursor? {
-        return try {
-            contentResolver.query(uri, projection, null, null, null)
-        } catch (unsupportedSortOrQuery: IllegalArgumentException) {
-            // Some document providers reject otherwise valid query arguments.
-            contentResolver.query(uri, projection, null, null, null)
-        }
-    }
+    private fun queryChildren(uri: Uri, projection: Array<String>): Cursor? =
+        contentResolver.query(uri, projection, null, null, null)
 
     companion object {
         const val DEFAULT_MAX_ENTRIES = 500
