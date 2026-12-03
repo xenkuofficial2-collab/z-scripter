@@ -215,47 +215,56 @@ class MainActivity : Activity() {
 
     private fun refreshFolderStatus() {
         val saved = libraryStore.getGamesTree()
-        folderStatus.text = if (saved == null) {
-            "No games folder selected yet."
-        } else {
-            "Games folder connected"
+        val importedCount = File(filesDir, "games").listFiles()?.count { it.isDirectory } ?: 0
+        folderStatus.text = when {
+            saved != null && importedCount > 0 -> "Games folder connected · $importedCount ZIP imports stored"
+            saved != null -> "Games folder connected"
+            importedCount > 0 -> "$importedCount ZIP imports stored privately"
+            else -> "No games folder selected yet."
         }
     }
 
     private fun refreshLibrary() {
         val treeUri = libraryStore.getGamesTree()
-        if (treeUri == null) {
-            entriesView.text = "Choose a games folder to see its contents."
+        val importedRoot = File(filesDir, "games")
+        val hasImportedGames = importedRoot.listFiles()?.any { it.isDirectory } == true
+
+        if (treeUri == null && !hasImportedGames) {
+            entriesView.text = "Choose a games folder or import a ZIP game to begin."
             refreshButton.isEnabled = false
             return
         }
 
         refreshButton.isEnabled = false
-        entriesView.text = "Scanning selected folder…"
+        entriesView.text = "Scanning library…"
         ioExecutor.execute {
             val result = runCatching {
-                val rootEntries = scanner.listChildren(treeUri)
-                val candidates = rootEntries.asSequence()
-                    .filter { it.isDirectory }
-                    .take(MAX_GAME_CANDIDATES)
-                    .mapNotNull { folder ->
-                        val documentId = DocumentsContract.getDocumentId(folder.uri)
-                        val paths = scanner.scanRelativePaths(
-                            treeUri,
-                            documentId,
-                            maxDepth = 3,
-                            maxDocuments = MAX_DOCUMENTS_PER_GAME
-                        )
-                        val matches = EngineDetector.detect(paths)
-                        if (matches.isEmpty()) null else folder.displayName to matches
-                    }
-                    .toList()
+                val rootEntries = if (treeUri != null) scanner.listChildren(treeUri) else emptyList()
+                val externalCandidates = if (treeUri != null) {
+                    rootEntries.asSequence()
+                        .filter { it.isDirectory }
+                        .take(MAX_GAME_CANDIDATES)
+                        .mapNotNull { folder ->
+                            val documentId = DocumentsContract.getDocumentId(folder.uri)
+                            val paths = scanner.scanRelativePaths(
+                                treeUri,
+                                documentId,
+                                maxDepth = 3,
+                                maxDocuments = MAX_DOCUMENTS_PER_GAME
+                            )
+                            val matches = EngineDetector.detect(paths)
+                            if (matches.isEmpty()) null else "Folder: ${folder.displayName}" to matches
+                        }
+                        .toList()
+                } else {
+                    emptyList()
+                }
 
                 // If the user selected a single game folder instead of a library
                 // parent, inspect that folder only when no child game was found.
-                val resolvedCandidates = if (candidates.isNotEmpty() ||
+                val resolvedExternal = if (treeUri == null || externalCandidates.isNotEmpty() ||
                     rootEntries.none { it.isDirectory }) {
-                    candidates
+                    externalCandidates
                 } else {
                     val rootPaths = scanner.scanRelativePaths(
                         treeUri,
@@ -266,32 +275,61 @@ class MainActivity : Activity() {
                     if (rootMatches.isEmpty()) emptyList()
                     else listOf("Selected folder" to rootMatches)
                 }
-                rootEntries to resolvedCandidates
+
+                val importedCandidates = importedRoot.listFiles()
+                    ?.asSequence()
+                    ?.filter { it.isDirectory }
+                    ?.take(MAX_GAME_CANDIDATES)
+                    ?.map { directory ->
+                        val paths = directory.walkTopDown()
+                            .maxDepth(4)
+                            .take(MAX_DOCUMENTS_PER_GAME)
+                            .map { file ->
+                                file.relativeTo(directory).invariantSeparatorsPath
+                            }
+                            .filter { it.isNotBlank() }
+                            .toList()
+                        "Imported: ${directory.name}" to EngineDetector.detect(paths)
+                    }
+                    ?.toList()
+                    ?: emptyList()
+
+                Triple(rootEntries, resolvedExternal, importedCandidates)
             }
+
             mainHandler.post {
                 if (isFinishing || isDestroyed) return@post
                 refreshButton.isEnabled = true
-                result.onSuccess { (entries, candidates) ->
+                result.onSuccess { (entries, externalCandidates, importedCandidates) ->
+                    val candidates = externalCandidates + importedCandidates
                     val gameSummary = if (candidates.isEmpty()) {
                         "No known engine signature found yet. This does not mean the game is unsupported."
                     } else {
                         candidates.joinToString("\n\n") { (gameName, matches) ->
-                            val engineLines = matches.joinToString("\n") { match ->
-                                val review = if (match.confidence == EngineDetection.Confidence.REVIEW) {
-                                    " · needs review"
-                                } else ""
-                                "  • ${match.displayName}$review"
+                            val engineLines = if (matches.isEmpty()) {
+                                "  Engine not identified"
+                            } else {
+                                matches.joinToString("\n") { match ->
+                                    val review = if (match.confidence == EngineDetection.Confidence.REVIEW) {
+                                        " · needs review"
+                                    } else ""
+                                    "  • ${match.displayName}$review"
+                                }
                             }
                             "$gameName\n$engineLines\n  Runtime: not integrated yet"
                         }
                     }
-                    val fileSummary = entries.take(120).joinToString("\n") { entry ->
-                        val kind = if (entry.isDirectory) "Folder" else "File"
-                        val size = entry.sizeBytes?.let { " · ${formatBytes(it)}" }.orEmpty()
-                        "$kind · ${entry.displayName}$size"
+                    val fileSummary = if (treeUri == null) {
+                        "No external games folder selected."
+                    } else {
+                        entries.take(120).joinToString("\n") { entry ->
+                            val kind = if (entry.isDirectory) "Folder" else "File"
+                            val size = entry.sizeBytes?.let { " · ${formatBytes(it)}" }.orEmpty()
+                            "$kind · ${entry.displayName}$size"
+                        }
                     }
                     entriesView.text = buildString {
-                        append("GAME DETECTION\n")
+                        append("GAME LIBRARY · ${candidates.size} detected/imported folders\n")
                         append(gameSummary)
                         append("\n\nFOLDER CONTENTS\n")
                         append(if (fileSummary.isBlank()) "No visible items." else fileSummary)
@@ -300,12 +338,13 @@ class MainActivity : Activity() {
                             append("\n\nListing reached the ${entries.size}-item scan limit.")
                         }
                     }
+                    refreshFolderStatus()
                 }.onFailure { error ->
                     if (error is SecurityException) {
                         libraryStore.clearGamesTree()
                         folderStatus.text = "Folder permission expired. Choose the folder again."
                     }
-                    entriesView.text = "Could not read this folder: ${error.localizedMessage ?: "access failed"}"
+                    entriesView.text = "Could not read this library: ${error.localizedMessage ?: "access failed"}"
                 }
             }
         }
