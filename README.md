@@ -9,13 +9,16 @@ The Android foundation is in progress. The current preview includes:
 - User-selected games folder using Android's Storage Access Framework.
 - Persisted folder permission.
 - Background folder scan and a basic file/folder listing.
-- A runtime-neutral engine contract and evidence-based registry scaffold for independent game-engine backends.
+- Bounded recursive metadata inspection of selected game folders.
+- Early signature-based detection for documented engine families.
+- A 45-family engine inventory extracted from the original iOS bundle.
+- A runtime-neutral engine contract and registry scaffold for independent game-engine backends.
 
-This is not yet a functional game player. No game runtime is currently integrated, and the exact inventory of the original app's 20+ supported engines is still being audited. Do not treat file-extension recognition as proof of engine support.
+This is not yet a functional game player. No game runtime is currently integrated. The original iOS bundle documents 45 engine families; the Android port has catalogued them, but none are verified as playable yet. Do not treat file-extension recognition as proof of engine support.
 
 The goal is a faithful Android port of the original app's workflows and engine support, not a Ren'Py-only launcher.
 
-See [docs/ANDROID_PORT_PLAN.md](docs/ANDROID_PORT_PLAN.md) for the bundle audit, architecture, parity requirements, and blockers. See [docs/ANDROID_PORT_STATUS.md](docs/ANDROID_PORT_STATUS.md) for implementation and verification status.
+See [docs/IOS_BUNDLE_AUDIT.md](docs/IOS_BUNDLE_AUDIT.md) for the extracted IPA inventory and engine framework map. See [docs/ANDROID_PORT_PLAN.md](docs/ANDROID_PORT_PLAN.md) for architecture and parity requirements, and [docs/ANDROID_PORT_STATUS.md](docs/ANDROID_PORT_STATUS.md) for implementation and verification status.
 
 ## Build requirements
 
