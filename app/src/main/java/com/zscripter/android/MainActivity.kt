@@ -501,7 +501,9 @@ class MainActivity : Activity() {
         val hasImportedGames = importedRoot.listFiles()?.any { it.isDirectory } == true
 
         if (treeUri == null && !hasImportedGames) {
-            entriesView.text = "Choose a games folder or import a ZIP game to begin."
+            renderImportedGames(emptyList())
+            updateResumeCard()
+            entriesView.text = "Tap + to import a game folder or ZIP, or connect an existing games folder."
             refreshButton.isEnabled = false
             return
         }
@@ -573,26 +575,6 @@ class MainActivity : Activity() {
                 result.onSuccess { (entries, externalCandidates, importedCandidates) ->
                     renderImportedGames(importedCandidates)
                     updateResumeCard()
-                    val candidates = externalCandidates + importedCandidates.map {
-                        "Imported: ${it.directory.name}" to it.matches
-                    }
-                    val gameSummary = if (candidates.isEmpty()) {
-                        "No known engine signature found yet. This does not mean the game is unsupported."
-                    } else {
-                        candidates.joinToString("\n\n") { (gameName, matches) ->
-                            val engineLines = if (matches.isEmpty()) {
-                                "  Engine not identified"
-                            } else {
-                                matches.joinToString("\n") { match ->
-                                    val review = if (match.confidence == EngineDetection.Confidence.REVIEW) {
-                                        " · needs review"
-                                    } else ""
-                                    "  • ${match.displayName}$review"
-                                }
-                            }
-                            "$gameName\n$engineLines\n  Runtime: not integrated yet"
-                        }
-                    }
                     entriesView.text = if (treeUri == null) {
                         if (importedCandidates.isEmpty()) "No games imported yet."
                         else "${importedCandidates.size} imported games · private library"
@@ -823,7 +805,7 @@ class MainActivity : Activity() {
         )
         return candidates.asSequence()
             .map { File(directory, it) }
-            .firstOrNull { it.isFile && it.length() in 1..(24L * 1024L * 1024L) }
+            .firstOrNull { it.isFile && it.length() in 1L..(24L * 1024L * 1024L) }
     }
 
     private fun decodeCover(file: File): android.graphics.Bitmap? {
