@@ -20,6 +20,7 @@ import java.io.File
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
+import android.widget.HorizontalScrollView
 import android.widget.PopupMenu
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -240,10 +241,15 @@ class MainActivity : Activity() {
             setPadding(0, 4, 0, 8)
         }
 
+        val filterScroll = HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = false
+            addView(filterBar)
+        }
+
         val libraryContent = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             addView(resumeCard)
-            addView(filterBar)
+            addView(filterScroll)
             addView(entriesView)
             addView(importedGamesContainer)
         }
@@ -621,14 +627,28 @@ class MainActivity : Activity() {
     private fun renderFilterBar() {
         filterBar.removeAllViews()
         val webCount = allImportedCandidates.count { isLaunchableWebGame(it.directory, it.matches) }
-        val filters = listOf(
-            "All" to allImportedCandidates.size,
-            "Web" to webCount,
-            "Pending" to (allImportedCandidates.size - webCount)
+        val filters = mutableListOf(
+            Triple("All", "All", allImportedCandidates.size)
         )
-        filters.forEach { (filter, count) ->
+        allImportedCandidates
+            .flatMap { it.matches }
+            .distinctBy { it.engineId }
+            .take(5)
+            .forEach { engine ->
+                filters.add(
+                    Triple(
+                        engine.engineId,
+                        engine.displayName,
+                        allImportedCandidates.count { candidate ->
+                            candidate.matches.any { it.engineId == engine.engineId }
+                        }
+                    )
+                )
+            }
+        filters.add(Triple("Pending", "Pending", allImportedCandidates.size - webCount))
+        filters.forEach { (filter, label, count) ->
             val chip = Button(this).apply {
-                text = "$filter $count"
+                text = "$label $count"
                 isAllCaps = false
                 textSize = 12f
                 setPadding(14, 0, 14, 0)
@@ -662,9 +682,9 @@ class MainActivity : Activity() {
         val filtered = allImportedCandidates.filter { candidate ->
             val isWeb = isLaunchableWebGame(candidate.directory, candidate.matches)
             val matchesFilter = when (selectedFilter) {
-                "Web" -> isWeb
+                "All" -> true
                 "Pending" -> !isWeb
-                else -> true
+                else -> candidate.matches.any { it.engineId == selectedFilter }
             }
             val searchText = candidate.directory.name + " " +
                 candidate.matches.joinToString(" ") { it.displayName }
