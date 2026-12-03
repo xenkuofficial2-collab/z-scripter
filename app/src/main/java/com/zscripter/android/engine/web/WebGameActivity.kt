@@ -8,12 +8,16 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.webkit.WebChromeClient
+import android.webkit.JavascriptInterface
 import android.widget.TextView
+import android.util.Log
 import android.net.Uri
 import java.io.ByteArrayInputStream
 import java.io.File
 import java.io.FileInputStream
 import java.net.URLConnection
+import org.json.JSONObject
 
 /**
  * First Android WebView backend for local HTML game families.
@@ -62,12 +66,15 @@ class WebGameActivity : Activity() {
             setSupportMultipleWindows(false)
         }
         view.webViewClient = LocalGameWebViewClient(root, startPage, gameHost)
+        view.webChromeClient = WebChromeClient()
+        view.addJavascriptInterface(AndroidWebBridge(), "zscripter")
         view.setBackgroundColor(android.graphics.Color.BLACK)
         setContentView(view)
         view.loadUrl(localUrl(startPage, gameHost))
     }
 
     override fun onPause() {
+        dispatchRuntimeCommand("pause")
         webView?.onPause()
         super.onPause()
     }
@@ -75,6 +82,7 @@ class WebGameActivity : Activity() {
     override fun onResume() {
         super.onResume()
         webView?.onResume()
+        dispatchRuntimeCommand("resume")
     }
 
     @Deprecated("Uses the platform back callback for the initial WebView runtime.")
@@ -88,6 +96,7 @@ class WebGameActivity : Activity() {
     }
 
     override fun onDestroy() {
+        dispatchRuntimeCommand("stop")
         webView?.apply {
             stopLoading()
             loadUrl("about:blank")
@@ -97,6 +106,42 @@ class WebGameActivity : Activity() {
         }
         webView = null
         super.onDestroy()
+    }
+
+    private fun dispatchRuntimeCommand(command: String) {
+        val frame = JSONObject()
+            .put("schema", 1)
+            .put("command", command)
+            .put("payload", JSONObject())
+            .toString()
+        val quoted = JSONObject.quote(frame)
+        webView?.evaluateJavascript(
+            "window.ZSWebRuntime && window.ZSWebRuntime.bridge && window.ZSWebRuntime.bridge.receive($quoted);",
+            null
+        )
+    }
+
+    private inner class AndroidWebBridge {
+        @JavascriptInterface
+        fun postMessage(message: String) {
+            if (message.length > MAX_BRIDGE_MESSAGE_CHARS) {
+                Log.w(TAG, "Dropped oversized web-runtime message")
+                return
+            }
+            val frame = runCatching { JSONObject(message) }.getOrNull() ?: return
+            if (frame.optInt("schema") != 1) return
+
+            when (frame.optString("event")) {
+                "scriptError" -> {
+                    val payload = frame.optJSONObject("payload")
+                    Log.e(TAG, "Game script error: ${payload?.optString("message").orEmpty()}")
+                }
+                "engineMessage" -> {
+                    val payload = frame.optJSONObject("payload")
+                    Log.d(TAG, "Web engine message: ${payload?.optString("name").orEmpty()}")
+                }
+            }
+        }
     }
 
     private fun showMessage(message: String) {
@@ -152,6 +197,18 @@ class WebGameActivity : Activity() {
             }
 
             val relativePath = if (segments.isEmpty()) startPage else segments.joinToString("/")
+            if (relativePath == "__zscripter/zscripter-web-runtime.js") {
+                return runCatching {
+                    WebResourceResponse(
+                        "application/javascript",
+                        "UTF-8",
+                        assets.open("zscripter-web-runtime.js")
+                    )
+                }.getOrElse {
+                    blockedResponse(404, "Android web-runtime asset not found.")
+                }
+            }
+
             var file = File(gameRoot, relativePath)
             val canonicalRoot = gameRoot.canonicalFile
             file = runCatching { file.canonicalFile }.getOrElse {
@@ -167,15 +224,35 @@ class WebGameActivity : Activity() {
             val encoding = if (mime.startsWith("text/") ||
                 mime == "application/javascript" || mime == "application/json") "UTF-8" else null
             return runCatching {
-                WebResourceResponse(mime, encoding, FileInputStream(file))
+                if (extensionOf(file.name) in setOf("html", "htm")) {
+                    val source = file.readText(Charsets.UTF_8)
+                    val scriptTag = """<script src="/__zscripter/zscripter-web-runtime.js"></script>"""
+                    val head = Regex("(?i)<head[^>]*>").find(source)
+                    val injected = if (head != null) {
+                        source.substring(0, head.range.last + 1) + scriptTag +
+                            source.substring(head.range.last + 1)
+                    } else {
+                        scriptTag + source
+                    }
+                    WebResourceResponse(
+                        "text/html",
+                        "UTF-8",
+                        ByteArrayInputStream(injected.toByteArray(Charsets.UTF_8))
+                    )
+                } else {
+                    WebResourceResponse(mime, encoding, FileInputStream(file))
+                }
             }.getOrElse {
                 blockedResponse(404, "Could not read local game file.")
             }
         }
     }
 
+    private fun extensionOf(name: String): String =
+        name.substringAfterLast('.', "").lowercase()
+
     private fun mimeType(name: String): String {
-        val extension = name.substringAfterLast('.', "").lowercase()
+        val extension = extensionOf(name)
         return when (extension) {
             "html", "htm" -> "text/html"
             "js", "mjs" -> "application/javascript"
@@ -214,5 +291,7 @@ class WebGameActivity : Activity() {
     companion object {
         const val EXTRA_GAME_ROOT = "com.zscripter.android.extra.GAME_ROOT"
         private const val LOCAL_HOST = "zscripter.local"
+        private const val MAX_BRIDGE_MESSAGE_CHARS = 64 * 1024
+        private const val TAG = "ZScripterWeb"
     }
 }
