@@ -4,9 +4,9 @@
 **App identity:** ZScripter · bundle ID `com.zky.zscripter` · version `2026.1.1` · iOS minimum 15.0  
 **Audit status:** Extracted bundle tree and bundled encyclopedia inventoried. See [IOS_BUNDLE_AUDIT.md](IOS_BUNDLE_AUDIT.md) for the 45-family engine inventory and 44-framework list. Runtime behavior, dependency provenance, and visual parity still require deeper work.
 
-## Product requirement: faithful 20+ engine port
+## Product requirement: faithful 45-family port
 
-The required outcome is a faithful Android port of the supplied ZScripter app, preserving its existing user-facing workflows and support for 20+ game engines. The Android project must not be reduced to a Ren'Py-only launcher.
+The required outcome is a faithful Android port of the supplied ZScripter app, preserving its existing user-facing workflows and support for the 45 documented engine families. The Android project must not be reduced to a Ren'Py-only launcher.
 
 The bundled Encyclopedia.json documents 45 engine families/import profiles, and the app bundle contains 44 framework bundles including 33 app-specific ZS* / ZRGSS components. These establish the scope, not Android compatibility. Exact per-engine version ranges and Android implementation routes still need to be mapped. Document-type registrations and archive extensions are import capabilities, not proof that a corresponding game engine is implemented.
 
@@ -21,6 +21,8 @@ Each engine must receive an evidence-backed compatibility record with:
 
 A generic engine registry and adapter boundary should support multiple independent runtime backends. Shared platform services (storage, input, audio, rendering, save data, lifecycle, and permissions) should be reused where appropriate, without pretending unrelated engines share the same runtime.
 
+The Library home now has an iOS-inspired first pass using the bundled Showcase reference: search, engine filters, resume card, poster rows and three themes. This is not yet pixel-exact and does not cover the details/settings/storage/save screens.
+
 ## Executive decision
 
 Build a native Android host and integrate Android-compatible runtime backends for every engine supported by the original app. Do not attempt to load the iOS executable, Mach-O frameworks, or iOS native extensions on Android. The uploaded app bundle is the behavioral and resource reference; it is not automatically a complete Android-ready source tree. The main app executable and some engine framework payloads are represented by Git LFS pointers in the repository, and the available binaries are iOS/Mach-O artifacts.
@@ -29,9 +31,9 @@ Build a native Android host and integrate Android-compatible runtime backends fo
 
 | Area | Evidence | Port implication |
 |---|---|---|
-| App identity | `Info.plist` identifies ZScripter, bundle ID `com.zky.zscripter`, version `2026.1.1`, minimum iOS 15.0 | Preserve product identity where appropriate; choose Android package ID separately and deliberately. |
+| App identity | `Info.plist` identifies ZScripter, bundle ID `com.zky.zscripter`, version `2026.1.1`, minimum iOS 15.0 | Preserve product identity; Android applicationId is aligned to `com.zky.zscripter`. |
 | CPU/platform | `UIRequiredDeviceCapabilities` includes arm64; supported platform is iPhoneOS | iOS executable and frameworks are platform-specific. |
-| URL handling | URL scheme `zscripter://` | Add Android intent/deep-link handling after the route format is understood. |
+| URL handling | URL scheme `zscripter://` | Register the `zscripter://` Android intent scheme; route semantics still need to be mapped from app behavior. |
 | Game/document import | `CFBundleDocumentTypes` and imported UTIs declare game and archive formats | Recreate using Android Storage Access Framework and content resolver APIs. These declarations do not identify all game engines. |
 | Background work | `UIBackgroundModes=processing`; permitted task identifier prefix `com.zky.zscripter.import.*` | Re-evaluate each task against Android lifecycle and WorkManager constraints. |
 | Media | Photo-library add usage description says screenshots/share cards can be saved | Use MediaStore or user-selected document destinations. |
@@ -41,7 +43,7 @@ Build a native Android host and integrate Android-compatible runtime backends fo
 | Ren'Py engine | CP27/CP39/CP312 engine modules and substrates, plus a shared payload catalog covering Ren'Py 6.15–8.6, are present | Build Android-targeted Python ABI runtimes and matching native extensions; iOS frameworks cannot be reused as-is. |
 | Engine inventory | `Encyclopedia.json` documents 45 families; 33 app-specific ZS* / ZRGSS frameworks appear in the app bundle | Use `docs/IOS_BUNDLE_AUDIT.md` as the inventory baseline; implement and verify each backend separately. |
 | RGSS runtime | `ZRGSSRuntime/manifest.json` records Ruby 1.8.7, 1.9.2 and 3.1.3 plus a pinned mkxp-z revision | Build an Android graphics/input/audio backend and compatible Ruby/native extensions. |
-| Web runtimes | EngineContent and EngineOverlays contain Flash, HTML5, Monogatari, RPG Maker, Tyrano and WebGAL content | Port the WebView/runtime bootstrap, local filesystem bridge, save storage, input and patch layers. |
+| Web runtimes | EngineContent and EngineOverlays contain Flash, HTML5, Monogatari, RPG Maker, Tyrano and WebGAL content | An initial isolated Android WebView route and a small lifecycle/storage bridge exist for five web families; engine-specific bootstrap, filesystem bridge, save migration, input and patch layers remain. |
 
 ## Adapter inventory
 
