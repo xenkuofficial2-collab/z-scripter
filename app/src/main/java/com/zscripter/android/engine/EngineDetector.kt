@@ -114,10 +114,12 @@ object EngineDetector {
                 (paths.contains("engine/core/monogatari.js") || paths.contains("js/monogatari.js")) &&
                 paths.contains("js/script.js")
         },
-        Signature("html5", "HTML5 Game") { paths ->
+        Signature("html5", "HTML5 Game", EngineDetection.Confidence.REVIEW) { paths ->
             (paths.contains("index.html") || paths.contains("game.html") || paths.contains("play.html")) &&
-                (paths.contains("package.json") || paths.contains("package.nw") ||
-                    paths.contains("resources/app.asar"))
+                ((paths.contains("package.json") || paths.contains("package.nw") ||
+                    paths.contains("resources/app.asar")) ||
+                    (paths.any { it.endsWith(".js") } &&
+                        (paths.any { it.endsWith(".css") } || paths.any { it.startsWith("assets/") })))
         },
         Signature("rpg-maker-2000", "RPG Maker 2000 / 2003") { paths ->
             (paths.contains("rpg_rt.ldb") && paths.contains("rpg_rt.lmt")) ||
