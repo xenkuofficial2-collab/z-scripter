@@ -60,7 +60,7 @@ An earlier baseline build failed on two Kotlin issues: an EditText property sett
 
 ## Not yet verified
 
-- The latest Android SDK build for the current head has not yet completed; the earlier baseline build success does not validate the later UI/theme/deep-link changes.
+- The latest UI/theme/deep-link head passed Android CI on commit `4f06c9a`. The current follow-up containing snapshot controls and game details is being built separately; do not treat it as verified until its CI run completes.
 - No APK has been installed on a physical device or emulator.
 - Folder permission persistence, revoked grants, and provider edge cases need device testing.
 - SAF listing is capped at 500 entries per directory; recursive signature inspection is bounded to 400 documents per candidate game and a limited depth.
@@ -69,7 +69,7 @@ An earlier baseline build failed on two Kotlin issues: an EditText property sett
 - The scanner has not yet been exercised against real game folders.
 - The SAF library scanner is read-only; separate bounded importers copy selected folders or ZIP entries into app-private storage.
 - The `zscripter://` scheme is registered, but the original app's route semantics are not yet mapped. Android equivalents for cloud providers, local-network features, screenshots/share cards, and game-controller behavior are not implemented yet.
-- The first WebView route exists for five web-based families, but it has not been build- or device-verified and does not yet reproduce all of the original app's engine bridges, patches, save behavior or input overlays.
+- The first WebView route exists for five web-based families. The baseline WebView route builds in CI; the newly added snapshot controls are awaiting the current-head build result and all WebView behavior still needs device testing. It does not yet reproduce all original engine bridges, patches, IndexedDB/filesystem save behavior, or input overlays.
 - The remaining native engine backends are not integrated; 45 families are catalogued, not 45 playable runtimes.
 - The current marker detector is incomplete and requires real-game validation; false positives/negatives remain possible.
 - Per-engine Android versions, native dependencies, import/launch/save/input/audio/lifecycle behavior, and device compatibility are not yet verified.
