@@ -99,6 +99,53 @@ class SafDirectoryScanner(
         )
     }
 
+
+    /**
+     * Collects relative paths for conservative engine-signature inspection.
+     * Traversal is breadth-first and bounded by both depth and total documents.
+     * It reads metadata only; it never extracts archives or executes game files.
+     */
+    fun scanRelativePaths(
+        treeUri: Uri,
+        rootDocumentId: String = DocumentsContract.getTreeDocumentId(treeUri),
+        maxDepth: Int = 4,
+        maxDocuments: Int = 1_500
+    ): List<String> {
+        require(maxDepth in 0..8) { "maxDepth must be between 0 and 8." }
+        require(maxDocuments in 1..10_000) { "maxDocuments must be between 1 and 10,000." }
+
+        data class PendingDirectory(val documentId: String, val relativePath: String, val depth: Int)
+
+        val pending = ArrayDeque<PendingDirectory>()
+        val visited = HashSet<String>()
+        val paths = ArrayList<String>()
+        pending.add(PendingDirectory(rootDocumentId, "", 0))
+        visited.add(rootDocumentId)
+
+        while (pending.isNotEmpty() && paths.size < maxDocuments) {
+            val directory = pending.removeFirst()
+            val children = listChildren(treeUri, directory.documentId)
+            for (child in children) {
+                if (paths.size >= maxDocuments) break
+                val safeName = child.displayName
+                    .replace('\\\\', '/')
+                    .substringAfterLast('/')
+                    .takeIf { it.isNotBlank() && it != "." && it != ".." }
+                    ?: continue
+                val relative = if (directory.relativePath.isEmpty()) safeName
+                    else "${directory.relativePath}/$safeName"
+                paths += relative
+                if (child.isDirectory && directory.depth < maxDepth) {
+                    val childId = DocumentsContract.getDocumentId(child.uri)
+                    if (visited.add(childId)) {
+                        pending.add(PendingDirectory(childId, relative, directory.depth + 1))
+                    }
+                }
+            }
+        }
+        return paths
+    }
+
     private fun queryChildren(uri: Uri, projection: Array<String>): Cursor? =
         contentResolver.query(uri, projection, null, null, null)
 
