@@ -16,7 +16,8 @@ Faithful Android port of ZScripter with the original app's workflows and 20+ gam
 - Native launcher activity.
 - SAF games-folder selection using `ACTION_OPEN_DOCUMENT_TREE`.
 - Persistable URI permission request and saved tree URI preference.
-- Read-only SAF child-directory scanner and a library-entry model.
+- Bounded, read-only SAF child-directory scanner with optional metadata handling, provider-tolerant column access, and deterministic folder-first sorting.
+- Library screen now scans the selected folder off the UI thread and displays child files/folders, with refresh and expired-permission handling.
 - Runtime-neutral `GameEngine` contract shared by independent engine backends.
 - Evidence-based multi-engine registry scaffold: descriptors, capabilities, per-engine probes, ambiguity handling, and backend factories.
 - The registry is deliberately empty until engine identities and Android implementation routes are verified from the original app files; it does not falsely advertise placeholder engines.
@@ -31,7 +32,8 @@ The latest recorded workflow run (`47190640113`) failed during Android SDK packa
 
 - No completed Android SDK build result yet.
 - No APK has been installed on a physical device or emulator.
-- Folder permission persistence and provider edge cases need device testing.
+- Folder permission persistence, revoked grants, and provider edge cases need device testing.
+- SAF listing is capped at 500 entries per scan; nested game discovery and archive import are not implemented yet.
 - The scanner has not yet been exercised against real game folders.
 - The library scanner is read-only; it does not unpack archives.
 - No game engine runtime is integrated.
@@ -43,6 +45,6 @@ The latest recorded workflow run (`47190640113`) failed during Android SDK packa
 2. Complete a forensic inventory of the original app bundle, including embedded runtimes, native libraries, resources, launch routing, and app features.
 3. Record the exact 20+ engine names and versions from evidence in an engine compatibility matrix.
 4. Test folder selection, process restart, and revoked permissions on a real Android device.
-5. Add game-project detection and a library list UI that reflects the original app's behavior.
+5. Extend library discovery with bounded recursive project inspection and safe archive import, preserving original app behavior.
 6. Implement secure archive inspection/import with path containment, symlink policy, and extraction limits.
 7. Build and test each Android runtime backend independently before declaring its engine supported.
