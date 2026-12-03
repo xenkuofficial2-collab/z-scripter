@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - "port/**"
+  workflow_dispatch:
   pull_request:
     branches:
       - main
