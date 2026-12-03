@@ -153,7 +153,7 @@ class MainActivity : Activity() {
         searchInput = EditText(this).apply {
             hint = "Search games"
             textSize = 15f
-            singleLine = true
+            setSingleLine(true)
             visibility = View.GONE
             setPadding(14, 8, 14, 8)
             background = GradientDrawable().apply {
