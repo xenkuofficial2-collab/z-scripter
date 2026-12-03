@@ -1,6 +1,7 @@
 package com.zscripter.android
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -889,6 +890,7 @@ class MainActivity : Activity() {
                     marginStart = 8
                 }
             )
+            card.setOnClickListener { showGameDetails(candidate) }
             importedGamesContainer.addView(
                 card,
                 LinearLayout.LayoutParams(
@@ -899,6 +901,77 @@ class MainActivity : Activity() {
                 }
             )
         }
+    }
+
+    private fun showGameDetails(candidate: ImportedCandidate) {
+        val directory = runCatching { candidate.directory.canonicalFile }.getOrNull() ?: return
+        val gamesRoot = File(filesDir, "games").canonicalFile
+        if (!directory.isDirectory || !directory.path.startsWith(gamesRoot.path + File.separator)) return
+
+        var fileCount = 0
+        var totalBytes = 0L
+        directory.walkTopDown().maxDepth(12).forEach { file ->
+            if (file.isFile && fileCount < 100_000) {
+                fileCount++
+                totalBytes += file.length().coerceAtLeast(0L)
+            }
+        }
+        val engineNames = candidate.matches
+            .joinToString("\n") { "• " + it.displayName }
+            .ifBlank { "Engine not identified" }
+        val launchable = isLaunchableWebGame(directory, candidate.matches)
+        val details = buildString {
+            append("Engine\n")
+            append(engineNames)
+            append("\n\nFiles\n")
+            append(fileCount.toString() + " files · " + formatBytes(totalBytes))
+            append("\n\nRuntime\n")
+            append(if (launchable) "Experimental Android WebView route" else "Android runtime not available yet")
+            append("\n\nLocation\n")
+            append(directory.name)
+        }
+
+        AlertDialog.Builder(this)
+            .setTitle(directory.name)
+            .setMessage(details)
+            .setPositiveButton(if (launchable) "Play" else "Close") { dialog, _ ->
+                if (launchable) launchWebGame(directory)
+                dialog.dismiss()
+            }
+            .setNeutralButton("Delete game", null)
+            .setNegativeButton("Cancel", null)
+            .create()
+            .apply {
+                setOnShowListener {
+                    getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
+                        AlertDialog.Builder(this@MainActivity)
+                            .setTitle("Delete " + directory.name + "?")
+                            .setMessage("This removes the imported game and its local files. It cannot be undone.")
+                            .setNegativeButton("Cancel", null)
+                            .setPositiveButton("Delete") { _, _ ->
+                                val lastGame = getSharedPreferences(PLAY_STATE_PREFERENCES, MODE_PRIVATE)
+                                    .getString(KEY_LAST_GAME_ROOT, null)
+                                val deleted = runCatching { directory.deleteRecursively() }.getOrDefault(false)
+                                if (deleted) {
+                                    if (lastGame != null && runCatching { File(lastGame).canonicalFile == directory }.getOrDefault(false)) {
+                                        getSharedPreferences(PLAY_STATE_PREFERENCES, MODE_PRIVATE)
+                                            .edit().remove(KEY_LAST_GAME_ROOT).apply()
+                                    }
+                                    refreshFolderStatus()
+                                    refreshLibrary()
+                                } else {
+                                    AlertDialog.Builder(this@MainActivity)
+                                        .setMessage("The game folder could not be deleted.")
+                                        .setPositiveButton("OK", null)
+                                        .show()
+                                }
+                                dismiss()
+                            }
+                            .show()
+                    }
+                }
+                show()
+            }
     }
 
     private fun findCoverImage(directory: File): File? {
