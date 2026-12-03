@@ -17,6 +17,9 @@ Faithful Android port of ZScripter with the original app's workflows and 45 docu
 - SAF games-folder selection using `ACTION_OPEN_DOCUMENT_TREE`.
 - Persistable URI permission request and saved tree URI preference.
 - Bounded, read-only SAF child-directory scanner with optional metadata handling, provider-tolerant column access, and deterministic folder-first sorting.
+- Bounded recursive SAF path inspection for engine signature detection.
+- ZIP import into app-private storage with path traversal rejection, duplicate-path rejection, no symlink creation, a 10,000-entry cap, a 512 MiB per-entry cap, and a 2 GiB expanded-size cap.
+- Imported ZIP games remain in private storage and are rediscovered in the library after app restarts.
 - Library screen scans the selected folder off the UI thread and displays child files/folders, with refresh and expired-permission handling.
 - Bounded recursive SAF inspection collects relative paths without extracting or executing files.
 - Metadata-only engine detection uses documented root markers for the families currently covered by EngineDetector; detection does not imply launch support.
@@ -53,7 +56,9 @@ The latest recorded workflow run (`47190640113`) failed during Android SDK packa
 - No completed Android SDK build result yet.
 - No APK has been installed on a physical device or emulator.
 - Folder permission persistence, revoked grants, and provider edge cases need device testing.
-- SAF listing is capped at 500 entries per directory; recursive signature inspection is bounded to 400 documents per candidate game and a limited depth. Archive import is not implemented yet.
+- SAF listing is capped at 500 entries per directory; recursive signature inspection is bounded to 400 documents per candidate game and a limited depth.
+- ZIP is the only archive format currently imported on Android; RAR, 7z, LHA/LZH, TAR, CAB, disk images, installers and multipart archives are not implemented.
+- Imported ZIP files use a bounded UTF-8 ZIP stream path; password-protected archives and legacy filename encodings are not supported yet.
 - The scanner has not yet been exercised against real game folders.
 - The library scanner is read-only; it does not unpack archives.
 - Android equivalents for URL routing, document import, cloud providers, local-network features, screenshots/share cards, and game-controller behavior are not implemented yet.
@@ -70,5 +75,5 @@ The latest recorded workflow run (`47190640113`) failed during Android SDK packa
 4. Build an engine compatibility matrix with Android ABI/runtime route, source provenance, licensing, and per-engine tests.
 5. Implement Android equivalents for URL routing, import/open-in-place, shortcuts, controller input, screenshots/share cards, local-network behavior, and cloud integrations.
 6. Test folder selection, process restart, and revoked permissions on a real Android device.
-7. Extend library discovery with bounded recursive project inspection and safe archive import, preserving original app behavior.
+7. Expand archive import beyond ZIP with verified Android-compatible libraries and per-format tests, preserving the original app's password, multipart and filename behavior.
 8. Build and test each Android runtime backend independently before declaring its engine supported.
