@@ -51,6 +51,7 @@ class SafeFolderImporter(
         val state = CopyState()
         try {
             val rootDocumentId = DocumentsContract.getTreeDocumentId(treeUri)
+            state.visitedDocumentIds.add(rootDocumentId)
             copyDirectory(treeUri, rootDocumentId, destination, destination, 0, state)
             if (state.entries == 0) {
                 throw IOException("The selected game folder is empty.")
@@ -78,6 +79,7 @@ class SafeFolderImporter(
         if (children.size >= SafDirectoryScanner.HARD_MAX_ENTRIES) {
             throw IOException("A folder contains too many items to import safely.")
         }
+        val namesInDirectory = HashSet<String>()
 
         for (child in children) {
             if (Thread.currentThread().isInterrupted) {
@@ -89,6 +91,9 @@ class SafeFolderImporter(
             }
 
             val name = normalizeName(child.displayName)
+            if (!namesInDirectory.add(name)) {
+                throw IOException("The selected folder contains duplicate item names.")
+            }
             val output = File(destinationDirectory, name)
             val rootPath = destinationRoot.canonicalFile.path
             val outputPath = output.canonicalFile.path
