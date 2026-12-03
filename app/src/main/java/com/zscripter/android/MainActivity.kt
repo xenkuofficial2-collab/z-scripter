@@ -9,7 +9,8 @@ import android.os.Looper
 import android.provider.DocumentsContract
 import android.provider.OpenableColumns
 import android.view.Gravity
-import android.view.View
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
 import android.view.ViewGroup
 import java.io.File
 import android.widget.Button
@@ -31,8 +32,7 @@ class MainActivity : Activity() {
     private lateinit var folderStatus: TextView
     private lateinit var entriesView: TextView
     private lateinit var refreshButton: Button
-    private lateinit var launchImportedButton: Button
-    private var importedGameToLaunch: File? = null
+    private lateinit var importedGamesContainer: LinearLayout
     private val mainHandler = Handler(Looper.getMainLooper())
     private val ioExecutor: ExecutorService = Executors.newSingleThreadExecutor()
     private lateinit var scanner: SafDirectoryScanner
@@ -80,19 +80,6 @@ class MainActivity : Activity() {
             setOnClickListener { chooseGameFolderImport() }
         }
 
-        launchImportedButton = Button(this).apply {
-            text = "Launch imported web game"
-            visibility = View.GONE
-            isEnabled = false
-            setOnClickListener {
-                val game = importedGameToLaunch ?: return@setOnClickListener
-                startActivity(
-                    Intent(this@MainActivity, WebGameActivity::class.java)
-                        .putExtra(WebGameActivity.EXTRA_GAME_ROOT, game.absolutePath)
-                )
-            }
-        }
-
         refreshButton = Button(this).apply {
             text = "Refresh library"
             setOnClickListener { refreshLibrary() }
@@ -116,8 +103,19 @@ class MainActivity : Activity() {
             setPadding(4, 8, 4, 8)
         }
 
-        val entriesScroll = ScrollView(this).apply {
+        importedGamesContainer = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(0, 8, 0, 8)
+        }
+
+        val libraryContent = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
             addView(entriesView)
+            addView(importedGamesContainer)
+        }
+
+        val entriesScroll = ScrollView(this).apply {
+            addView(libraryContent)
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 0,
@@ -130,7 +128,6 @@ class MainActivity : Activity() {
         root.addView(chooseFolderButton)
         root.addView(importZipButton)
         root.addView(importFolderButton)
-        root.addView(launchImportedButton)
         root.addView(refreshButton)
         root.addView(folderStatus)
         root.addView(runtimeStatus)
@@ -275,10 +272,6 @@ class MainActivity : Activity() {
                         .filter { it.isNotBlank() }
                         .toList()
                     val matches = EngineDetector.detect(paths)
-                    val canLaunchWeb = isLaunchableWebGame(imported.directory, matches)
-                    importedGameToLaunch = if (canLaunchWeb) imported.directory else null
-                    launchImportedButton.visibility = if (canLaunchWeb) View.VISIBLE else View.GONE
-                    launchImportedButton.isEnabled = canLaunchWeb
                     entriesView.text = buildString {
                         append("FOLDER IMPORT COMPLETE\n")
                         append(imported.directory.name)
@@ -326,10 +319,6 @@ class MainActivity : Activity() {
                         .filter { it.isNotBlank() }
                         .toList()
                     val matches = EngineDetector.detect(relativePaths)
-                    val canLaunchWeb = isLaunchableWebGame(imported.directory, matches)
-                    importedGameToLaunch = if (canLaunchWeb) imported.directory else null
-                    launchImportedButton.visibility = if (canLaunchWeb) View.VISIBLE else View.GONE
-                    launchImportedButton.isEnabled = canLaunchWeb
                     val engineSummary = if (matches.isEmpty()) {
                         "Engine not identified from the available file markers."
                     } else {
@@ -431,23 +420,14 @@ class MainActivity : Activity() {
                     }
                     ?.toList()
                     ?: emptyList()
-                val launchableImported = importedCandidates.firstOrNull {
-                    isLaunchableWebGame(it.directory, it.matches)
-                }?.directory
-
-                Triple(rootEntries, resolvedExternal, importedCandidates to launchableImported)
+                Triple(rootEntries, resolvedExternal, importedCandidates)
             }
 
             mainHandler.post {
                 if (isFinishing || isDestroyed) return@post
                 refreshButton.isEnabled = true
-                result.onSuccess { (entries, externalCandidates, importedData) ->
-                    val importedCandidates = importedData.first
-                    val launchableImported = importedData.second
-                    importedGameToLaunch = launchableImported
-                    val canLaunchWeb = launchableImported != null
-                    launchImportedButton.visibility = if (canLaunchWeb) View.VISIBLE else View.GONE
-                    launchImportedButton.isEnabled = canLaunchWeb
+                result.onSuccess { (entries, externalCandidates, importedCandidates) ->
+                    renderImportedGames(importedCandidates)
                     val candidates = externalCandidates + importedCandidates.map {
                         "Imported: ${it.directory.name}" to it.matches
                     }
@@ -496,6 +476,73 @@ class MainActivity : Activity() {
                     entriesView.text = "Could not read this library: ${error.localizedMessage ?: "access failed"}"
                 }
             }
+        }
+    }
+
+    private fun renderImportedGames(candidates: List<ImportedCandidate>) {
+        importedGamesContainer.removeAllViews()
+        if (candidates.isEmpty()) return
+
+        val heading = TextView(this).apply {
+            text = "IMPORTED GAMES"
+            textSize = 13f
+            setTypeface(typeface, Typeface.BOLD)
+            setPadding(4, 12, 4, 10)
+        }
+        importedGamesContainer.addView(heading)
+
+        candidates.forEach { candidate ->
+            val card = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(18, 16, 18, 14)
+                background = GradientDrawable().apply {
+                    setColor(0xFFF0F1F4.toInt())
+                    cornerRadius = 22f
+                }
+            }
+            val title = TextView(this).apply {
+                text = candidate.directory.name
+                textSize = 17f
+                setTypeface(typeface, Typeface.BOLD)
+            }
+            val engineText = if (candidate.matches.isEmpty()) {
+                "Engine not identified"
+            } else {
+                candidate.matches.joinToString(" · ") { it.displayName }
+            }
+            val details = TextView(this).apply {
+                text = engineText
+                textSize = 13f
+                setPadding(0, 6, 0, 10)
+            }
+            val canLaunch = isLaunchableWebGame(candidate.directory, candidate.matches)
+            val launch = Button(this).apply {
+                text = if (canLaunch) "Launch game" else "Runtime not available yet"
+                isEnabled = canLaunch
+                if (canLaunch) {
+                    setOnClickListener {
+                        startActivity(
+                            Intent(this@MainActivity, WebGameActivity::class.java)
+                                .putExtra(
+                                    WebGameActivity.EXTRA_GAME_ROOT,
+                                    candidate.directory.absolutePath
+                                )
+                        )
+                    }
+                }
+            }
+            card.addView(title)
+            card.addView(details)
+            card.addView(launch)
+            importedGamesContainer.addView(
+                card,
+                LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                ).apply {
+                    bottomMargin = 12
+                }
+            )
         }
     }
 
