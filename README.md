@@ -10,6 +10,7 @@ The Android foundation is in progress. The current preview includes:
 - Persisted folder permission.
 - Background folder scan and a basic file/folder listing.
 - Bounded recursive metadata inspection of selected game folders.
+- Safe ZIP import into private storage with extraction limits and path traversal protection.
 - Early signature-based detection for documented engine families.
 - A 45-family engine inventory extracted from the original iOS bundle.
 - A runtime-neutral engine contract and registry scaffold for independent game-engine backends.
