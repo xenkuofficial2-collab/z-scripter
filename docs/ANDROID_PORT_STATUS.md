@@ -17,13 +17,15 @@ Faithful Android port of ZScripter with the original app's workflows and 20+ gam
 - SAF games-folder selection using `ACTION_OPEN_DOCUMENT_TREE`.
 - Persistable URI permission request and saved tree URI preference.
 - Read-only SAF child-directory scanner and a library-entry model.
-- Platform-neutral `GameEngine` interface to keep the UI independent of the future runtime backends.
-- Initial source bundle audit and architecture plan.
-- GitHub Actions workflow intended to build and upload a debug APK.
+- Runtime-neutral `GameEngine` contract shared by independent engine backends.
+- Evidence-based multi-engine registry scaffold: descriptors, capabilities, per-engine probes, ambiguity handling, and backend factories.
+- The registry is deliberately empty until engine identities and Android implementation routes are verified from the original app files; it does not falsely advertise placeholder engines.
+- Initial source bundle audit and architecture plan, including the 20+ engine parity requirement.
+- GitHub Actions workflow intended to build and upload a debug APK, with a manual workflow-dispatch trigger.
 
 ## CI status
 
-The latest recorded workflow run (`47190640113`) failed during Android SDK package installation, before Gradle setup or compilation. The action passed the multiline package list as one SDK Manager argument, so SDK Manager could not find that combined package name. The workflow has been changed to invoke `sdkmanager --install` with three separate package arguments. That correction still needs a fresh workflow run; no successful APK build has been confirmed.
+The latest recorded workflow run (`47190640113`) failed during Android SDK package installation, before Gradle setup or compilation. The action passed the multiline package list as one SDK Manager argument, so SDK Manager could not find that combined package name. The workflow now installs packages with separate `sdkmanager --install` arguments. No new run has been returned for the updated branch commits, so the correction and Kotlin build are still unverified. Use the workflow's manual **Run workflow** action on `port/android-foundation` to execute the current version.
 
 ## Not yet verified
 
@@ -33,11 +35,11 @@ The latest recorded workflow run (`47190640113`) failed during Android SDK packa
 - The scanner has not yet been exercised against real game folders.
 - The library scanner is read-only; it does not unpack archives.
 - No game engine runtime is integrated.
-- The 20+ engine inventory, per-engine compatibility, and app feature parity are not yet verified.
+- The exact 20+ engine inventory, per-engine compatibility, and app feature parity are not yet verified.
 
 ## Next steps
 
-1. Re-run CI and fix any Gradle/Kotlin/Android compile failures.
+1. Run the updated workflow and fix any Gradle/Kotlin/Android compile failures.
 2. Complete a forensic inventory of the original app bundle, including embedded runtimes, native libraries, resources, launch routing, and app features.
 3. Record the exact 20+ engine names and versions from evidence in an engine compatibility matrix.
 4. Test folder selection, process restart, and revoked permissions on a real Android device.
