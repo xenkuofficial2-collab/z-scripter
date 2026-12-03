@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.DocumentsContract
+import android.provider.OpenableColumns
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -136,6 +137,7 @@ class MainActivity : Activity() {
         root.addView(entriesScroll)
         setContentView(root)
         refreshFolderStatus()
+        incomingZipUri(intent)?.let(::importZipArchive)
     }
 
     override fun onResume() {
@@ -146,6 +148,31 @@ class MainActivity : Activity() {
     override fun onDestroy() {
         ioExecutor.shutdownNow()
         super.onDestroy()
+    }
+
+    private fun incomingZipUri(incoming: Intent): Uri? {
+        val uri = when (incoming.action) {
+            Intent.ACTION_VIEW -> incoming.data
+            Intent.ACTION_SEND -> incoming.getParcelableExtra<Uri>(Intent.EXTRA_STREAM)
+            else -> null
+        } ?: return null
+
+        val mimeType = incoming.type?.lowercase()
+        val isZipMime = mimeType == "application/zip" ||
+            mimeType == "application/x-zip-compressed"
+        val displayName = runCatching {
+            contentResolver.query(
+                uri,
+                arrayOf(OpenableColumns.DISPLAY_NAME),
+                null,
+                null,
+                null
+            )?.use { cursor ->
+                val column = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                if (column >= 0 && cursor.moveToFirst()) cursor.getString(column) else null
+            }
+        }.getOrNull()
+        return uri.takeIf { isZipMime || displayName?.endsWith(".zip", ignoreCase = true) == true }
     }
 
     private fun chooseGamesFolder() {
