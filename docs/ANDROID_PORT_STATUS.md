@@ -19,6 +19,7 @@ Faithful Android port of ZScripter with the original app's workflows and 45 docu
 - Bounded, read-only SAF child-directory scanner with optional metadata handling, provider-tolerant column access, and deterministic folder-first sorting.
 - Bounded recursive SAF path inspection for engine signature detection.
 - ZIP import into app-private storage with path traversal rejection, duplicate-path rejection, no symlink creation, a 10,000-entry cap, a 512 MiB per-entry cap, and a 2 GiB expanded-size cap.
+- User-selected game-folder import into app-private storage with bounded recursive traversal, document-cycle checks, safe path validation, duplicate-name rejection and the same per-file/total-size limits.
 - Imported ZIP games remain in private storage and are rediscovered in the library after app restarts.
 - Initial local WebView runtime for imported HTML game families: HTML5, TyranoScript, WebGAL, Monogatari and RPG Maker MV/MZ, when their markers and an entry page are present.
 - Web games are served from a per-game synthetic HTTPS origin; direct file/content URL access is disabled, path traversal is rejected, and external hosts are blocked by default.
@@ -55,14 +56,14 @@ The latest recorded workflow run (`47190640113`) failed during Android SDK packa
 
 ## Not yet verified
 
-- No completed Android SDK build result yet; the WebView and ZIP importer changes have not been compiled by CI.
+- The latest Android SDK build has not yet been verified; the WebView, ZIP importer and folder importer changes still need a completed CI result.
 - No APK has been installed on a physical device or emulator.
 - Folder permission persistence, revoked grants, and provider edge cases need device testing.
 - SAF listing is capped at 500 entries per directory; recursive signature inspection is bounded to 400 documents per candidate game and a limited depth.
 - ZIP is the only archive format currently imported on Android; RAR, 7z, LHA/LZH, TAR, CAB, disk images, installers and multipart archives are not implemented.
 - Imported ZIP files use a bounded UTF-8 ZIP stream path; password-protected archives and legacy filename encodings are not supported yet.
 - The scanner has not yet been exercised against real game folders.
-- The library scanner is read-only; it does not unpack archives.
+- The SAF library scanner is read-only; separate bounded importers copy selected folders or ZIP entries into app-private storage.
 - Android equivalents for URL routing, document import, cloud providers, local-network features, screenshots/share cards, and game-controller behavior are not implemented yet.
 - The first WebView route exists for five web-based families, but it has not been build- or device-verified and does not yet reproduce all of the original app's engine bridges, patches, save behavior or input overlays.
 - The remaining native engine backends are not integrated; 45 families are catalogued, not 45 playable runtimes.
