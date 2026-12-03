@@ -48,12 +48,14 @@ class MainActivity : Activity() {
     private var selectedFilter = "All"
     private var searchQuery = ""
     private var allImportedCandidates: List<ImportedCandidate> = emptyList()
+    private lateinit var palette: UiPalette
     private val mainHandler = Handler(Looper.getMainLooper())
     private val ioExecutor: ExecutorService = Executors.newSingleThreadExecutor()
     private lateinit var scanner: SafDirectoryScanner
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        palette = loadPalette()
         libraryStore = GameLibraryStore(this)
         scanner = SafDirectoryScanner(contentResolver)
 
@@ -62,7 +64,7 @@ class MainActivity : Activity() {
             setPadding(16, 20, 16, 12)
             background = GradientDrawable(
                 GradientDrawable.Orientation.TOP_BOTTOM,
-                intArrayOf(0xFFFFEAF1.toInt(), 0xFFF5F1F8.toInt())
+                intArrayOf(palette.backgroundTop, palette.backgroundBottom)
             )
             layoutParams = ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -82,7 +84,7 @@ class MainActivity : Activity() {
                 textSize = 17f
                 setPadding(8, 0, 8, 0)
                 background = GradientDrawable().apply {
-                    setColor(0xDFFFFFFF.toInt())
+                    setColor(palette.actionBackground)
                     cornerRadius = 22f
                 }
                 layoutParams = LinearLayout.LayoutParams(42, 42).apply {
@@ -98,7 +100,7 @@ class MainActivity : Activity() {
         val title = TextView(this).apply {
             text = "Library"
             textSize = 28f
-            setTextColor(0xFF20202A.toInt())
+            setTextColor(palette.primaryText)
             setTypeface(typeface, Typeface.BOLD)
             gravity = Gravity.CENTER_VERTICAL
             layoutParams = LinearLayout.LayoutParams(0, 48, 1f)
@@ -137,6 +139,18 @@ class MainActivity : Activity() {
                     startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://zscripter.com/support/")))
                     true
                 }
+                menu.add("Theme · Soft Pink").setOnMenuItemClickListener {
+                    changeTheme("pink")
+                    true
+                }
+                menu.add("Theme · Warm").setOnMenuItemClickListener {
+                    changeTheme("warm")
+                    true
+                }
+                menu.add("Theme · Dark").setOnMenuItemClickListener {
+                    changeTheme("dark")
+                    true
+                }
                 menu.add("Engine inventory").setOnMenuItemClickListener {
                     entriesView.text = "45 engine families are catalogued from the iOS bundle. Android runtimes are still being ported."
                     true
@@ -158,7 +172,7 @@ class MainActivity : Activity() {
             visibility = View.GONE
             setPadding(14, 8, 14, 8)
             background = GradientDrawable().apply {
-                setColor(0xF9FFFFFF.toInt())
+                setColor(palette.cardBackground)
                 cornerRadius = 18f
             }
             addTextChangedListener(object : TextWatcher {
@@ -173,14 +187,14 @@ class MainActivity : Activity() {
 
         folderStatus = TextView(this).apply {
             textSize = 12f
-            setTextColor(0xFF666270.toInt())
+            setTextColor(palette.secondaryText)
             setPadding(4, 8, 4, 2)
         }
 
         val runtimeStatus = TextView(this).apply {
             text = "${DocumentedEngineCatalog.all.size} engine families catalogued · WebView experimental"
             textSize = 11f
-            setTextColor(0xFF777381.toInt())
+            setTextColor(palette.secondaryText)
             setPadding(4, 0, 4, 10)
         }
 
@@ -189,7 +203,7 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER_VERTICAL
             setPadding(16, 12, 14, 12)
             background = GradientDrawable().apply {
-                setColor(0xF9FFFFFF.toInt())
+                setColor(palette.cardBackground)
                 cornerRadius = 20f
             }
         }
@@ -200,13 +214,13 @@ class MainActivity : Activity() {
         val resumeTitle = TextView(this).apply {
             text = "Resume Last Game"
             textSize = 14f
-            setTextColor(0xFF252431.toInt())
+            setTextColor(palette.primaryText)
             setTypeface(typeface, Typeface.BOLD)
         }
         resumeSubtitle = TextView(this).apply {
             text = "Your recent game will appear here"
             textSize = 12f
-            setTextColor(0xFF777381.toInt())
+            setTextColor(palette.secondaryText)
             setPadding(0, 4, 0, 0)
         }
         resumeText.addView(resumeTitle)
@@ -217,7 +231,7 @@ class MainActivity : Activity() {
             isEnabled = false
             setTextColor(0xFFFFFFFF.toInt())
             background = GradientDrawable().apply {
-                setColor(0xFF1685F8.toInt())
+                setColor(palette.accent)
                 cornerRadius = 14f
             }
             setOnClickListener { resumeLastGame() }
@@ -305,6 +319,66 @@ class MainActivity : Activity() {
     override fun onDestroy() {
         ioExecutor.shutdownNow()
         super.onDestroy()
+    }
+
+    private fun loadPalette(): UiPalette {
+        val mode = getSharedPreferences(UI_PREFERENCES, MODE_PRIVATE)
+            .getString(KEY_UI_THEME, "pink")
+        return when (mode) {
+            "warm" -> UiPalette(
+                backgroundTop = 0xFFFFE8E0.toInt(),
+                backgroundBottom = 0xFFFFF5EC.toInt(),
+                cardBackground = 0xFFFFFFFF.toInt(),
+                primaryText = 0xFF2D2728.toInt(),
+                secondaryText = 0xFF7D6F70.toInt(),
+                accent = 0xFFE35C73.toInt(),
+                disabled = 0xFFC8BFC0.toInt(),
+                posterStart = 0xFFDB8A76.toInt(),
+                posterEnd = 0xFFB95E8A.toInt(),
+                statusGood = 0xFF367B5A.toInt(),
+                statusPending = 0xFF9A6D34.toInt(),
+                actionBackground = 0xFFFFFFFF.toInt(),
+                cardStroke = 0x33000000
+            )
+            "dark" -> UiPalette(
+                backgroundTop = 0xFF211A32.toInt(),
+                backgroundBottom = 0xFF342848.toInt(),
+                cardBackground = 0xFF443856.toInt(),
+                primaryText = 0xFFF8F3FF.toInt(),
+                secondaryText = 0xFFC5B8D4.toInt(),
+                accent = 0xFF9C7BFF.toInt(),
+                disabled = 0xFF6F627F.toInt(),
+                posterStart = 0xFF6451A4.toInt(),
+                posterEnd = 0xFFA56FC0.toInt(),
+                statusGood = 0xFF7AD5A4.toInt(),
+                statusPending = 0xFFF0C17B.toInt(),
+                actionBackground = 0xFF493C5B.toInt(),
+                cardStroke = 0x44FFFFFF
+            )
+            else -> UiPalette(
+                backgroundTop = 0xFFFFEAF1.toInt(),
+                backgroundBottom = 0xFFF5F1F8.toInt(),
+                cardBackground = 0xF9FFFFFF.toInt(),
+                primaryText = 0xFF252431.toInt(),
+                secondaryText = 0xFF777381.toInt(),
+                accent = 0xFF1685F8.toInt(),
+                disabled = 0xFFB9BBC3.toInt(),
+                posterStart = 0xFF6979C8.toInt(),
+                posterEnd = 0xFFB58CC8.toInt(),
+                statusGood = 0xFF247A52.toInt(),
+                statusPending = 0xFF8A6B32.toInt(),
+                actionBackground = 0xDFFFFFFF.toInt(),
+                cardStroke = 0x22FFFFFF
+            )
+        }
+    }
+
+    private fun changeTheme(theme: String) {
+        getSharedPreferences(UI_PREFERENCES, MODE_PRIVATE)
+            .edit()
+            .putString(KEY_UI_THEME, theme)
+            .apply()
+        recreate()
     }
 
     private fun incomingZipUri(incoming: Intent): Uri? {
@@ -652,9 +726,9 @@ class MainActivity : Activity() {
                 isAllCaps = false
                 textSize = 12f
                 setPadding(14, 0, 14, 0)
-                setTextColor(if (selectedFilter == filter) 0xFFFFFFFF.toInt() else 0xFF34313D.toInt())
+                setTextColor(if (selectedFilter == filter) 0xFFFFFFFF.toInt() else palette.primaryText)
                 background = GradientDrawable().apply {
-                    setColor(if (selectedFilter == filter) 0xFF1685F8.toInt() else 0xDFFFFFFF.toInt())
+                    setColor(if (selectedFilter == filter) palette.accent else palette.actionBackground)
                     cornerRadius = 20f
                 }
                 setOnClickListener {
@@ -699,7 +773,7 @@ class MainActivity : Activity() {
                     "No games match this filter."
                 }
                 textSize = 14f
-                setTextColor(0xFF777381.toInt())
+                setTextColor(palette.secondaryText)
                 setPadding(8, 18, 8, 22)
             }
             importedGamesContainer.addView(empty)
@@ -713,9 +787,9 @@ class MainActivity : Activity() {
                 gravity = Gravity.CENTER_VERTICAL
                 setPadding(12, 12, 12, 12)
                 background = GradientDrawable().apply {
-                    setColor(0xF9FFFFFF.toInt())
+                    setColor(palette.cardBackground)
                     cornerRadius = 18f
-                    setStroke(1, 0x22FFFFFF)
+                    setStroke(1, palette.cardStroke)
                 }
             }
 
@@ -741,7 +815,7 @@ class MainActivity : Activity() {
                         setTextColor(0xFFFFFFFF.toInt())
                         background = GradientDrawable(
                             GradientDrawable.Orientation.TL_BR,
-                            intArrayOf(0xFF6979C8.toInt(), 0xFFB58CC8.toInt())
+                            intArrayOf(palette.posterStart, palette.posterEnd)
                         ).apply { cornerRadius = 12f }
                         layoutParams = LinearLayout.LayoutParams(58, 76).apply { marginEnd = 12 }
                     }
@@ -755,7 +829,7 @@ class MainActivity : Activity() {
                     setTextColor(0xFFFFFFFF.toInt())
                     background = GradientDrawable(
                         GradientDrawable.Orientation.TL_BR,
-                        intArrayOf(0xFF6979C8.toInt(), 0xFFB58CC8.toInt())
+                        intArrayOf(palette.posterStart, palette.posterEnd)
                     ).apply { cornerRadius = 12f }
                     layoutParams = LinearLayout.LayoutParams(58, 76).apply { marginEnd = 12 }
                 }
@@ -768,7 +842,7 @@ class MainActivity : Activity() {
             val title = TextView(this).apply {
                 text = candidate.directory.name
                 textSize = 16f
-                setTextColor(0xFF252431.toInt())
+                setTextColor(palette.primaryText)
                 setTypeface(typeface, Typeface.BOLD)
                 maxLines = 2
             }
@@ -779,14 +853,14 @@ class MainActivity : Activity() {
                     candidate.matches.joinToString(" · ") { it.displayName }
                 }
                 textSize = 12f
-                setTextColor(0xFF777381.toInt())
+                setTextColor(palette.secondaryText)
                 setPadding(0, 4, 0, 4)
                 maxLines = 2
             }
             val status = TextView(this).apply {
                 text = if (canLaunch) "Web runtime · experimental" else "Imported · runtime pending"
                 textSize = 11f
-                setTextColor(if (canLaunch) 0xFF247A52.toInt() else 0xFF8A6B32.toInt())
+                setTextColor(if (canLaunch) palette.statusGood else palette.statusPending)
             }
             details.addView(title)
             details.addView(engine)
@@ -799,7 +873,7 @@ class MainActivity : Activity() {
                 textSize = 18f
                 setTextColor(0xFFFFFFFF.toInt())
                 background = GradientDrawable().apply {
-                    setColor(if (canLaunch) 0xFF1685F8.toInt() else 0xFFB9BBC3.toInt())
+                    setColor(if (canLaunch) palette.accent else palette.disabled)
                     cornerRadius = 14f
                 }
                 setOnClickListener {
@@ -905,6 +979,22 @@ class MainActivity : Activity() {
         return hasWebEntry && matches.any { it.engineId in WEB_ENGINE_IDS }
     }
 
+    private data class UiPalette(
+        val backgroundTop: Int,
+        val backgroundBottom: Int,
+        val cardBackground: Int,
+        val primaryText: Int,
+        val secondaryText: Int,
+        val accent: Int,
+        val disabled: Int,
+        val posterStart: Int,
+        val posterEnd: Int,
+        val statusGood: Int,
+        val statusPending: Int,
+        val actionBackground: Int,
+        val cardStroke: Int
+    )
+
     private data class ImportedCandidate(
         val directory: File,
         val matches: List<com.zscripter.android.engine.EngineDetection>
@@ -923,6 +1013,8 @@ class MainActivity : Activity() {
         private const val MAX_GAME_CANDIDATES = 25
         private const val PLAY_STATE_PREFERENCES = "zscripter_play_state"
         private const val KEY_LAST_GAME_ROOT = "last_game_root"
+        private const val UI_PREFERENCES = "zscripter_ui"
+        private const val KEY_UI_THEME = "theme"
         private const val MAX_DOCUMENTS_PER_GAME = 400
         private val WEB_ENGINE_IDS = setOf(
             "rpg-maker-mv-mz", "tyranoscript", "webgal", "monogatari", "html5"
