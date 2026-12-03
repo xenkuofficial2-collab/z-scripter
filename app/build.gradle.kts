@@ -8,7 +8,7 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.zscripter.android"
+        applicationId = "com.zky.zscripter"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
