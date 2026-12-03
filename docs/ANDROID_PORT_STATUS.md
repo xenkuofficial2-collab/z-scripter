@@ -27,7 +27,11 @@ Faithful Android port of ZScripter with the original app's workflows and 45 docu
 - Bounded recursive SAF inspection collects relative paths without extracting or executing files.
 - Metadata-only engine detection uses documented root markers for the families currently covered by EngineDetector; detection does not imply launch support.
 - DocumentedEngineCatalog contains all 45 engine families listed in the bundled iOS Encyclopedia.json, with INVENTORIED status and evidence references.
-- The launcher reports the 45-family inventory while clearly stating that Android runtimes are not integrated.
+- The launcher reports the 45-family inventory and distinguishes experimental WebView launch from native runtimes that are still pending.
+- The library home now follows the iOS Showcase layout direction: Library header, search, engine-derived filter pills, Resume Last Game card, poster-style game rows, Play actions, and Soft Pink / Warm / Dark themes.
+- Imported game cards can use local cover/thumbnail art when a recognized image is present in the game folder.
+- The Android WebView injects an original runtime bridge shim with lifecycle events and localStorage snapshot/restore commands; native message transport is currently diagnostic-only.
+- Android application ID is aligned with the iOS bundle ID, and the `zscripter://` scheme is registered. Unknown routes are acknowledged but not guessed.
 - Replacing or clearing the selected library folder now releases the old persisted SAF grant instead of leaving stale access behind.
 - Runtime-neutral `GameEngine` contract shared by independent engine backends.
 - Evidence-based multi-engine registry scaffold: descriptors, capabilities, per-engine probes, ambiguity handling, and backend factories.
@@ -52,11 +56,11 @@ Document-type registrations are import/opening claims only. They do not identify
 
 ## CI status
 
-The latest recorded workflow run (`47190640113`) failed during Android SDK package installation, before Gradle setup or compilation. The action passed the multiline package list as one SDK Manager argument, so SDK Manager could not find that combined package name. The workflow now installs packages with separate `sdkmanager --install` arguments. No new run has been returned for the updated branch commits, so the correction and Kotlin build are still unverified. Use the workflow's manual **Run workflow** action on `port/android-foundation` to execute the current version.
+An earlier baseline build failed on two Kotlin issues: an EditText property setter and an over-escaped backslash literal in the SAF scanner. Both were corrected. Workflow runs `47195929334` and `47195936436` then completed successfully on commit `8b8590a` (the earlier baseline). The current branch has since gained the iOS-style library UI, theme selector, deep-link registration, and other changes; its latest build is still running, so the current head is not yet build-verified. The workflow now uses the runner's preinstalled Android SDK directly rather than the obsolete `tools` package.
 
 ## Not yet verified
 
-- The latest Android SDK build has not yet been verified; the WebView, ZIP importer and folder importer changes still need a completed CI result.
+- The latest Android SDK build for the current head has not yet completed; the earlier baseline build success does not validate the later UI/theme/deep-link changes.
 - No APK has been installed on a physical device or emulator.
 - Folder permission persistence, revoked grants, and provider edge cases need device testing.
 - SAF listing is capped at 500 entries per directory; recursive signature inspection is bounded to 400 documents per candidate game and a limited depth.
@@ -64,18 +68,18 @@ The latest recorded workflow run (`47190640113`) failed during Android SDK packa
 - Imported ZIP files use a bounded UTF-8 ZIP stream path; password-protected archives and legacy filename encodings are not supported yet.
 - The scanner has not yet been exercised against real game folders.
 - The SAF library scanner is read-only; separate bounded importers copy selected folders or ZIP entries into app-private storage.
-- Android equivalents for URL routing, document import, cloud providers, local-network features, screenshots/share cards, and game-controller behavior are not implemented yet.
+- The `zscripter://` scheme is registered, but the original app's route semantics are not yet mapped. Android equivalents for cloud providers, local-network features, screenshots/share cards, and game-controller behavior are not implemented yet.
 - The first WebView route exists for five web-based families, but it has not been build- or device-verified and does not yet reproduce all of the original app's engine bridges, patches, save behavior or input overlays.
 - The remaining native engine backends are not integrated; 45 families are catalogued, not 45 playable runtimes.
 - The current marker detector is incomplete and requires real-game validation; false positives/negatives remain possible.
 - Per-engine Android versions, native dependencies, import/launch/save/input/audio/lifecycle behavior, and device compatibility are not yet verified.
-- Visual parity with the iOS library, details, settings, storage, save, and in-game screens is not implemented.
+- The library home is a first visual pass based on the bundled Showcase image, not a pixel-exact reproduction. Game details, settings, storage manager, save manager, translation, cloud integrations, and in-game overlays remain unimplemented.
 
 ## Next steps
 
-1. Run the updated workflow and fix any Gradle/Kotlin/Android compile failures.
+1. Confirm the current-head workflow result and fix any remaining Gradle/Kotlin/Android compile failures.
 2. Use docs/IOS_BUNDLE_AUDIT.md as the source-of-truth inventory and finish mapping each of the 45 families to its exact iOS framework or shared runtime.
-3. Inspect bundled resources, app localization, launch routing, and settings to reproduce the iOS workflows and screen hierarchy.
+3. Port the remaining iOS library interactions, details/settings/storage/save screens, and engine-aware launch configuration.
 4. Build an engine compatibility matrix with Android ABI/runtime route, source provenance, licensing, and per-engine tests.
 5. Expand the WebView backend with engine-specific bootstrap/patch layers, game-scoped saves, audio/video lifecycle, touch overlays, controller input and error reporting.
 6. Implement Android equivalents for URL routing, import/open-in-place, shortcuts, screenshots/share cards, local-network behavior, and cloud integrations.
