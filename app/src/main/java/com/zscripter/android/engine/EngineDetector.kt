@@ -40,7 +40,7 @@ object EngineDetector {
         },
         Signature("hsp", "HSP3") { paths ->
             paths.contains("start.ax") || paths.any { it.endsWith(".ax") } ||
-                paths.contains("data.dpm")
+                paths.contains("data.dpm") && (paths.contains("hsp3dish.ini") || paths.any { it.endsWith(".exe") })
         },
         Signature("n2system", "N2System") { paths ->
             paths.any { it.substringAfterLast('/').matches(Regex("nss.*\\.npa")) } ||
@@ -74,18 +74,20 @@ object EngineDetector {
             paths.contains("startup.tjs") || paths.contains("system/initialize.tjs")
         },
         Signature("rpg-maker-mv-mz", "RPG Maker MV / MZ") { paths ->
-            paths.any { it == "js/rpg_core.js" || it == "www/js/rpg_core.js" } &&
-                paths.any { it == "data/system.json" || it == "www/data/system.json" }
+            paths.any {
+                it in setOf("js/rpg_core.js", "www/js/rpg_core.js", "js/rmmz_core.js", "www/js/rmmz_core.js")
+            } && paths.any { it in setOf("data/system.json", "www/data/system.json") }
         },
         Signature("rpg-maker-xp-vx", "RPG Maker XP / VX / VX Ace") { paths ->
-            paths.contains("game.ini") &&
-                paths.any { it.startsWith("data/") && (
-                    it.endsWith(".rxdata") || it.endsWith(".rvdata") || it.endsWith(".rvdata2")
-                ) }
+            (paths.contains("game.ini") && paths.any { it.startsWith("data/") && (
+                it.endsWith(".rxdata") || it.endsWith(".rvdata") || it.endsWith(".rvdata2")
+            ) }) || paths.contains("mkxp.json") ||
+                paths.any { it.endsWith(".rgssad") || it.endsWith(".rgss2a") || it.endsWith(".rgss3a") }
         },
         Signature("renpy", "Ren'Py", EngineDetection.Confidence.REVIEW) { paths ->
-            paths.any { it == "game" || it.startsWith("game/") } &&
-                paths.any { it.endsWith(".rpy") || it.endsWith(".rpyc") || it.startsWith("renpy/") }
+            (paths.any { it == "game" || it.startsWith("game/") } &&
+                paths.any { it.endsWith(".rpy") || it.endsWith(".rpyc") || it.endsWith(".rpa") }) ||
+                (paths.any { it == "data" || it.startsWith("data/") } && paths.contains("renpy/__init__.py"))
         },
         Signature("systemnnn", "SystemNNN") { paths ->
             paths.contains("spt/sys.spt") || paths.any { it.startsWith("spt/") && it.endsWith(".spt") } ||
@@ -121,10 +123,11 @@ object EngineDetector {
                 (paths.contains("easy_rt.edb") && paths.contains("easy_rt.emt"))
         },
         Signature("ikura-vile", "Ikura / ViLE") { paths ->
-            paths.any { it.endsWith(".suf") } &&
-                (paths.contains("isf") || paths.contains("drssnr") ||
-                    (paths.contains("rio.arc") && paths.contains("chip.arc")) ||
-                    (paths.contains("sg.dl1") && paths.contains("wv.dl1")))
+            (paths.any { it.endsWith(".suf") } &&
+                (paths.contains("isf") || paths.contains("drssnr"))) ||
+                (paths.contains("rio.arc") && paths.contains("chip.arc")) ||
+                (paths.contains("sg.dl1") && paths.contains("wv.dl1")) ||
+                (paths.contains("data/data.pck") && paths.contains("data/images.pck"))
         },
         Signature("alicesoft-system4", "AliceSoft System 4") { paths ->
             (paths.contains("system40.ini") || paths.contains("alicestart.ini")) &&
